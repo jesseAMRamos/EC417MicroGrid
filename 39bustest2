@@ -1,0 +1,490 @@
+version = 4.2
+
+//
+// Saved by sw version: 2026.3
+//
+
+model "39bustest" {
+    configuration {
+        hil_device = "VHIL+"
+        hil_configuration_id = 1
+        simulation_method = exact
+        simulation_time_step = auto
+        fine_auto_sim_step = False
+        simulation_discret_scaling = 1.0
+        dsp_timer_periods = 100e-6, 50e-3
+        ss_calc_method = "systematic elimination"
+        enb_pole_shift = True
+        enb_gds_oversampling = True
+        show_modes = False
+        device_ao_limit_enable = False
+        reset_analog_outputs_on_sim_stop = True
+        reset_analog_outputs_on_sim_stop_mode = Offset values
+        reset_digital_outputs_on_sim_stop = True
+        vhil_adio_loopback = False
+        dma_enable = False
+        cpl_stb = False
+        enb_dep_sw_detect = False
+        code_section = "internal memory"
+        data_section = "internal memory"
+        sys_sp_rate_1 = 0.0001
+        sys_sp_rate_2 = 0.05
+        sys_real_type_precision = "default"
+        user_real_type_precision = "default"
+        sys_cpu_optimization = "high"
+        user_cpu_optimization = "high"
+        user_cpu_part_option = "default"
+        matrix_based_reduction = True
+        cpl_dynamics_analysis = False
+        export_ss_to_pickle = False
+        ground_scope_core = False
+        dss_num_tol = 1e-15
+        cce_platform = "generic"
+        cce_use_relative_names = False
+        cce_type_mapping_real = "double"
+        cce_type_mapping_uint = "unsigned int"
+        cce_type_mapping_int = "int"
+        cce_term_var_location = "local"
+        cce_directory = ""
+        cce_custom_type_int = ""
+        cce_custom_type_uint = ""
+        cce_custom_type_real = ""
+        tunable_params = "component defined"
+        sp_compiler_type = "C compiler"
+        sig_stim = "off"
+        export_resource_list = ""
+        export_dependency_list = ""
+        excluded_resource_list = ""
+        excluded_component_from_locking_list = ""
+        export_out_file = ""
+        export_lock_top_level = True
+        export_encrypt_library = True
+        export_encrypt_resources = True
+        solver_type = "DAE"
+        integration_method = "BDF"
+        max_sim_step = 1e-4
+        simulation_time = 1.0
+        abs_tol = 1e-3
+        rel_tol = 1e-3
+        init_sim_step = 1e-6
+        r_on_sw = 1e-3
+        v_on_diode = 0.1
+        data_sampling_rate = 0
+        feedthrough_validation_error_level = error
+    }
+
+    component Subsystem Root {
+        component Subsystem "39 Bus NE Grid" {
+            layout = dynamic
+
+            // ================= GEN 3 (BUS 32) =================
+            component "core/Three Phase Wound Rotor Synchronous Machine (Generic)" "3 ph WRSYNC Generic2" {
+                Vll = "20000"
+                S = "750e6"
+                Power = "650e6"
+                Freq = "60"
+                RPM = "1800"
+                Ts = "100e-6"
+                M_in = "Torque"
+            }
+            [
+                position = 8824, 8180
+                scale = 1, -1
+            ]
+
+            component "core/Transmission Line" "Transmission Line4" {
+                model_def = "RLC"
+                Length_metric = "1.0"
+                Frequency = "60.0"
+                R_sequence_metric = "[[0.05, 0, 0],[0, 0.01, 0], [0, 0, 0.01]]"
+                L_sequence_metric = "[[5e-5, 0, 0],[0, 1e-5, 0], [0, 0, 1e-5]]"
+                C_sequence_metric = "[[1e-9, 0, 0],[0, 1e-9, 0], [0, 0, 1e-9]]"
+            }
+            [
+                position = 8680, 7548
+                rotation = right
+            ]
+
+            component "core/Three-phase Meter" "BUS 32 (Three-phase Meter4)" {
+                Ts = "replaced_by_execution_rate"
+            }
+            [
+                position = 8700, 8008
+                rotation = right
+                size = 56, 240
+            ]
+
+            component "core/Constant Impedance Load" "Constant Impedance Load1" {
+                SAB = "1.0"
+                SAn = "1.0"
+                SBC = "1.0"
+                SBn = "1.0"
+                SCA = "1.0"
+                SCn = "1.0"
+                VAn = "20000/np.sqrt(3)"
+                VBn = "20000/np.sqrt(3)"
+                VCn = "20000/np.sqrt(3)"
+            }
+            [
+                position = 8692, 7780
+                rotation = down
+                size = 184, 152
+            ]
+
+            component "core/Three Phase Two Winding Transformer" Tr1 {
+                Sn = "750e6"
+                f = "60.0"
+                V1 = "20000.0"
+                V2 = "345000.0 * 1.070"
+                usc1 = "15.0"
+                Psc1 = "100000.0"
+            }
+            [
+                position = 8688, 7308
+                rotation = left
+            ]
+
+            // ================= GEN 5 (BUS 34) =================
+            component "core/Three Phase Wound Rotor Synchronous Machine (Generic)" "3 ph WRSYNC Generic3" {
+                Vll = "20000"
+                S = "600e6"
+                Power = "508e6"
+                Freq = "60"
+                RPM = "1800"
+                Ts = "100e-6"
+                M_in = "Torque"
+            }
+            [
+                position = 9556, 8168
+                scale = 1, -1
+            ]
+
+            component "core/Transmission Line" "Transmission Line5" {
+                model_def = "RLC"
+                Length_metric = "1.0"
+                Frequency = "60.0"
+                R_sequence_metric = "[[0.05, 0, 0],[0, 0.01, 0], [0, 0, 0.01]]"
+                L_sequence_metric = "[[5e-5, 0, 0],[0, 1e-5, 0], [0, 0, 1e-5]]"
+                C_sequence_metric = "[[1e-9, 0, 0],[0, 1e-9, 0], [0, 0, 1e-9]]"
+            }
+            [
+                position = 9412, 7536
+                rotation = right
+            ]
+
+            component "core/Three-phase Meter" "BUS 34 (Three-phase Meter4)1" {
+                Ts = "replaced_by_execution_rate"
+            }
+            [
+                position = 9432, 7996
+                rotation = right
+                size = 56, 240
+            ]
+
+            component "core/Constant Impedance Load" "Constant Impedance Load2" {
+                SAB = "1.0"
+                SAn = "1.0"
+                SBC = "1.0"
+                SBn = "1.0"
+                SCA = "1.0"
+                SCn = "1.0"
+                VAn = "20000/np.sqrt(3)"
+                VBn = "20000/np.sqrt(3)"
+                VCn = "20000/np.sqrt(3)"
+            }
+            [
+                position = 9424, 7768
+                rotation = down
+                size = 184, 152
+            ]
+
+            component "core/Three Phase Two Winding Transformer" Tr2 {
+                Sn = "600e6"
+                f = "60.0"
+                V1 = "20000.0"
+                V2 = "345000.0 * 1.009"
+                usc1 = "10.8"
+                Psc1 = "80000.0"
+            }
+            [
+                position = 9420, 7292
+                rotation = left
+            ]
+
+            // ================= GEN 4 (BUS 33) =================
+            component "core/Three Phase Wound Rotor Synchronous Machine (Generic)" "3 ph WRSYNC Generic4" {
+                Vll = "20000"
+                S = "750e6"
+                Power = "632e6"
+                Freq = "60"
+                RPM = "1800"
+                Ts = "100e-6"
+                M_in = "Torque"
+            }
+            [
+                position = 10256, 8168
+                scale = 1, -1
+            ]
+
+            component "core/Transmission Line" "Transmission Line6" {
+                model_def = "RLC"
+                Length_metric = "1.0"
+                Frequency = "60.0"
+                R_sequence_metric = "[[0.05, 0, 0],[0, 0.01, 0], [0, 0, 0.01]]"
+                L_sequence_metric = "[[5e-5, 0, 0],[0, 1e-5, 0], [0, 0, 1e-5]]"
+                C_sequence_metric = "[[1e-9, 0, 0],[0, 1e-9, 0], [0, 0, 1e-9]]"
+            }
+            [
+                position = 10112, 7536
+                rotation = right
+            ]
+
+            component "core/Three-phase Meter" "BUS 33 (Three-phase Meter4)2" {
+                Ts = "replaced_by_execution_rate"
+            }
+            [
+                position = 10132, 7996
+                rotation = right
+                size = 56, 240
+            ]
+
+            component "core/Constant Impedance Load" "Constant Impedance Load3" {
+                SAB = "1.0"
+                SAn = "1.0"
+                SBC = "1.0"
+                SBn = "1.0"
+                SCA = "1.0"
+                SCn = "1.0"
+                VAn = "20000/np.sqrt(3)"
+                VBn = "20000/np.sqrt(3)"
+                VCn = "20000/np.sqrt(3)"
+            }
+            [
+                position = 10124, 7768
+                rotation = down
+                size = 184, 152
+            ]
+
+            component "core/Three Phase Two Winding Transformer" Tr3 {
+                Sn = "750e6"
+                f = "60.0"
+                V1 = "20000.0"
+                V2 = "345000.0 * 1.070"
+                usc1 = "10.65"
+                Psc1 = "100000.0"
+            }
+            [
+                position = 10120, 7292
+                rotation = left
+            ]
+
+            // ================= GEN 7 (BUS 36) =================
+            component "core/Three Phase Wound Rotor Synchronous Machine (Generic)" "3 ph WRSYNC Generic5" {
+                Vll = "20000"
+                S = "650e6"
+                Power = "560e6"
+                Freq = "60"
+                RPM = "1800"
+                Ts = "100e-6"
+                M_in = "Torque"
+            }
+            [
+                position = 11008, 8176
+                scale = 1, -1
+            ]
+
+            component "core/Transmission Line" "Transmission Line7" {
+                model_def = "RLC"
+                Length_metric = "1.0"
+                Frequency = "60.0"
+                R_sequence_metric = "[[0.05, 0, 0],[0, 0.01, 0], [0, 0, 0.01]]"
+                L_sequence_metric = "[[5e-5, 0, 0],[0, 1e-5, 0], [0, 0, 1e-5]]"
+                C_sequence_metric = "[[1e-9, 0, 0],[0, 1e-9, 0], [0, 0, 1e-9]]"
+            }
+            [
+                position = 10864, 7544
+                rotation = right
+            ]
+
+            component "core/Three-phase Meter" "BUS 36 (Three-phase Meter4)3" {
+                Ts = "replaced_by_execution_rate"
+            }
+            [
+                position = 10884, 8004
+                rotation = right
+                size = 56, 240
+            ]
+
+            component "core/Constant Impedance Load" "Constant Impedance Load4" {
+                SAB = "1.0"
+                SAn = "1.0"
+                SBC = "1.0"
+                SBn = "1.0"
+                SCA = "1.0"
+                SCn = "1.0"
+                VAn = "20000/np.sqrt(3)"
+                VBn = "20000/np.sqrt(3)"
+                VCn = "20000/np.sqrt(3)"
+            }
+            [
+                position = 10876, 7776
+                rotation = down
+                size = 184, 152
+            ]
+
+            component "core/Three Phase Two Winding Transformer" Tr4 {
+                Sn = "650e6"
+                f = "60.0"
+                V1 = "20000.0"
+                V2 = "345000.0 * 1.000"
+                usc1 = "17.68"
+                Psc1 = "90000.0"
+            }
+            [
+                position = 10872, 7300
+                rotation = left
+            ]
+
+            // ================= GEN 2 SLACK (BUS 31) =================
+            component "core/Three Phase Wound Rotor Synchronous Machine (Generic)" G31 {
+                Vll = "20000"
+                S = "700e6"
+                Power = "573e6"
+                Freq = "60"
+                RPM = "1800"
+                Ts = "100e-6"
+                M_in = "Torque"
+                i_a = "True"
+                i_b = "True"
+                i_c = "True"
+            }
+            [
+                position = 6120, 9048
+                scale = 1, -1
+            ]
+
+            component "core/Transmission Line" "Transmission Line8" {
+                model_def = "RLC"
+                Length_metric = "1.0"
+                Frequency = "60.0"
+                R_sequence_metric = "[[0.05, 0, 0],[0, 0.01, 0], [0, 0, 0.01]]"
+                L_sequence_metric = "[[5e-5, 0, 0],[0, 1e-5, 0], [0, 0, 1e-5]]"
+                C_sequence_metric = "[[1e-9, 0, 0],[0, 1e-9, 0], [0, 0, 1e-9]]"
+            }
+            [
+                position = 5976, 8416
+                rotation = right
+            ]
+
+            component "core/Three-phase Meter" Bus31 {
+                Ts = "replaced_by_execution_rate"
+            }
+            [
+                position = 5996, 8876
+                rotation = right
+                size = 56, 240
+            ]
+
+            component "core/Constant Impedance Load" "Constant Impedance Load5" {
+                pf_mode_3ph = "Lagging"
+                pf_3ph = "0.8944"
+                pf_modeA = "Lagging"
+                pfA = "0.8944"
+                pf_modeB = "Lagging"
+                pfB = "0.8944"
+                pf_modeC = "Lagging"
+                pfC = "0.8944"
+                SAB = "10.2859e6/3"
+                SAn = "10.2859e6/3"
+                SBC = "10.2859e6/3"
+                SBn = "10.2859e6/3"
+                SCA = "10.2859e6/3"
+                SCn = "10.2859e6/3"
+                VAn = "20000/np.sqrt(3)"
+                VBn = "20000/np.sqrt(3)"
+                VCn = "20000/np.sqrt(3)"
+            }
+            [
+                position = 6004, 8656
+                rotation = down
+                size = 184, 152
+            ]
+
+            component "core/Three Phase Two Winding Transformer" Tr5 {
+                Sn = "700e6"
+                f = "60.0"
+                V1 = "20000.0"
+                V2 = "345000.0 * 1.070"
+                usc1 = "17.5"
+                Psc1 = "95000.0"
+            }
+            [
+                position = 5984, 8204
+                rotation = left
+            ]
+
+            // ================= GEN 6 (BUS 35) =================
+            component "core/Three Phase Wound Rotor Synchronous Machine (Generic)" "3 ph WRSYNC Generic7" {
+                Vll = "20000"
+                S = "750e6"
+                Power = "650e6"
+                Freq = "60"
+                RPM = "1800"
+                Ts = "100e-6"
+                M_in = "Torque"
+            }
+            [
+                position = 12588, 5268
+                rotation = right
+                scale = 1, -1
+            ]
+
+            component "core/Transmission Line" "Transmission Line9" {
+                model_def = "RLC"
+                Length_metric = "1.0"
+                Frequency = "60.0"
+                R_sequence_metric = "[[0.05, 0, 0],[0, 0.01, 0], [0, 0, 0.01]]"
+                L_sequence_metric = "[[5e-5, 0, 0],[0, 1e-5, 0], [0, 0, 1e-5]]"
+                C_sequence_metric = "[[1e-9, 0, 0],[0, 1e-9, 0], [0, 0, 1e-9]]"
+            }
+            [
+                position = 11956, 5412
+            ]
+
+            component "core/Three-phase Meter" "BUS 32 (Three-phase Meter4)1" {
+                Ts = "replaced_by_execution_rate"
+            }
+            [
+                position = 12416, 5392
+                size = 56, 240
+            ]
+
+            component "core/Constant Impedance Load" "Constant Impedance Load6" {
+                SAB = "1.0"
+                SAn = "1.0"
+                SBC = "1.0"
+                SBn = "1.0"
+                SCA = "1.0"
+                SCn = "1.0"
+                VAn = "20000/np.sqrt(3)"
+                VBn = "20000/np.sqrt(3)"
+                VCn = "20000/np.sqrt(3)"
+            }
+            [
+                position = 12188, 5400
+                rotation = right
+                size = 184, 152
+            ]
+
+            component "core/Three Phase Two Winding Transformer" Tr6 {
+                Sn = "750e6"
+                f = "60.0"
+                V1 = "20000.0"
+                V2 = "345000.0 * 1.025"
+                usc1 = "10.725"
+                Psc1 = "100000.0"
+            }
+            [
+                position = 11712, 5404
+                rotation = down
+            ]
