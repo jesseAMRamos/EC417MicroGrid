@@ -12,7 +12,7 @@ Vpu = 100,000
 #src = model.create_component("core/Voltage Source", name="V1", position=(8000, 8000))
 #tl  = model.create_component("core/Transmission Line", name="TL1", position=(8300, 8600))
 #rl  = model.create_component("core/Resistor", name="Rload", position=(8600, 8000))
-gnd = model.create_component("core/Ground", name="GND", position=(8300, 8300))
+#gnd = model.create_component("core/Ground", name="GND", position=(8300, 8300))
 #bus1 = model.create_component("core/Three-phase Meter", name="Meter1", position=(9000, 8200))
 
 
@@ -23,6 +23,9 @@ gnd = model.create_component("core/Ground", name="GND", position=(8300, 8300))
 
 t = model.term
 connection = model.create_connection
+set_prop = model.set_property_value
+prop = model.prop
+create = model.create_component
 #model.create_connection(t(src, "p_node"), t(tl, "a_in"))
 #model.create_connection(t(tl, "a_out"),  t(rl, "p_node"))
 #model.create_connection(t(rl, "n_node"), t(gnd, "node"))
@@ -74,7 +77,7 @@ def create_bus(busNum:int, pos: tuple[int, int], gen=False, load=False, genConfi
             model.set_property_value(model.prop(gen_input, "inputs"), len(SIGNALS))
 
             for i, sig in enumerate(SIGNALS):
-                c = add_const(f"{sig} #{busNum}", values[sig],
+                c = add_const(f"{sig} #{busNum} Generator", values[sig],
                   (pos[0] - 200, pos[1] + 300 + 60 * i))
                 term_name = "in" if i == 0 else f"in{i}"
                 model.create_connection(model.term(c, "out"), model.term(gen_input, term_name))
@@ -98,15 +101,24 @@ def create_bus(busNum:int, pos: tuple[int, int], gen=False, load=False, genConfi
             print("failed to create generator connections",repr(e))
     if load:
         try:
-            powerLoad = model.create_component("core/Three-phase Variable Load", name = loadConfig[0],
-                                                position = (pos[0]+300,pos[1]+300))
+            powerLoad = model.create_component("core/Three-phase Variable Load", name = f'Load {busNum}',
+                                                position = (pos[0]+500,pos[1]+300))
+            set_prop(prop(powerLoad,"enable_ext_ref"), True)
+            #print([model.get_name(t) for t in model.get_items(powerLoad, item_type=ITEM_TERMINAL)])
         except Exception as e:
             print("Error Creating Load",repr(e))
 
         try:
-            pass
+            loadProps = ('Enable_ext', 'ROC_ext', 'Balance_en_ext', 'Pref_bal_ext', 'Qref_bal_ext')
+                         
+            for i, (sig, val) in enumerate(zip(loadProps, loadConfig)):
+                c = add_const(f"{sig} #{busNum} Load", val,
+                (pos[0] + 200, pos[1] + 300 + 60 * i))
+                
+                connection(t(c,"out"), t(powerLoad,sig))
+            
         except Exception as e:
-            print("Issue Configuring Load",repr(e))
+            print("Issue Configuring Load: ",repr(e))
 
         try:
             connection(t(powerLoad,"A"),t(meter,"A-"))
@@ -117,6 +129,6 @@ def create_bus(busNum:int, pos: tuple[int, int], gen=False, load=False, genConfi
         #look into load config
     return (meter,generator,powerLoad)
 meter3, gen3, load3 = create_bus(3,(9000,9000),gen=True,genConfig=[1,1.05,1.01,1,0.95,2,1,1,0],
-                                load=True,loadConfig=["Load3"])
+                                load=True,loadConfig=[1,0.2,1,0.5,0.2])
 model.save_as(str(TSE))
 print("Saved:", TSE, TSE.exists())

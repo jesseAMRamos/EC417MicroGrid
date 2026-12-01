@@ -60,3 +60,4 @@
 [PYI-56476:DEBUG] LOADER: running pyi_rth_multiprocessing.py
 [PYI-56476:DEBUG] LOADER: running typhoon_hil.py
 Starting Virtual HIL...
+Error while receiving data form comm pipe device 0: 233
