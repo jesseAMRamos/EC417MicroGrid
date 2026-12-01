@@ -4,7 +4,7 @@ version = 4.2
 // Saved by sw version: 2026.3
 //
 
-model "test4" {
+model "39Busv12-1" {
     configuration {
         hil_device = "VHIL+"
         hil_configuration_id = 1
@@ -277,7 +277,7 @@ model "test4" {
             scale = 1, -1
         ]
 
-        component "core/Transmission Line" "Transmission Line8" {
+        component "core/Transmission Line" TL_6_31 {
         }
         [
             position = 7256, 10772
@@ -372,10 +372,10 @@ model "test4" {
             scale = 1, -1
         ]
 
-        component "core/Transmission Line" "Transmission Line10" {
+        component "core/Transmission Line" TL_29_38 {
         }
         [
-            position = 13972, 4468
+            position = 13968, 4468
             rotation = right
         ]
 
@@ -408,7 +408,7 @@ model "test4" {
         component "core/Three Phase Two Winding Transformer" Tr7 {
         }
         [
-            position = 13980, 4224
+            position = 13504, 3908
             rotation = left
         ]
 
@@ -418,13 +418,6 @@ model "test4" {
             position = 7260, 3060
             rotation = down
             scale = 1, -1
-        ]
-
-        component "core/Transmission Line" "Transmission Line11" {
-        }
-        [
-            position = 7404, 3692
-            rotation = left
         ]
 
         component "core/Three-phase Meter" "BUS 37 (Three-phase Meter4)3" {
@@ -669,7 +662,7 @@ model "test4" {
             rotation = right
         ]
 
-        component "core/Transmission Line" TL-19-16 {
+        component "core/Transmission Line" TL_16_19 {
         }
         [
             position = 10924, 7376
@@ -684,14 +677,14 @@ model "test4" {
             size = 56, 240
         ]
 
-        component "core/Transmission Line" TL-16-17 {
+        component "core/Transmission Line" TL_16_17 {
         }
         [
             position = 11780, 6576
             rotation = right
         ]
 
-        component "core/Transmission Line" TL-17-27 {
+        component "core/Transmission Line" TL_17_27 {
         }
         [
             position = 11332, 6096
@@ -896,20 +889,20 @@ model "test4" {
             size = 184, 152
         ]
 
-        component "core/Transmission Line" "Transmission Line25" {
+        component "core/Transmission Line" TL_26_27 {
         }
         [
             position = 11324, 5416
             rotation = right
         ]
 
-        component "core/Transmission Line" TL-28-26 {
+        component "core/Transmission Line" TL_26_28 {
         }
         [
             position = 9296, 4332
         ]
 
-        component "core/Transmission Line" "Transmission Line27" {
+        component "core/Transmission Line" TL_28_29 {
         }
         [
             position = 10060, 4344
@@ -974,7 +967,7 @@ model "test4" {
             size = 184, 152
         ]
 
-        component "core/Transmission Line" TL-2-25 {
+        component "core/Transmission Line" TL_2_25 {
         }
         [
             position = 5052, 5308
@@ -1014,14 +1007,14 @@ model "test4" {
             rotation = right
         ]
 
-        component "core/Transmission Line" "Transmission Line31" {
+        component "core/Transmission Line" TL_25_37 {
         }
         [
             position = 7384, 4212
             rotation = left
         ]
 
-        component "core/Transmission Line" "Transmission Line32" {
+        component "core/Transmission Line" TL_25_26 {
         }
         [
             position = 8204, 4348
@@ -1043,7 +1036,7 @@ model "test4" {
             size = 56, 240
         ]
 
-        component "core/Transmission Line" TL-10-13 {
+        component "core/Transmission Line" TL_10_13 {
         }
         [
             position = 10152, 8392
@@ -1065,7 +1058,7 @@ model "test4" {
             position = 9664, 8044
         ]
 
-        component "core/Transmission Line" TL11-12 {
+        component "core/Transmission Line" TL_11_12 {
         }
         [
             position = 9148, 8556
@@ -1081,7 +1074,7 @@ model "test4" {
             size = 56, 240
         ]
 
-        component "core/Transmission Line" TL-10-11 {
+        component "core/Transmission Line" TL_10_11 {
         }
         [
             position = 9312, 8868
@@ -1196,7 +1189,7 @@ model "test4" {
             size = 184, 152
         ]
 
-        component "core/Transmission Line" TL-13-14 {
+        component "core/Transmission Line" TL_13_14 {
         }
         [
             position = 9964, 7764
@@ -1229,14 +1222,14 @@ model "test4" {
             size = 184, 152
         ]
 
-        component "core/Transmission Line" TL-14-15 {
+        component "core/Transmission Line" TL_14_15 {
         }
         [
             position = 10460, 7320
             rotation = left
         ]
 
-        component "core/Transmission Line" TL-15-16 {
+        component "core/Transmission Line" TL_15_16 {
         }
         [
             position = 10892, 7160
@@ -1268,7 +1261,7 @@ model "test4" {
             size = 184, 152
         ]
 
-        component "core/Transmission Line" TL-14-4 {
+        component "core/Transmission Line" TL_4_14 {
         }
         [
             position = 9040, 7328
@@ -1306,7 +1299,7 @@ model "test4" {
             position = 7636, 6904
         ]
 
-        component "core/Transmission Line" TL2-3 {
+        component "core/Transmission Line" TL_2_3 {
         }
         [
             position = 5656, 6128
@@ -1338,7 +1331,7 @@ model "test4" {
             size = 184, 152
         ]
 
-        component "core/Transmission Line" TL17-18 {
+        component "core/Transmission Line" TL_17_18 {
         }
         [
             position = 9420, 6460
@@ -1487,7 +1480,7 @@ model "test4" {
             position = 7404, 8388
         ]
 
-        component "core/Transmission Line" TL6-7 {
+        component "core/Transmission Line" TL_6_7 {
         }
         [
             position = 7240, 9732
@@ -1520,7 +1513,7 @@ model "test4" {
             size = 184, 152
         ]
 
-        component "core/Transmission Line" TL-11-6 {
+        component "core/Transmission Line" TL_6_11 {
         }
         [
             position = 8416, 9764
@@ -1531,12 +1524,6 @@ model "test4" {
         [
             position = 7640, 8924
             rotation = left
-        ]
-
-        component "core/Transmission Line" TL-14-16 {
-        }
-        [
-            position = 10084, 6996
         ]
 
         component "core/Scope" Scope1 {
@@ -1773,21 +1760,6 @@ model "test4" {
             position = 14088, 4860
         ]
 
-        junction Junction22 pe
-        [
-            position = 7480, 3284
-        ]
-
-        junction Junction23 pe
-        [
-            position = 7384, 3300
-        ]
-
-        junction Junction24 pe
-        [
-            position = 7288, 3300
-        ]
-
         junction Junction25 pe
         [
             position = 6068, 3272
@@ -2011,21 +1983,6 @@ model "test4" {
         junction Junction69 pe
         [
             position = 9728, 4292
-        ]
-
-        junction Junction70 pe
-        [
-            position = 10312, 4288
-        ]
-
-        junction Junction71 pe
-        [
-            position = 10408, 4344
-        ]
-
-        junction Junction72 pe
-        [
-            position = 12652, 4860
         ]
 
         junction Junction79 pe
@@ -2530,17 +2487,32 @@ model "test4" {
 
         junction Junction183 pe
         [
-            position = 10588, 6968
+            position = 10472, 4168
         ]
 
         junction Junction184 pe
         [
-            position = 10492, 6952
+            position = 10400, 4116
         ]
 
         junction Junction185 pe
         [
-            position = 10396, 6936
+            position = 10328, 4176
+        ]
+
+        junction Junction186 pe
+        [
+            position = 7320, 3340
+        ]
+
+        junction Junction187 pe
+        [
+            position = 7392, 3348
+        ]
+
+        junction Junction188 pe
+        [
+            position = 7464, 3344
         ]
 
         connect "3 ph WRSYNC Generic2.C" "BUS 32 (Three-phase Meter4).C-" as Connection8
@@ -2646,17 +2618,17 @@ model "test4" {
             breakpoints = 7332, 11292; 7376, 11292
         ]
         connect Bus31.C+ Junction13 as Connection89
-        connect Junction13 "Transmission Line8.c_out" as Connection90
+        connect Junction13 TL_6_31.c_out as Connection90
         connect "Constant Impedance Load5.C" Junction13 as Connection91
         connect Bus31.B+ Junction14 as Connection92
-        connect Junction14 "Transmission Line8.b_out" as Connection93
+        connect Junction14 TL_6_31.b_out as Connection93
         connect "Constant Impedance Load5.B" Junction14 as Connection94
         connect Bus31.A+ Junction15 as Connection95
-        connect Junction15 "Transmission Line8.a_out" as Connection96
+        connect Junction15 TL_6_31.a_out as Connection96
         connect "Constant Impedance Load5.A" Junction15 as Connection97
-        connect "Transmission Line8.a_in" Tr5.prm_3 as Connection98
-        connect "Transmission Line8.b_in" Tr5.prm_2 as Connection99
-        connect "Transmission Line8.c_in" Tr5.prm_1 as Connection100
+        connect TL_6_31.a_in Tr5.prm_3 as Connection98
+        connect TL_6_31.b_in Tr5.prm_2 as Connection99
+        connect TL_6_31.c_in Tr5.prm_1 as Connection100
         connect "Gen 35.C" "Bus 35.C-" as Connection101
         [
             breakpoints = 13824, 7880; 13748, 7880; 13744, 7848
@@ -2697,17 +2669,17 @@ model "test4" {
             breakpoints = 14048, 4988; 14092, 4988
         ]
         connect "BUS 38 (Three-phase Meter4)2.C+" Junction19 as Connection119
-        connect Junction19 "Transmission Line10.c_out" as Connection120
+        connect Junction19 TL_29_38.c_out as Connection120
         connect "Constant Impedance Load7.C" Junction19 as Connection121
         connect "BUS 38 (Three-phase Meter4)2.B+" Junction20 as Connection122
-        connect Junction20 "Transmission Line10.b_out" as Connection123
+        connect Junction20 TL_29_38.b_out as Connection123
         connect "Constant Impedance Load7.B" Junction20 as Connection124
         connect "BUS 38 (Three-phase Meter4)2.A+" Junction21 as Connection125
-        connect Junction21 "Transmission Line10.a_out" as Connection126
+        connect Junction21 TL_29_38.a_out as Connection126
         connect "Constant Impedance Load7.A" Junction21 as Connection127
-        connect "Transmission Line10.a_in" Tr7.prm_3 as Connection128
-        connect "Transmission Line10.b_in" Tr7.prm_2 as Connection129
-        connect "Transmission Line10.c_in" Tr7.prm_1 as Connection130
+        connect TL_29_38.a_in Tr7.prm_3 as Connection128
+        connect TL_29_38.b_in Tr7.prm_2 as Connection129
+        connect TL_29_38.c_in Tr7.prm_1 as Connection130
         connect "Gen 37.C" "BUS 37 (Three-phase Meter4)3.C-" as Connection131
         [
             breakpoints = 7516, 3108; 7516, 3180; 7484, 3188
@@ -2720,18 +2692,6 @@ model "test4" {
         [
             breakpoints = 7328, 3172; 7284, 3172
         ]
-        connect "BUS 37 (Three-phase Meter4)3.C+" Junction22 as Connection134
-        connect Junction22 "Transmission Line11.c_out" as Connection135
-        connect "Constant Impedance Load8.C" Junction22 as Connection136
-        connect "BUS 37 (Three-phase Meter4)3.B+" Junction23 as Connection137
-        connect Junction23 "Transmission Line11.b_out" as Connection138
-        connect "Constant Impedance Load8.B" Junction23 as Connection139
-        connect "BUS 37 (Three-phase Meter4)3.A+" Junction24 as Connection140
-        connect Junction24 "Transmission Line11.a_out" as Connection141
-        connect "Constant Impedance Load8.A" Junction24 as Connection142
-        connect "Transmission Line11.a_in" Tr8.prm_3 as Connection143
-        connect "Transmission Line11.b_in" Tr8.prm_2 as Connection144
-        connect "Transmission Line11.c_in" Tr8.prm_1 as Connection145
         connect "Gen 30.C" "BUS 30 (Three-phase Meter4)4.C-" as Connection146
         [
             breakpoints = 6104, 3096; 6104, 3168; 6072, 3176
@@ -2902,12 +2862,12 @@ model "test4" {
         [
             breakpoints = 10604, 8880
         ]
-        connect TL-19-16.c_out "BUS 19 (Three-phase Meter4)6.C+" as Connection266
+        connect TL_16_19.c_out "BUS 19 (Three-phase Meter4)6.C+" as Connection266
         [
             breakpoints = 10976, 8760; 10880, 8764
         ]
-        connect TL-19-16.b_out "BUS 19 (Three-phase Meter4)6.B+" as Connection267
-        connect TL-19-16.a_out "BUS 19 (Three-phase Meter4)6.A+" as Connection268
+        connect TL_16_19.b_out "BUS 19 (Three-phase Meter4)6.B+" as Connection267
+        connect TL_16_19.a_out "BUS 19 (Three-phase Meter4)6.A+" as Connection268
         [
             breakpoints = 11012, 8772
         ]
@@ -2916,17 +2876,17 @@ model "test4" {
             breakpoints = 11920, 6908
         ]
         connect Junction43 "BUS 16.A-" as Connection270
-        connect TL-19-16.a_in Junction43 as Connection271
+        connect TL_16_19.a_in Junction43 as Connection271
         [
             breakpoints = 11924, 7084; 11880, 7024; 11880, 6900
         ]
         connect Junction44 "BUS 16.B-" as Connection273
-        connect TL-19-16.b_in Junction44 as Connection274
+        connect TL_16_19.b_in Junction44 as Connection274
         [
             breakpoints = 10924, 7044; 11788, 7036
         ]
         connect Junction45 "BUS 16.C-" as Connection276
-        connect TL-19-16.c_in Junction45 as Connection277
+        connect TL_16_19.c_in Junction45 as Connection277
         [
             breakpoints = 10964, 6904
         ]
@@ -2946,10 +2906,6 @@ model "test4" {
         [
             breakpoints = 8824, 4192
         ]
-        connect "Constant Impedance Load19.B" "Bus 29.B+" as Connection364
-        [
-            breakpoints = 10408, 4180
-        ]
         connect "Bus 26.B+" "Constant Impedance Load18.B" as Connection362
         [
             breakpoints = 8920, 4176
@@ -2957,14 +2913,6 @@ model "test4" {
         connect "Bus 26.A+" "Constant Impedance Load18.A" as Connection363
         [
             breakpoints = 9016, 4176
-        ]
-        connect "Bus 29.A+" "Constant Impedance Load19.A" as Connection361
-        [
-            breakpoints = 10504, 4180
-        ]
-        connect "Constant Impedance Load19.C" "Bus 29.C+" as Connection359
-        [
-            breakpoints = 10312, 4196
         ]
         connect "Transmission Line17.c_in" "Bus 24.C-" as Connection365
         [
@@ -3009,16 +2957,16 @@ model "test4" {
             breakpoints = 11784, 8124; 11736, 8340
         ]
         connect "BUS 16.C+" Junction49 as Connection377
-        connect Junction49 TL-16-17.c_out as Connection378
+        connect Junction49 TL_16_17.c_out as Connection378
         connect CIL16.C Junction49 as Connection379
         connect "BUS 16.B+" Junction50 as Connection380
-        connect Junction50 TL-16-17.b_out as Connection381
+        connect Junction50 TL_16_17.b_out as Connection381
         [
             breakpoints = 11776, 6748
         ]
         connect CIL16.B Junction50 as Connection382
         connect "BUS 16.A+" Junction51 as Connection383
-        connect Junction51 TL-16-17.a_out as Connection384
+        connect Junction51 TL_16_17.a_out as Connection384
         [
             breakpoints = 11804, 6728
         ]
@@ -3065,13 +3013,13 @@ model "test4" {
         ]
         connect Junction57 "BUS 22.C-" as Connection402
         connect "Constant Impedance Load12.C" Junction57 as Connection403
-        connect TL-16-17.c_in Junction58 as Connection410
+        connect TL_16_17.c_in Junction58 as Connection410
         [
             breakpoints = 11452, 6516
         ]
         connect Junction58 "BUS 17.C-" as Connection411
-        connect TL-17-27.c_out Junction58 as Connection412
-        connect TL-16-17.b_in Junction59 as Connection413
+        connect TL_17_27.c_out Junction58 as Connection412
+        connect TL_16_17.b_in Junction59 as Connection413
         [
             breakpoints = 11752, 6380
         ]
@@ -3079,8 +3027,8 @@ model "test4" {
         [
             breakpoints = 11096, 6420
         ]
-        connect TL-17-27.b_out Junction59 as Connection415
-        connect TL-16-17.a_in Junction60 as Connection416
+        connect TL_17_27.b_out Junction59 as Connection415
+        connect TL_16_17.a_in Junction60 as Connection416
         [
             breakpoints = 11772, 6312; 11772, 6320
         ]
@@ -3088,16 +3036,16 @@ model "test4" {
         [
             breakpoints = 11044, 6320
         ]
-        connect TL-17-27.a_out Junction60 as Connection418
-        connect TL-17-27.c_in "Bus 27.C-" as Connection419
+        connect TL_17_27.a_out Junction60 as Connection418
+        connect TL_17_27.c_in "Bus 27.C-" as Connection419
         [
             breakpoints = 11208, 5920
         ]
-        connect TL-17-27.b_in "Bus 27.B-" as Connection420
+        connect TL_17_27.b_in "Bus 27.B-" as Connection420
         [
             breakpoints = 11300, 5900
         ]
-        connect TL-17-27.a_in "Bus 27.A-" as Connection421
+        connect TL_17_27.a_in "Bus 27.A-" as Connection421
         [
             breakpoints = 11396, 5964
         ]
@@ -3106,7 +3054,7 @@ model "test4" {
         [
             breakpoints = 11204, 5788
         ]
-        connect "Transmission Line25.c_out" Junction61 as Connection424
+        connect TL_26_27.c_out Junction61 as Connection424
         [
             breakpoints = 11184, 5564
         ]
@@ -3115,7 +3063,7 @@ model "test4" {
             breakpoints = 11300, 5772
         ]
         connect Junction62 "Constant Impedance Load20.B" as Connection426
-        connect "Transmission Line25.b_out" Junction62 as Connection427
+        connect TL_26_27.b_out Junction62 as Connection427
         [
             breakpoints = 11200, 5580; 11192, 5760
         ]
@@ -3124,64 +3072,40 @@ model "test4" {
             breakpoints = 11396, 5772
         ]
         connect Junction63 "Constant Impedance Load20.A" as Connection429
-        connect "Transmission Line25.a_out" Junction63 as Connection430
+        connect TL_26_27.a_out Junction63 as Connection430
         [
             breakpoints = 11460, 5588; 11412, 5760
         ]
-        connect "Transmission Line25.c_in" Junction64 as Connection434
+        connect TL_26_27.c_in Junction64 as Connection434
         [
             breakpoints = 10980, 5180
         ]
         connect Junction64 "Bus 26.C-" as Connection435
-        connect TL-28-26.c_in Junction64 as Connection436
+        connect TL_26_28.c_in Junction64 as Connection436
         connect Junction65 "Bus 26.B-" as Connection438
-        connect TL-28-26.b_in Junction65 as Connection439
+        connect TL_26_28.b_in Junction65 as Connection439
         connect Junction66 "Bus 26.A-" as Connection441
-        connect TL-28-26.a_in Junction66 as Connection442
-        connect TL-28-26.c_out Junction67 as Connection446
+        connect TL_26_28.a_in Junction66 as Connection442
+        connect TL_26_28.c_out Junction67 as Connection446
         connect Junction67 "Bus 28.C-" as Connection447
         [
             breakpoints = 9536, 4344
         ]
-        connect "Transmission Line27.c_in" Junction67 as Connection448
-        connect TL-28-26.b_out Junction68 as Connection449
+        connect TL_28_29.c_in Junction67 as Connection448
+        connect TL_26_28.b_out Junction68 as Connection449
         connect Junction68 "Bus 28.B-" as Connection450
         [
             breakpoints = 9636, 4324
         ]
-        connect "Transmission Line27.b_in" Junction68 as Connection451
-        connect TL-28-26.a_out Junction69 as Connection452
+        connect TL_28_29.b_in Junction68 as Connection451
+        connect TL_26_28.a_out Junction69 as Connection452
         [
             breakpoints = 9728, 4308
         ]
         connect Junction69 "Bus 28.A-" as Connection453
-        connect "Transmission Line27.a_in" Junction69 as Connection454
+        connect TL_28_29.a_in Junction69 as Connection454
         [
             breakpoints = 9920, 4292
-        ]
-        connect "Transmission Line27.c_out" Junction70 as Connection458
-        connect Junction70 "Bus 29.C-" as Connection459
-        connect Tr7.sec_1 Junction70 as Connection460
-        [
-            breakpoints = 12512, 4924
-        ]
-        connect "Transmission Line27.b_out" Junction71 as Connection461
-        connect Junction71 "Bus 29.B-" as Connection462
-        [
-            breakpoints = 10408, 4348
-        ]
-        connect Tr7.sec_2 Junction71 as Connection463
-        [
-            breakpoints = 12896, 4908; 12544, 4892
-        ]
-        connect "Transmission Line27.a_out" Junction72 as Connection464
-        [
-            breakpoints = 12652, 4880
-        ]
-        connect Junction72 "Bus 29.A-" as Connection465
-        connect Tr7.sec_3 Junction72 as Connection466
-        [
-            breakpoints = 13112, 4864
         ]
         connect "Transmission Line13.c_in" "Bus 1.C-" as Connection473
         [
@@ -3212,15 +3136,15 @@ model "test4" {
             breakpoints = 3372, 5468; 3876, 5432
         ]
         connect "Bus 25.A+" Junction84 as Connection498
-        connect TL-2-25.a_in "Bus 25.A-" as Connection500
+        connect TL_2_25.a_in "Bus 25.A-" as Connection500
         [
             breakpoints = 4864, 4944
         ]
-        connect TL-2-25.b_in "Bus 25.B-" as Connection501
+        connect TL_2_25.b_in "Bus 25.B-" as Connection501
         [
             breakpoints = 4436, 4908; 4756, 4912
         ]
-        connect TL-2-25.c_in "Bus 25.C-" as Connection502
+        connect TL_2_25.c_in "Bus 25.C-" as Connection502
         [
             breakpoints = 4412, 4896; 4656, 4904
         ]
@@ -3244,36 +3168,36 @@ model "test4" {
             breakpoints = 4892, 4560
         ]
         connect CIL2.C Junction86 as Connection511
-        connect TL-2-25.c_out Junction86 as Connection513
+        connect TL_2_25.c_out Junction86 as Connection513
         [
             breakpoints = 4988, 5376; 4524, 5388
         ]
         connect CIL2.B Junction87 as Connection514
-        connect TL-2-25.b_out Junction87 as Connection516
+        connect TL_2_25.b_out Junction87 as Connection516
         [
             breakpoints = 5036, 5464; 4964, 5460; 4960, 5392
         ]
         connect "Bus 2.A+" Junction88 as Connection517
-        connect TL-2-25.a_out Junction88 as Connection519
+        connect TL_2_25.a_out Junction88 as Connection519
         [
             breakpoints = 5064, 5480; 4916, 5468; 4916, 5408
         ]
-        connect "Transmission Line31.a_out" Tr8.sec_3 as Connection520
+        connect TL_25_37.a_out Tr8.sec_3 as Connection520
         [
             breakpoints = 7312, 4004
         ]
-        connect "Transmission Line31.b_out" Tr8.sec_2 as Connection521
-        connect "Transmission Line31.c_out" Tr8.sec_1 as Connection522
-        connect "Transmission Line31.a_in" Junction85 as Connection523
+        connect TL_25_37.b_out Tr8.sec_2 as Connection521
+        connect TL_25_37.c_out Tr8.sec_1 as Connection522
+        connect TL_25_37.a_in Junction85 as Connection523
         connect "Constant Impedance Load23.B" Junction89 as Connection524
         connect Junction89 Junction83 as Connection525
-        connect "Transmission Line31.b_in" Junction89 as Connection526
+        connect TL_25_37.b_in Junction89 as Connection526
         [
             breakpoints = 7364, 4744
         ]
         connect "Constant Impedance Load23.A" Junction90 as Connection527
         connect Junction90 Junction84 as Connection528
-        connect "Transmission Line31.c_in" Junction90 as Connection529
+        connect TL_25_37.c_in Junction90 as Connection529
         [
             breakpoints = 7396, 4720; 6740, 4732
         ]
@@ -3301,31 +3225,31 @@ model "test4" {
         [
             breakpoints = 3676, 5900
         ]
-        connect "Transmission Line25.a_in" Junction91 as Connection537
+        connect TL_26_27.a_in Junction91 as Connection537
         [
             breakpoints = 11340, 5124; 11216, 5108
         ]
         connect Junction91 Junction66 as Connection538
-        connect "Transmission Line32.c_out" Junction91 as Connection539
-        connect "Transmission Line25.b_in" Junction92 as Connection540
+        connect TL_25_26.c_out Junction91 as Connection539
+        connect TL_26_27.b_in Junction92 as Connection540
         [
             breakpoints = 11320, 5140; 11060, 5120
         ]
         connect Junction92 Junction65 as Connection541
-        connect "Transmission Line32.b_out" Junction92 as Connection542
-        connect "Transmission Line32.a_out" Junction64 as Connection543
+        connect TL_25_26.b_out Junction92 as Connection542
+        connect TL_25_26.a_out Junction64 as Connection543
         connect "Bus 25.C+" Junction93 as Connection544
         connect Junction93 Junction85 as Connection545
         [
             breakpoints = 6540, 4796
         ]
-        connect "Transmission Line32.a_in" Junction93 as Connection546
+        connect TL_25_26.a_in Junction93 as Connection546
         [
             breakpoints = 6536, 4796
         ]
         connect "Bus 25.B+" Junction94 as Connection547
         connect Junction94 Junction83 as Connection548
-        connect "Transmission Line32.b_in" Junction95 as Connection550
+        connect TL_25_26.b_in Junction95 as Connection550
         [
             breakpoints = 7464, 4364; 7460, 4808
         ]
@@ -3333,7 +3257,7 @@ model "test4" {
         [
             breakpoints = 6632, 4804
         ]
-        connect "Transmission Line32.c_in" Junction95 as Connection552
+        connect TL_25_26.c_in Junction95 as Connection552
         [
             breakpoints = 7476, 4360; 7468, 4820
         ]
@@ -3342,42 +3266,42 @@ model "test4" {
         connect Tr1.sec_3 "Transmission Line33.a_out" as Connection555
         connect "Transmission Line33.c_in" Junction99 as Connection589
         connect Junction99 "Bus 10.C-" as Connection590
-        connect TL-10-11.c_out Junction99 as Connection591
+        connect TL_10_11.c_out Junction99 as Connection591
         [
             breakpoints = 9628, 9212
         ]
         connect "Transmission Line33.b_in" Junction100 as Connection592
         connect Junction100 "Bus 10.B-" as Connection593
-        connect TL-10-11.b_out Junction100 as Connection594
+        connect TL_10_11.b_out Junction100 as Connection594
         [
             breakpoints = 9652, 8876; 9676, 9200
         ]
         connect "Transmission Line33.a_in" Junction101 as Connection595
         connect Junction101 "Bus 10.A-" as Connection596
-        connect TL-10-11.a_out Junction101 as Connection597
+        connect TL_10_11.a_out Junction101 as Connection597
         [
             breakpoints = 9668, 8860; 9672, 9184
         ]
-        connect TL-10-11.c_in Junction102 as Connection598
+        connect TL_10_11.c_in Junction102 as Connection598
         connect Junction102 "Bus 11.C-" as Connection599
-        connect TL11-12.c_out Junction102 as Connection600
+        connect TL_11_12.c_out Junction102 as Connection600
         [
             breakpoints = 8824, 8684; 8840, 9044; 9208, 9088; 9164, 8880
         ]
-        connect TL-10-11.b_in Junction103 as Connection601
+        connect TL_10_11.b_in Junction103 as Connection601
         connect Junction103 "Bus 11.B-" as Connection602
-        connect TL11-12.b_out Junction103 as Connection603
-        connect TL-10-11.a_in Junction104 as Connection604
+        connect TL_11_12.b_out Junction103 as Connection603
+        connect TL_10_11.a_in Junction104 as Connection604
         connect Junction104 "Bus 11.A-" as Connection605
-        connect TL11-12.a_out Junction104 as Connection606
-        connect TL11-12.b_in Tr12-14.prm_2 as Connection607
-        connect TL11-12.a_in Tr12-14.prm_3 as Connection608
-        connect TL11-12.c_in Tr12-14.prm_1 as Connection609
+        connect TL_11_12.a_out Junction104 as Connection606
+        connect TL_11_12.b_in Tr12-14.prm_2 as Connection607
+        connect TL_11_12.a_in Tr12-14.prm_3 as Connection608
+        connect TL_11_12.c_in Tr12-14.prm_1 as Connection609
         connect "Bus 10.C+" Junction105 as Connection616
         [
             breakpoints = 9888, 9048
         ]
-        connect Junction105 TL-10-13.c_out as Connection617
+        connect Junction105 TL_10_13.c_out as Connection617
         [
             breakpoints = 9864, 9052; 9788, 8808
         ]
@@ -3386,12 +3310,12 @@ model "test4" {
             breakpoints = 9868, 9044
         ]
         connect "Bus 10.B+" Junction106 as Connection619
-        connect Junction106 TL-10-13.b_out as Connection620
+        connect Junction106 TL_10_13.b_out as Connection620
         [
             breakpoints = 9984, 9044; 10144, 9044
         ]
         connect "Constant Impedance Load24.B" Junction106 as Connection621
-        connect TL-10-13.a_out Junction107 as Connection622
+        connect TL_10_13.a_out Junction107 as Connection622
         [
             breakpoints = 10132, 9072
         ]
@@ -3433,69 +3357,69 @@ model "test4" {
         [
             breakpoints = 9524, 8020; 9336, 8136; 9072, 8140
         ]
-        connect TL-10-13.a_in Junction111 as Connection643
+        connect TL_10_13.a_in Junction111 as Connection643
         connect Junction111 "Bus 13.A-" as Connection644
-        connect TL-10-13.b_in Junction112 as Connection646
+        connect TL_10_13.b_in Junction112 as Connection646
         connect Junction112 "Bus 13.B-" as Connection647
-        connect TL-10-13.c_in Junction113 as Connection649
+        connect TL_10_13.c_in Junction113 as Connection649
         connect Junction113 "Bus 13.C-" as Connection650
         connect Tr12-13.sec_1 Junction114 as Connection658
         connect Junction114 Junction113 as Connection659
-        connect TL-13-14.a_in Junction114 as Connection660
+        connect TL_13_14.a_in Junction114 as Connection660
         connect Tr12-13.sec_2 Junction115 as Connection661
         connect Junction115 Junction112 as Connection662
-        connect TL-13-14.b_in Junction115 as Connection663
+        connect TL_13_14.b_in Junction115 as Connection663
         connect Tr12-13.sec_3 Junction116 as Connection664
         connect Junction116 Junction111 as Connection665
-        connect TL-13-14.c_in Junction116 as Connection666
+        connect TL_13_14.c_in Junction116 as Connection666
         connect "Bus 14.C+" Junction117 as Connection673
         connect Junction117 CIL14.C as Connection674
-        connect TL-14-15.a_in Junction117 as Connection675
+        connect TL_14_15.a_in Junction117 as Connection675
         [
             breakpoints = 10292, 7436; 10164, 7388
         ]
         connect "Bus 14.B+" Junction118 as Connection676
         connect Junction118 CIL14.B as Connection677
-        connect TL-14-15.b_in Junction118 as Connection678
+        connect TL_14_15.b_in Junction118 as Connection678
         [
             breakpoints = 10420, 7488; 10164, 7472; 10144, 7408; 10036, 7396; 9992, 7396; 9992, 7396
         ]
         connect "Bus 14.A+" Junction119 as Connection679
         connect Junction119 CIL14.A as Connection680
-        connect TL-14-15.c_in Junction119 as Connection681
+        connect TL_14_15.c_in Junction119 as Connection681
         [
             breakpoints = 10424, 7528; 10144, 7500; 10136, 7420
         ]
-        connect TL-14-15.a_out Junction120 as Connection682
+        connect TL_14_15.a_out Junction120 as Connection682
         [
             breakpoints = 10412, 7124; 10396, 7080
         ]
         connect Junction120 "Bus 15.C-" as Connection683
-        connect TL-15-16.a_in Junction120 as Connection684
+        connect TL_15_16.a_in Junction120 as Connection684
         [
             breakpoints = 10744, 7060
         ]
-        connect TL-14-15.b_out Junction121 as Connection685
+        connect TL_14_15.b_out Junction121 as Connection685
         [
             breakpoints = 10464, 7100; 10484, 7092
         ]
         connect Junction121 "Bus 15.B-" as Connection686
-        connect TL-15-16.b_in Junction121 as Connection687
+        connect TL_15_16.b_in Junction121 as Connection687
         [
             breakpoints = 10736, 7156; 10728, 7080
         ]
-        connect TL-14-15.c_out Junction122 as Connection688
+        connect TL_14_15.c_out Junction122 as Connection688
         [
             breakpoints = 10492, 7136; 10608, 7132
         ]
         connect Junction122 "Bus 15.A-" as Connection689
-        connect TL-15-16.c_in Junction122 as Connection690
+        connect TL_15_16.c_in Junction122 as Connection690
         [
             breakpoints = 10672, 7160; 10672, 7100
         ]
         connect Junction37 Junction123 as Connection691
         connect Junction123 Junction45 as Connection692
-        connect TL-15-16.a_out Junction123 as Connection693
+        connect TL_15_16.a_out Junction123 as Connection693
         [
             breakpoints = 11140, 6916
         ]
@@ -3504,7 +3428,7 @@ model "test4" {
             breakpoints = 11808, 6932
         ]
         connect Junction124 Junction44 as Connection695
-        connect TL-15-16.b_out Junction124 as Connection696
+        connect TL_15_16.b_out Junction124 as Connection696
         [
             breakpoints = 11752, 7132
         ]
@@ -3516,7 +3440,7 @@ model "test4" {
         [
             breakpoints = 11924, 6908
         ]
-        connect TL-15-16.c_out Junction125 as Connection699
+        connect TL_15_16.c_out Junction125 as Connection699
         [
             breakpoints = 11912, 7128
         ]
@@ -3528,30 +3452,30 @@ model "test4" {
         [
             breakpoints = 8068, 7184
         ]
-        connect TL-13-14.c_out Junction126 as Connection709
+        connect TL_13_14.c_out Junction126 as Connection709
         [
             breakpoints = 9996, 7576; 10112, 7572
         ]
         connect Junction126 "Bus 14.A-" as Connection710
-        connect TL-14-4.c_out Junction126 as Connection711
+        connect TL_4_14.c_out Junction126 as Connection711
         [
             breakpoints = 9164, 7524; 9184, 7552; 10088, 7544; 10088, 7544
         ]
-        connect TL-13-14.b_out Junction127 as Connection712
+        connect TL_13_14.b_out Junction127 as Connection712
         [
             breakpoints = 9968, 7540; 9988, 7532
         ]
         connect Junction127 "Bus 14.B-" as Connection713
-        connect TL-14-4.b_out Junction127 as Connection714
+        connect TL_4_14.b_out Junction127 as Connection714
         [
             breakpoints = 9212, 7328; 9216, 7524
         ]
-        connect TL-13-14.a_out Junction128 as Connection715
+        connect TL_13_14.a_out Junction128 as Connection715
         [
             breakpoints = 9916, 7564; 9900, 7520
         ]
         connect Junction128 "Bus 14.C-" as Connection716
-        connect TL-14-4.a_out Junction128 as Connection717
+        connect TL_4_14.a_out Junction128 as Connection717
         [
             breakpoints = 9236, 7304; 9236, 7496
         ]
@@ -3567,7 +3491,7 @@ model "test4" {
         [
             breakpoints = 8140, 7180
         ]
-        connect TL-14-4.c_in Junction129 as Connection724
+        connect TL_4_14.c_in Junction129 as Connection724
         [
             breakpoints = 8408, 7360; 8360, 7264
         ]
@@ -3575,7 +3499,7 @@ model "test4" {
         [
             breakpoints = 7784, 7368; 8176, 7336
         ]
-        connect TL-14-4.b_in Junction130 as Connection727
+        connect TL_4_14.b_in Junction130 as Connection727
         [
             breakpoints = 8300, 7344; 8216, 7412; 8068, 7404
         ]
@@ -3583,7 +3507,7 @@ model "test4" {
         [
             breakpoints = 7800, 7028; 7812, 7336
         ]
-        connect TL-14-4.a_in Junction131 as Connection730
+        connect TL_4_14.a_in Junction131 as Connection730
         [
             breakpoints = 8316, 7428; 7948, 7412
         ]
@@ -3597,12 +3521,12 @@ model "test4" {
             breakpoints = 4104, 5544
         ]
         connect Junction132 "Bus 2.A-" as Connection738
-        connect TL2-3.a_in Junction132 as Connection739
+        connect TL_2_3.a_in Junction132 as Connection739
         [
             breakpoints = 5024, 6028; 4896, 5520
         ]
         connect Junction133 "Bus 2.B-" as Connection741
-        connect TL2-3.b_in Junction133 as Connection742
+        connect TL_2_3.b_in Junction133 as Connection742
         [
             breakpoints = 4792, 6080; 4600, 5600
         ]
@@ -3611,7 +3535,7 @@ model "test4" {
             breakpoints = 3384, 5504; 4008, 5472
         ]
         connect Junction134 Junction133 as Connection744
-        connect TL2-3.c_in Junction134 as Connection745
+        connect TL_2_3.c_in Junction134 as Connection745
         [
             breakpoints = 4460, 6068; 4380, 5564
         ]
@@ -3619,17 +3543,17 @@ model "test4" {
         [
             breakpoints = 7524, 6804; 7628, 6796
         ]
-        connect TL2-3.a_out Junction135 as Connection748
+        connect TL_2_3.a_out Junction135 as Connection748
         [
             breakpoints = 7732, 6324; 7708, 6760
         ]
         connect Junction136 "Bus 3.B-" as Connection750
-        connect TL2-3.b_out Junction136 as Connection751
+        connect TL_2_3.b_out Junction136 as Connection751
         [
             breakpoints = 7308, 6292; 7340, 6728; 7536, 6728
         ]
         connect Junction137 "Bus 3.C-" as Connection753
-        connect TL2-3.c_out Junction137 as Connection754
+        connect TL_2_3.c_out Junction137 as Connection754
         [
             breakpoints = 7256, 6364; 7308, 6772
         ]
@@ -3647,7 +3571,7 @@ model "test4" {
             breakpoints = 10908, 6320
         ]
         connect Junction138 "BUS 17.A+" as Connection762
-        connect TL17-18.a_out Junction138 as Connection763
+        connect TL_17_18.a_out Junction138 as Connection763
         [
             breakpoints = 10672, 6344; 10920, 6360
         ]
@@ -3656,7 +3580,7 @@ model "test4" {
             breakpoints = 10820, 6408
         ]
         connect Junction139 "BUS 17.B+" as Connection765
-        connect TL17-18.b_out Junction139 as Connection766
+        connect TL_17_18.b_out Junction139 as Connection766
         [
             breakpoints = 10832, 6448
         ]
@@ -3665,7 +3589,7 @@ model "test4" {
         [
             breakpoints = 10764, 6528
         ]
-        connect TL17-18.c_out Junction140 as Connection769
+        connect TL_17_18.c_out Junction140 as Connection769
         connect Junction135 Junction141 as Connection770
         connect Junction141 "Bus 3.A-" as Connection771
         connect TL3-6.c_in Junction141 as Connection772
@@ -3693,16 +3617,16 @@ model "test4" {
         [
             breakpoints = 8068, 6856; 7432, 6820; 7432, 6856; 7432, 6864; 7432, 6836; 7432, 6824; 7432, 6804
         ]
-        connect TL17-18.a_in Junction144 as Connection779
+        connect TL_17_18.a_in Junction144 as Connection779
         connect Junction144 "Bus 18.A-" as Connection780
         connect TL3-6.c_out Junction144 as Connection781
-        connect TL17-18.b_in Junction145 as Connection782
+        connect TL_17_18.b_in Junction145 as Connection782
         [
             breakpoints = 9212, 6448
         ]
         connect Junction145 "Bus 18.B-" as Connection783
         connect TL3-6.b_out Junction145 as Connection784
-        connect TL17-18.c_in Junction146 as Connection785
+        connect TL_17_18.c_in Junction146 as Connection785
         [
             breakpoints = 9092, 6452
         ]
@@ -3832,38 +3756,38 @@ model "test4" {
             breakpoints = 7692, 7396; 7908, 7388; 7928, 7288; 7972, 7288; 7968, 7288
         ]
         connect Bus6.C+ Junction168 as Connection878
-        connect Junction168 TL6-7.c_out as Connection879
+        connect Junction168 TL_6_7.c_out as Connection879
         connect Bus6.B+ Junction169 as Connection881
-        connect Junction169 TL6-7.b_out as Connection882
-        connect Junction170 TL6-7.a_out as Connection885
+        connect Junction169 TL_6_7.b_out as Connection882
+        connect Junction170 TL_6_7.a_out as Connection885
         connect Tr5.sec_3 Bus6.A- as Connection887
         connect Tr5.sec_2 Bus6.B- as Connection888
         connect Tr5.sec_1 Bus6.C- as Connection889
-        connect TL6-7.c_in Bus7.C- as Connection890
+        connect TL_6_7.c_in Bus7.C- as Connection890
         [
             breakpoints = 7220, 9548; 6916, 9492
         ]
-        connect TL6-7.b_in Bus7.B- as Connection891
+        connect TL_6_7.b_in Bus7.B- as Connection891
         [
             breakpoints = 7240, 9516; 7004, 9496
         ]
-        connect TL6-7.a_in Bus7.A- as Connection892
+        connect TL_6_7.a_in Bus7.A- as Connection892
         [
             breakpoints = 7248, 9496; 7100, 9480
         ]
         connect Bus6.A+ Junction171 as Connection893
         connect Junction171 Junction170 as Connection894
-        connect TL-11-6.c_in Junction171 as Connection895
+        connect TL_6_11.c_in Junction171 as Connection895
         [
             breakpoints = 7568, 10176
         ]
         connect Junction172 Junction169 as Connection897
-        connect TL-11-6.b_in Junction172 as Connection898
+        connect TL_6_11.b_in Junction172 as Connection898
         [
             breakpoints = 7524, 9776; 7484, 10124
         ]
         connect Junction173 Junction168 as Connection900
-        connect TL-11-6.a_in Junction173 as Connection901
+        connect TL_6_11.a_in Junction173 as Connection901
         [
             breakpoints = 7480, 9736; 7432, 10076
         ]
@@ -3872,7 +3796,7 @@ model "test4" {
         [
             breakpoints = 8996, 8944
         ]
-        connect TL-11-6.a_out Junction174 as Connection904
+        connect TL_6_11.a_out Junction174 as Connection904
         [
             breakpoints = 8860, 9720
         ]
@@ -3881,7 +3805,7 @@ model "test4" {
         [
             breakpoints = 9008, 8876
         ]
-        connect TL-11-6.b_out Junction175 as Connection907
+        connect TL_6_11.b_out Junction175 as Connection907
         [
             breakpoints = 9032, 9748
         ]
@@ -3890,7 +3814,7 @@ model "test4" {
         [
             breakpoints = 9000, 8804
         ]
-        connect TL-11-6.c_out Junction176 as Connection910
+        connect TL_6_11.c_out Junction176 as Connection910
         [
             breakpoints = 8564, 9780; 8692, 8728; 8996, 8728; 9008, 8764; 9004, 8764; 8996, 8784
         ]
@@ -3938,21 +3862,6 @@ model "test4" {
         connect TL6-8.c_in Junction182 as Connection928
         [
             breakpoints = 7648, 9696; 7452, 9716
-        ]
-        connect "Bus 15.A+" Junction183 as Connection929
-        connect Junction183 "Constant Impedance Load29.A" as Connection930
-        connect TL-14-16.c_out Junction183 as Connection931
-        connect "Bus 15.B+" Junction184 as Connection932
-        connect Junction184 "Constant Impedance Load29.B" as Connection933
-        connect TL-14-16.b_out Junction184 as Connection934
-        [
-            breakpoints = 10332, 6984; 10344, 6952
-        ]
-        connect "Bus 15.C+" Junction185 as Connection935
-        connect Junction185 "Constant Impedance Load29.C" as Connection936
-        connect TL-14-16.a_out Junction185 as Connection937
-        [
-            breakpoints = 10304, 6980; 10316, 6928
         ]
         connect Constant1.out G31._ as Connection956
         connect G31.Vfd Constant2.out as Connection957
@@ -4003,6 +3912,84 @@ model "test4" {
         connect Junction2 "Constant Impedance Load1.B" as Connection982
         [
             breakpoints = 9980, 10296; 9972, 10236
+        ]
+        connect "Bus 15.B+" "Constant Impedance Load29.B" as Connection985
+        [
+            breakpoints = 10492, 6952
+        ]
+        connect "Bus 15.A+" "Constant Impedance Load29.A" as Connection987
+        [
+            breakpoints = 10588, 6968
+        ]
+        connect "Bus 15.C+" "Constant Impedance Load29.C" as Connection986
+        [
+            breakpoints = 10396, 6936
+        ]
+        connect Tr7.sec_1 "Bus 29.C-" as Connection988
+        [
+            breakpoints = 12512, 4924; 10312, 4288
+        ]
+        connect "Bus 29.B-" Tr7.sec_2 as Connection989
+        [
+            breakpoints = 10408, 4348; 10408, 4344; 12544, 4892; 12896, 4908
+        ]
+        connect Tr7.sec_3 "Bus 29.A-" as Connection990
+        [
+            breakpoints = 13112, 4864; 12652, 4860
+        ]
+        connect "Bus 29.A+" Junction183 as Connection991
+        [
+            breakpoints = 10504, 4180
+        ]
+        connect Junction183 "Constant Impedance Load19.A" as Connection992
+        connect TL_28_29.a_out Junction183 as Connection993
+        [
+            breakpoints = 10208, 3856; 10644, 3864; 10540, 4172
+        ]
+        connect "Constant Impedance Load19.B" Junction184 as Connection994
+        connect Junction184 "Bus 29.B+" as Connection995
+        [
+            breakpoints = 10408, 4180
+        ]
+        connect TL_28_29.b_out Junction184 as Connection996
+        [
+            breakpoints = 10268, 4344; 10284, 4116
+        ]
+        connect "Constant Impedance Load19.C" Junction185 as Connection997
+        connect Junction185 "Bus 29.C+" as Connection998
+        [
+            breakpoints = 10312, 4196
+        ]
+        connect TL_28_29.c_out Junction185 as Connection999
+        [
+            breakpoints = 10276, 4344; 10296, 4180
+        ]
+        connect "BUS 37 (Three-phase Meter4)3.A+" Junction186 as Connection1003
+        [
+            breakpoints = 7288, 3300
+        ]
+        connect Junction186 "Constant Impedance Load8.A" as Connection1004
+        connect Tr8.prm_1 Junction186 as Connection1005
+        [
+            breakpoints = 7456, 3616; 7244, 3592; 7268, 3344
+        ]
+        connect "BUS 37 (Three-phase Meter4)3.B+" Junction187 as Connection1006
+        [
+            breakpoints = 7384, 3300
+        ]
+        connect Junction187 "Constant Impedance Load8.B" as Connection1007
+        connect Tr8.prm_2 Junction187 as Connection1008
+        [
+            breakpoints = 7404, 3580; 7260, 3544; 7308, 3352
+        ]
+        connect "BUS 37 (Three-phase Meter4)3.C+" Junction188 as Connection1009
+        [
+            breakpoints = 7480, 3284
+        ]
+        connect Junction188 "Constant Impedance Load8.C" as Connection1010
+        connect Tr8.prm_3 Junction188 as Connection1011
+        [
+            breakpoints = 7304, 3844; 7616, 3828; 7544, 3348
         ]
     }
 
@@ -4277,58 +4264,43 @@ model "test4" {
         # To get the model file path, use 'mdl.get_model_file_path()'
         # To print information to the console, use info()
         
-        from math import hypot, pi
+        c = mdl.get_item("G31")   # add parent=sub if it's nested
+        if c is None:
+            info("Component not found")
+        else:
+            for k, v in mdl.get_property_values(c).items():
+                info(f"{k}: {v}")
+                
+        import math
+        F, WB = 60.0, 2*math.pi*60
+        WM = 2*math.pi*1800/60
+        PU = dict(Ra=.003, Xl=.15, Xd=1.8, Xq=1.7, Xd1=.30, Xd2=.22, Xq2=.25,
+                  Td1=6.5, Td2=.04, Tq2=.07)
         
-        SYSTEM_FREQUENCY_HZ = 60.0
-        ASSUMED_RPM = 1800.0       # Assumes a four-pole, 60 Hz machine
-        INITIAL_ROTOR_ANGLE_DEG = 0.0
+        # bus: (S_MVA, P_dispatch_MW, kV_LL, H)
+        GEN = {30: (350, 250, 16.5, 5), 31: (800, 571.3, 16.5, 5), 32: (750, 650, 16.5, 5),
+               33: (750, 632, 16.5, 5), 34: (650, 508, 16.5, 5), 35: (800, 650, 16.5, 5),
+               36: (650, 560, 16.5, 5), 37: (650, 540, 16.5, 5), 38: (1000, 830, 16.5, 5),
+               39: (1200, 1000, 345.0, 10)}
         
-        # Bus: (active power MW, reactive power Mvar, voltage setpoint pu)
-        generator_data = {
-            30: (250.0,   83.211, 1.0475),
-            31: (571.3,  363.936, 0.9820),
-            32: (650.0,    1.533, 0.9831),
-            33: (632.0,   69.667, 0.9972),
-            34: (508.0,  148.790, 1.0123),
-            35: (650.0,  167.043, 1.0493),
-            36: (560.0,   75.449, 1.0635),
-            37: (540.0,  -35.347, 1.0278),
-            38: (830.0,   -0.473, 1.0265),
-            39: (1000.0, -36.487, 1.0300),
-        }
-        
-        omega_rad_s = 2 * pi * ASSUMED_RPM / 60.0
-        generators = {}
-        
-        for bus, (p_mw, q_mvar, voltage_pu) in generator_data.items():
-            p_w = p_mw * 1e6
-            q_var = q_mvar * 1e6
-        
-            # Apparent power at the listed operating point.
-            # Treat as a provisional minimum, not a verified machine nameplate rating.
-            s_va = hypot(p_w, q_var)
-        
-            # Approximate mechanical torque; ignores machine losses.
-            torque_nm = p_w / omega_rad_s
-        
-            generators[f"Gen {bus}"] = {
-                "nominal_active_power_W": p_w,
-                "provisional_apparent_power_VA": s_va,
-                "nominal_frequency_Hz": SYSTEM_FREQUENCY_HZ,
-                "assumed_nominal_speed_rpm": ASSUMED_RPM,
-                "initial_rotor_mechanical_angle_deg": INITIAL_ROTOR_ANGLE_DEG,
-                "mechanical_torque_estimate_Nm": torque_nm,
-                "power_flow_voltage_setpoint_pu": voltage_pu,
-                "inertia_kg_m2": None,       # Not provided in the case data
-                "nominal_voltage_V": None,   # Bus voltage bases are missing
-            }
-        
-        for name, settings in generators.items():
-            print(f"\n{name}")
-            for key, value in settings.items():
-                if isinstance(value, float):
-                    print(f"  {key}: {value:.4f}")
-                else:
-                    print(f"  {key}: {value}")
+        def machine(bus, si=True):
+            S_mva, P_mw, kv, H = GEN[bus]
+            S, V = S_mva*1e6, kv*1e3
+            p = PU
+            Lmd, Lmq = p["Xd"]-p["Xl"], p["Xq"]-p["Xl"]
+            Llfd = 1/(1/(p["Xd1"]-p["Xl"]) - 1/Lmd)
+            Llkd = 1/(1/(p["Xd2"]-p["Xl"]) - 1/Lmd - 1/Llfd)
+            Llkq = 1/(1/(p["Xq2"]-p["Xl"]) - 1/Lmq)
+            Rfd = (Llfd+Lmd)/(WB*p["Td1"])
+            Rkd = (Llkd + 1/(1/Lmd+1/Llfd))/(WB*p["Td2"])
+            Rkq = (Llkq+Lmq)/(WB*p["Tq2"])
+            zb = V**2/S
+            zr, lr = (zb, zb/WB) if si else (1, 1)
+            return dict(Vll=V, S=S, Power=0.9*S, Freq=60, RPM=1800,
+                        J=2*H*S/WM**2,
+                        rs=p["Ra"]*zr, Lls=p["Xl"]*lr, Lmd=Lmd*lr, Lmq=Lmq*lr,
+                        Llfd=Llfd*lr, rfd=Rfd*zr, Llkd=Llkd*lr, rkd=Rkd*zr,
+                        Llkq=Llkq*lr, rkq=Rkq*zr,
+                        torque_Nm=P_mw*1e6/WM)
     ENDCODE
 }
