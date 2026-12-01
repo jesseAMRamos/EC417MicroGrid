@@ -38,17 +38,15 @@ def config_TL(fromB, toB, R, X, length, B=0.0):
     set_prop(prop(tl, "model_def"), "RLC")
     set_prop(prop(tl, "unit_sys"), "metric")
     set_prop(prop(tl, "Length_metric"), length)
-    Rf = R*Zbase/(length)
-    Xf = X*Zbase/(length*W)
+
+    Rf = R * Zbase / length                 # ohm/km
+    Lf = X * Zbase / (length * W)           # H/km
+    Cf = B / Zbase / (length * W)           # F/km
     
     set_prop(prop(tl, "R_metric"), diag(Rf))
-    # Works under assuption of constant frequency
-    if Xf <= 0:
-        set_prop(prop(tl, "C_metric"), diag(Xf))
-        set_prop(prop(tl, "L_metric"), diag(0))
-    else:
-        set_prop(prop(tl, "L_metric"), diag(Xf))
-        set_prop(prop(tl, "C_metric"), diag(0))
+    set_prop(prop(tl, "C_metric"), diag(Cf))
+    set_prop(prop(tl, "L_metric"), diag(Lf))
+    
     return 1
 #config_TL(6, 11, 1, 1, 40)     # test; replace with a loop over `lines` once columns are confirmed
 count = 0
