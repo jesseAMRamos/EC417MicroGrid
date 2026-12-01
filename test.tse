@@ -79,18 +79,18 @@ model "test.tse" {
     }
 
     component Subsystem Root {
-        component "core/Ground" GND {
-        }
-        [
-            position = 8300, 8300
-        ]
-
         component "core/Three-phase Meter" "meter #3" {
             Ts = "replaced_by_execution_rate"
         }
         [
             position = 9000, 9000
             size = 56, 240
+        ]
+
+        component "core/Ground" GND {
+        }
+        [
+            position = 9000, 9500
         ]
 
         component "core/Diesel Genset" "gen #3" {
@@ -108,89 +108,128 @@ model "test.tse" {
             position = 8848, 9300
         ]
 
-        component "core/Constant" "Gen_On #3" {
+        component "core/Constant" "Gen_On #3 Generator" {
         }
         [
             position = 8800, 9300
         ]
 
-        component "core/Constant" "Vref #3" {
+        component "core/Constant" "Vref #3 Generator" {
         }
         [
             position = 8800, 9360
         ]
 
-        component "core/Constant" "wref #3" {
+        component "core/Constant" "wref #3 Generator" {
         }
         [
             position = 8800, 9420
         ]
 
-        component "core/Constant" "Pref #3" {
+        component "core/Constant" "Pref #3 Generator" {
             value = "1.05"
         }
         [
             position = 8800, 9480
         ]
 
-        component "core/Constant" "pf_ref #3" {
+        component "core/Constant" "pf_ref #3 Generator" {
             value = "1.01"
         }
         [
             position = 8800, 9540
         ]
 
-        component "core/Constant" "Gen_OP_mode #3" {
+        component "core/Constant" "Gen_OP_mode #3 Generator" {
             value = "2"
         }
         [
             position = 8800, 9600
         ]
 
-        component "core/Constant" "Gen_Control_mode #3" {
+        component "core/Constant" "Gen_Control_mode #3 Generator" {
             value = "0"
         }
         [
             position = 8800, 9660
         ]
 
-        component "core/Constant" "Load_share_on #3" {
+        component "core/Constant" "Load_share_on #3 Generator" {
             value = "0"
         }
         [
             position = 8800, 9720
         ]
 
-        component "core/Constant" "Load_share #3" {
+        component "core/Constant" "Load_share #3 Generator" {
             value = "0"
         }
         [
             position = 8800, 9780
         ]
 
-        component "core/Three-phase Variable Load" Load3 {
+        component "core/Three-phase Variable Load" "Load 3" {
+            enable_ext_ref = "True"
         }
         [
-            position = 9300, 9152
+            position = 9500, 9300
         ]
 
-        connect "Gen_On #3.out" "GenConfig #3.in" as Connection1
-        connect "Vref #3.out" "GenConfig #3.in1" as Connection2
-        connect "wref #3.out" "GenConfig #3.in2" as Connection3
-        connect "Pref #3.out" "GenConfig #3.in3" as Connection4
-        connect "pf_ref #3.out" "GenConfig #3.in4" as Connection5
-        connect "Gen_OP_mode #3.out" "GenConfig #3.in5" as Connection6
-        connect "Gen_Control_mode #3.out" "GenConfig #3.in6" as Connection7
-        connect "Load_share_on #3.out" "GenConfig #3.in7" as Connection8
-        connect "Load_share #3.out" "GenConfig #3.in8" as Connection9
+        component "core/Constant" "Enable_ext #3 Load" {
+        }
+        [
+            position = 9200, 9300
+        ]
+
+        component "core/Constant" "ROC_ext #3 Load" {
+            value = "0.2"
+        }
+        [
+            position = 9200, 9360
+        ]
+
+        component "core/Constant" "Balance_en_ext #3 Load" {
+        }
+        [
+            position = 9200, 9420
+        ]
+
+        component "core/Constant" "Pref_bal_ext #3 Load" {
+            value = "0.5"
+        }
+        [
+            position = 9200, 9480
+        ]
+
+        component "core/Constant" "Qref_bal_ext #3 Load" {
+            value = "0.2"
+        }
+        [
+            position = 9200, 9540
+        ]
+
+        connect "Gen_On #3 Generator.out" "GenConfig #3.in" as Connection1
+        connect "Vref #3 Generator.out" "GenConfig #3.in1" as Connection2
+        connect "wref #3 Generator.out" "GenConfig #3.in2" as Connection3
+        connect "Pref #3 Generator.out" "GenConfig #3.in3" as Connection4
+        connect "pf_ref #3 Generator.out" "GenConfig #3.in4" as Connection5
+        connect "Gen_OP_mode #3 Generator.out" "GenConfig #3.in5" as Connection6
+        connect "Gen_Control_mode #3 Generator.out" "GenConfig #3.in6" as Connection7
+        connect "Load_share_on #3 Generator.out" "GenConfig #3.in7" as Connection8
+        connect "Load_share #3 Generator.out" "GenConfig #3.in8" as Connection9
         connect "GenConfig #3.out" "gen #3.Inputs" as Connection10
         connect "gen #3.A" "meter #3.A+" as Connection11
         connect "gen #3.B" "meter #3.B+" as Connection12
         connect "gen #3.C" "meter #3.C+" as Connection13
         connect "meter #3.GND" GND.node as Connection14
-        connect Load3.A "meter #3.A-" as Connection15
-        connect Load3.B "meter #3.B-" as Connection16
-        connect Load3.C "meter #3.C-" as Connection17
+        connect "Enable_ext #3 Load.out" "Load 3.Enable_ext" as Connection15
+        connect "ROC_ext #3 Load.out" "Load 3.ROC_ext" as Connection16
+        connect "Balance_en_ext #3 Load.out" "Load 3.Balance_en_ext" as Connection17
+        connect "Pref_bal_ext #3 Load.out" "Load 3.Pref_bal_ext" as Connection18
+        connect "Qref_bal_ext #3 Load.out" "Load 3.Qref_bal_ext" as Connection19
+        connect "Load 3.A" "meter #3.A-" as Connection20
+        connect "Load 3.B" "meter #3.B-" as Connection21
+        connect "Load 3.C" "meter #3.C-" as Connection22
     }
 
     default {
