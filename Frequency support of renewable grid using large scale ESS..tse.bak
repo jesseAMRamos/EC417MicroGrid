@@ -68,7 +68,7 @@ model "Frequency support of renewable grid using large scale ESS." {
         solver_type = "DAE"
         integration_method = "BDF"
         max_sim_step = 1e-4
-        simulation_time = 1.0
+        simulation_time = 0.2
         abs_tol = 1e-3
         rel_tol = 1e-3
         init_sim_step = 1e-6
@@ -663,7 +663,7 @@ model "Frequency support of renewable grid using large scale ESS." {
         ]
 
         component "core/Transmission Line" TL_16_19 {
-            C_metric = "[[0, 0.0, 0.0], [0.0, 0, 0.0], [0.0, 0.0, 0]]"
+            C_metric = "[[7.404821349852491e-06, 0.0, 0.0], [0.0, 7.404821349852491e-06, 0.0], [0.0, 0.0, 7.404821349852491e-06]]"
             L_metric = "[[3.5205570771124414e-06, 0.0, 0.0], [0.0, 3.5205570771124414e-06, 0.0], [0.0, 0.0, 3.5205570771124414e-06]]"
             Length_metric = "40.0"
             R_metric = "[[0.00010890000000000002, 0.0, 0.0], [0.0, 0.00010890000000000002, 0.0], [0.0, 0.0, 0.00010890000000000002]]"
@@ -685,7 +685,7 @@ model "Frequency support of renewable grid using large scale ESS." {
         ]
 
         component "core/Transmission Line" TL_16_17 {
-            C_metric = "[[0, 0.0, 0.0], [0.0, 0, 0.0], [0.0, 0.0, 0]]"
+            C_metric = "[[3.2688388985204096e-06, 0.0, 0.0], [0.0, 3.2688388985204096e-06, 0.0], [0.0, 0.0, 3.2688388985204096e-06]]"
             L_metric = "[[1.6068183582718323e-06, 0.0, 0.0], [0.0, 1.6068183582718323e-06, 0.0], [0.0, 0.0, 1.6068183582718323e-06]]"
             Length_metric = "40.0"
             R_metric = "[[4.764375e-05, 0.0, 0.0], [0.0, 4.764375e-05, 0.0], [0.0, 0.0, 4.764375e-05]]"
@@ -699,7 +699,7 @@ model "Frequency support of renewable grid using large scale ESS." {
         ]
 
         component "core/Transmission Line" TL_17_27 {
-            C_metric = "[[0, 0.0, 0.0], [0.0, 0, 0.0], [0.0, 0.0, 0]]"
+            C_metric = "[[7.833521533265004e-06, 0.0, 0.0], [0.0, 7.833521533265004e-06, 0.0], [0.0, 0.0, 7.833521533265004e-06]]"
             L_metric = "[[3.1233660222587303e-06, 0.0, 0.0], [0.0, 3.1233660222587303e-06, 0.0], [0.0, 0.0, 3.1233660222587303e-06]]"
             Length_metric = "40.0"
             R_metric = "[[8.848125e-05, 0.0, 0.0], [0.0, 8.848125e-05, 0.0], [0.0, 0.0, 8.848125e-05]]"
@@ -911,7 +911,7 @@ model "Frequency support of renewable grid using large scale ESS." {
         ]
 
         component "core/Transmission Line" TL_26_27 {
-            C_metric = "[[0, 0.0, 0.0], [0.0, 0, 0.0], [0.0, 0.0, 0]]"
+            C_metric = "[[5.836168406002162e-06, 0.0, 0.0], [0.0, 5.836168406002162e-06, 0.0], [0.0, 0.0, 5.836168406002162e-06]]"
             L_metric = "[[2.653958411977071e-06, 0.0, 0.0], [0.0, 2.653958411977071e-06, 0.0], [0.0, 0.0, 2.653958411977071e-06]]"
             Length_metric = "40.0"
             R_metric = "[[9.52875e-05, 0.0, 0.0], [0.0, 9.52875e-05, 0.0], [0.0, 0.0, 9.52875e-05]]"
@@ -925,7 +925,7 @@ model "Frequency support of renewable grid using large scale ESS." {
         ]
 
         component "core/Transmission Line" TL_26_28 {
-            C_metric = "[[0, 0.0, 0.0], [0.0, 0, 0.0], [0.0, 0.0, 0]]"
+            C_metric = "[[1.9004084266956954e-05, 0.0, 0.0], [0.0, 1.9004084266956954e-05, 0.0], [0.0, 0.0, 1.9004084266956954e-05]]"
             L_metric = "[[8.557661818211782e-06, 0.0, 0.0], [0.0, 8.557661818211782e-06, 0.0], [0.0, 0.0, 8.557661818211782e-06]]"
             Length_metric = "40.0"
             R_metric = "[[0.00029266875, 0.0, 0.0], [0.0, 0.00029266875, 0.0], [0.0, 0.0, 0.00029266875]]"
@@ -938,7 +938,7 @@ model "Frequency support of renewable grid using large scale ESS." {
         ]
 
         component "core/Transmission Line" TL_28_29 {
-            C_metric = "[[0, 0.0, 0.0], [0.0, 0, 0.0], [0.0, 0.0, 0]]"
+            C_metric = "[[6.06513327668839e-06, 0.0, 0.0], [0.0, 6.06513327668839e-06, 0.0], [0.0, 0.0, 6.06513327668839e-06]]"
             L_metric = "[[2.7261749674050187e-06, 0.0, 0.0], [0.0, 2.7261749674050187e-06, 0.0], [0.0, 0.0, 2.7261749674050187e-06]]"
             Length_metric = "40.0"
             R_metric = "[[9.52875e-05, 0.0, 0.0], [0.0, 9.52875e-05, 0.0], [0.0, 0.0, 9.52875e-05]]"
@@ -1010,7 +1010,7 @@ model "Frequency support of renewable grid using large scale ESS." {
         ]
 
         component "core/Transmission Line" TL_2_25 {
-            C_metric = "[[0, 0.0, 0.0], [0.0, 0, 0.0], [0.0, 0.0, 0]]"
+            C_metric = "[[3.5562628851265252e-06, 0.0, 0.0], [0.0, 3.5562628851265252e-06, 0.0], [0.0, 0.0, 3.5562628851265252e-06]]"
             L_metric = "[[1.5526559417008716e-06, 0.0, 0.0], [0.0, 1.5526559417008716e-06, 0.0], [0.0, 0.0, 1.5526559417008716e-06]]"
             Length_metric = "40.0"
             R_metric = "[[0.00047643750000000003, 0.0, 0.0], [0.0, 0.00047643750000000003, 0.0], [0.0, 0.0, 0.00047643750000000003]]"
@@ -1064,7 +1064,7 @@ model "Frequency support of renewable grid using large scale ESS." {
         ]
 
         component "core/Transmission Line" TL_25_26 {
-            C_metric = "[[0, 0.0, 0.0], [0.0, 0, 0.0], [0.0, 0.0, 0]]"
+            C_metric = "[[1.2495636027876081e-05, 0.0, 0.0], [0.0, 1.2495636027876081e-05, 0.0], [0.0, 0.0, 1.2495636027876081e-05]]"
             L_metric = "[[5.831486850806762e-06, 0.0, 0.0], [0.0, 5.831486850806762e-06, 0.0], [0.0, 0.0, 5.831486850806762e-06]]"
             Length_metric = "40.0"
             R_metric = "[[0.00021780000000000004, 0.0, 0.0], [0.0, 0.00021780000000000004, 0.0], [0.0, 0.0, 0.00021780000000000004]]"
@@ -1093,7 +1093,7 @@ model "Frequency support of renewable grid using large scale ESS." {
         ]
 
         component "core/Transmission Line" TL_10_13 {
-            C_metric = "[[0, 0.0, 0.0], [0.0, 0, 0.0], [0.0, 0.0, 0]]"
+            C_metric = "[[1.775695646066601e-06, 0.0, 0.0], [0.0, 1.775695646066601e-06, 0.0], [0.0, 0.0, 1.775695646066601e-06]]"
             L_metric = "[[7.763279708504358e-07, 0.0, 0.0], [0.0, 7.763279708504358e-07, 0.0], [0.0, 0.0, 7.763279708504358e-07]]"
             Length_metric = "40.0"
             R_metric = "[[2.7225000000000004e-05, 0.0, 0.0], [0.0, 2.7225000000000004e-05, 0.0], [0.0, 0.0, 2.7225000000000004e-05]]"
@@ -1138,7 +1138,7 @@ model "Frequency support of renewable grid using large scale ESS." {
         ]
 
         component "core/Transmission Line" TL_10_11 {
-            C_metric = "[[0, 0.0, 0.0], [0.0, 0, 0.0], [0.0, 0.0, 0]]"
+            C_metric = "[[1.775695646066601e-06, 0.0, 0.0], [0.0, 1.775695646066601e-06, 0.0], [0.0, 0.0, 1.775695646066601e-06]]"
             L_metric = "[[7.763279708504358e-07, 0.0, 0.0], [0.0, 7.763279708504358e-07, 0.0], [0.0, 0.0, 7.763279708504358e-07]]"
             Length_metric = "40.0"
             R_metric = "[[2.7225000000000004e-05, 0.0, 0.0], [0.0, 2.7225000000000004e-05, 0.0], [0.0, 0.0, 2.7225000000000004e-05]]"
@@ -1260,7 +1260,7 @@ model "Frequency support of renewable grid using large scale ESS." {
         ]
 
         component "core/Transmission Line" TL_13_14 {
-            C_metric = "[[0, 0.0, 0.0], [0.0, 0, 0.0], [0.0, 0.0, 0]]"
+            C_metric = "[[4.196877363748633e-06, 0.0, 0.0], [0.0, 4.196877363748633e-06, 0.0], [0.0, 0.0, 4.196877363748633e-06]]"
             L_metric = "[[1.8234680245556748e-06, 0.0, 0.0], [0.0, 1.8234680245556748e-06, 0.0], [0.0, 0.0, 1.8234680245556748e-06]]"
             Length_metric = "40.0"
             R_metric = "[[6.125625e-05, 0.0, 0.0], [0.0, 6.125625e-05, 0.0], [0.0, 0.0, 6.125625e-05]]"
@@ -1300,7 +1300,7 @@ model "Frequency support of renewable grid using large scale ESS." {
         ]
 
         component "core/Transmission Line" TL_14_15 {
-            C_metric = "[[0, 0.0, 0.0], [0.0, 0, 0.0], [0.0, 0.0, 0]]"
+            C_metric = "[[8.915015177782935e-06, 0.0, 0.0], [0.0, 8.915015177782935e-06, 0.0], [0.0, 0.0, 8.915015177782935e-06]]"
             L_metric = "[[3.917748131966153e-06, 0.0, 0.0], [0.0, 3.917748131966153e-06, 0.0], [0.0, 0.0, 3.917748131966153e-06]]"
             Length_metric = "40.0"
             R_metric = "[[0.0001225125, 0.0, 0.0], [0.0, 0.0001225125, 0.0], [0.0, 0.0, 0.0001225125]]"
@@ -1314,7 +1314,7 @@ model "Frequency support of renewable grid using large scale ESS." {
         ]
 
         component "core/Transmission Line" TL_15_16 {
-            C_metric = "[[0, 0.0, 0.0], [0.0, 0, 0.0], [0.0, 0.0, 0]]"
+            C_metric = "[[4.1652120092920275e-06, 0.0, 0.0], [0.0, 4.1652120092920275e-06, 0.0], [0.0, 0.0, 4.1652120092920275e-06]]"
             L_metric = "[[1.6970890525567667e-06, 0.0, 0.0], [0.0, 1.6970890525567667e-06, 0.0], [0.0, 0.0, 1.6970890525567667e-06]]"
             Length_metric = "40.0"
             R_metric = "[[6.125625e-05, 0.0, 0.0], [0.0, 6.125625e-05, 0.0], [0.0, 0.0, 6.125625e-05]]"
@@ -1353,7 +1353,7 @@ model "Frequency support of renewable grid using large scale ESS." {
         ]
 
         component "core/Transmission Line" TL_4_14 {
-            C_metric = "[[0, 0.0, 0.0], [0.0, 0, 0.0], [0.0, 0.0, 0]]"
+            C_metric = "[[3.366270758386889e-06, 0.0, 0.0], [0.0, 3.366270758386889e-06, 0.0], [0.0, 0.0, 3.366270758386889e-06]]"
             L_metric = "[[2.3289839125513072e-06, 0.0, 0.0], [0.0, 2.3289839125513072e-06, 0.0], [0.0, 0.0, 2.3289839125513072e-06]]"
             Length_metric = "40.0"
             R_metric = "[[5.445000000000001e-05, 0.0, 0.0], [0.0, 5.445000000000001e-05, 0.0], [0.0, 0.0, 5.445000000000001e-05]]"
@@ -1398,7 +1398,7 @@ model "Frequency support of renewable grid using large scale ESS." {
         ]
 
         component "core/Transmission Line" TL_2_3 {
-            C_metric = "[[0, 0.0, 0.0], [0.0, 0, 0.0], [0.0, 0.0, 0]]"
+            C_metric = "[[6.264868589414674e-06, 0.0, 0.0], [0.0, 6.264868589414674e-06, 0.0], [0.0, 0.0, 6.264868589414674e-06]]"
             L_metric = "[[2.7261749674050187e-06, 0.0, 0.0], [0.0, 2.7261749674050187e-06, 0.0], [0.0, 0.0, 2.7261749674050187e-06]]"
             Length_metric = "40.0"
             R_metric = "[[8.848125e-05, 0.0, 0.0], [0.0, 8.848125e-05, 0.0], [0.0, 0.0, 8.848125e-05]]"
@@ -1437,7 +1437,7 @@ model "Frequency support of renewable grid using large scale ESS." {
         ]
 
         component "core/Transmission Line" TL_17_18 {
-            C_metric = "[[0, 0.0, 0.0], [0.0, 0, 0.0], [0.0, 0.0, 0]]"
+            C_metric = "[[3.212815579097183e-06, 0.0, 0.0], [0.0, 3.212815579097183e-06, 0.0], [0.0, 0.0, 3.212815579097183e-06]]"
             L_metric = "[[1.4804393862729244e-06, 0.0, 0.0], [0.0, 1.4804393862729244e-06, 0.0], [0.0, 0.0, 1.4804393862729244e-06]]"
             Length_metric = "40.0"
             R_metric = "[[4.764375e-05, 0.0, 0.0], [0.0, 4.764375e-05, 0.0], [0.0, 0.0, 4.764375e-05]]"
@@ -1593,7 +1593,7 @@ model "Frequency support of renewable grid using large scale ESS." {
         ]
 
         component "core/Transmission Line" TL_6_7 {
-            C_metric = "[[0, 0.0, 0.0], [0.0, 0, 0.0], [0.0, 0.0, 0]]"
+            C_metric = "[[2.7524500412280643e-06, 0.0, 0.0], [0.0, 2.7524500412280643e-06, 0.0], [0.0, 0.0, 2.7524500412280643e-06]]"
             L_metric = "[[1.6609807748427927e-06, 0.0, 0.0], [0.0, 1.6609807748427927e-06, 0.0], [0.0, 0.0, 1.6609807748427927e-06]]"
             Length_metric = "40.0"
             R_metric = "[[4.0837499999999997e-05, 0.0, 0.0], [0.0, 4.0837499999999997e-05, 0.0], [0.0, 0.0, 4.0837499999999997e-05]]"
@@ -1633,7 +1633,7 @@ model "Frequency support of renewable grid using large scale ESS." {
         ]
 
         component "core/Transmission Line" TL_6_11 {
-            C_metric = "[[0, 0.0, 0.0], [0.0, 0, 0.0], [0.0, 0.0, 0]]"
+            C_metric = "[[3.383321333863523e-06, 0.0, 0.0], [0.0, 3.383321333863523e-06, 0.0], [0.0, 0.0, 3.383321333863523e-06]]"
             L_metric = "[[1.4804393862729244e-06, 0.0, 0.0], [0.0, 1.4804393862729244e-06, 0.0], [0.0, 0.0, 1.4804393862729244e-06]]"
             Length_metric = "40.0"
             R_metric = "[[4.764375e-05, 0.0, 0.0], [0.0, 4.764375e-05, 0.0], [0.0, 0.0, 4.764375e-05]]"
@@ -4390,5 +4390,43 @@ model "Frequency support of renewable grid using large scale ESS." {
         # To get the model file path, use 'mdl.get_model_file_path()'
         # To print information to the console, use info()
         
+        c = mdl.get_item("G31")   # add parent=sub if it's nested
+        if c is None:
+            info("Component not found")
+        else:
+            for k, v in mdl.get_property_values(c).items():
+                info(f"{k}: {v}")
+                
+        import math
+        F, WB = 60.0, 2*math.pi*60
+        WM = 2*math.pi*1800/60
+        PU = dict(Ra=.003, Xl=.15, Xd=1.8, Xq=1.7, Xd1=.30, Xd2=.22, Xq2=.25,
+                  Td1=6.5, Td2=.04, Tq2=.07)
+        
+        # bus: (S_MVA, P_dispatch_MW, kV_LL, H)
+        GEN = {30: (350, 250, 16.5, 5), 31: (800, 571.3, 16.5, 5), 32: (750, 650, 16.5, 5),
+               33: (750, 632, 16.5, 5), 34: (650, 508, 16.5, 5), 35: (800, 650, 16.5, 5),
+               36: (650, 560, 16.5, 5), 37: (650, 540, 16.5, 5), 38: (1000, 830, 16.5, 5),
+               39: (1200, 1000, 345.0, 10)}
+        
+        def machine(bus, si=True):
+            S_mva, P_mw, kv, H = GEN[bus]
+            S, V = S_mva*1e6, kv*1e3
+            p = PU
+            Lmd, Lmq = p["Xd"]-p["Xl"], p["Xq"]-p["Xl"]
+            Llfd = 1/(1/(p["Xd1"]-p["Xl"]) - 1/Lmd)
+            Llkd = 1/(1/(p["Xd2"]-p["Xl"]) - 1/Lmd - 1/Llfd)
+            Llkq = 1/(1/(p["Xq2"]-p["Xl"]) - 1/Lmq)
+            Rfd = (Llfd+Lmd)/(WB*p["Td1"])
+            Rkd = (Llkd + 1/(1/Lmd+1/Llfd))/(WB*p["Td2"])
+            Rkq = (Llkq+Lmq)/(WB*p["Tq2"])
+            zb = V**2/S
+            zr, lr = (zb, zb/WB) if si else (1, 1)
+            return dict(Vll=V, S=S, Power=0.9*S, Freq=60, RPM=1800,
+                        J=2*H*S/WM**2,
+                        rs=p["Ra"]*zr, Lls=p["Xl"]*lr, Lmd=Lmd*lr, Lmq=Lmq*lr,
+                        Llfd=Llfd*lr, rfd=Rfd*zr, Llkd=Llkd*lr, rkd=Rkd*zr,
+                        Llkq=Llkq*lr, rkq=Rkq*zr,
+                        torque_Nm=P_mw*1e6/WM)
     ENDCODE
 }
