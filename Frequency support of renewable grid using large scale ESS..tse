@@ -65,8 +65,8 @@ model "Frequency support of renewable grid using large scale ESS." {
         export_lock_top_level = True
         export_encrypt_library = True
         export_encrypt_resources = True
-        solver_type = "DAE"
-        integration_method = "BDF"
+        solver_type = "ODE"
+        integration_method = "Trapezoidal"
         max_sim_step = 1e-4
         simulation_time = 1.0
         abs_tol = 1e-3
@@ -79,13 +79,6 @@ model "Frequency support of renewable grid using large scale ESS." {
     }
 
     component Subsystem Root {
-        component "core/Three Phase Wound Rotor Synchronous Machine (Generic)" "3 ph WRSYNC Generic2" {
-        }
-        [
-            position = 10104, 10536
-            scale = 1, -1
-        ]
-
         component "core/Transmission Line" "Transmission Line4" {
         }
         [
@@ -124,13 +117,6 @@ model "Frequency support of renewable grid using large scale ESS." {
         [
             position = 9968, 9664
             rotation = left
-        ]
-
-        component "core/Three Phase Wound Rotor Synchronous Machine (Generic)" "Gen 34" {
-        }
-        [
-            position = 10836, 10524
-            scale = 1, -1
         ]
 
         component "core/Transmission Line" "Transmission Line5" {
@@ -173,13 +159,6 @@ model "Frequency support of renewable grid using large scale ESS." {
             rotation = left
         ]
 
-        component "core/Three Phase Wound Rotor Synchronous Machine (Generic)" "Gen 33" {
-        }
-        [
-            position = 11536, 10524
-            scale = 1, -1
-        ]
-
         component "core/Transmission Line" "Transmission Line6" {
         }
         [
@@ -220,13 +199,6 @@ model "Frequency support of renewable grid using large scale ESS." {
             rotation = left
         ]
 
-        component "core/Three Phase Wound Rotor Synchronous Machine (Generic)" "Gen 36" {
-        }
-        [
-            position = 12288, 10532
-            scale = 1, -1
-        ]
-
         component "core/Transmission Line" "Transmission Line7" {
         }
         [
@@ -265,16 +237,6 @@ model "Frequency support of renewable grid using large scale ESS." {
         [
             position = 12152, 9656
             rotation = left
-        ]
-
-        component "core/Three Phase Wound Rotor Synchronous Machine (Generic)" G31 {
-            i_a = "True"
-            i_b = "True"
-            i_c = "True"
-        }
-        [
-            position = 7400, 11404
-            scale = 1, -1
         ]
 
         component "core/Transmission Line" TL_6_31 {
@@ -365,13 +327,6 @@ model "Frequency support of renewable grid using large scale ESS." {
             rotation = down
         ]
 
-        component "core/Three Phase Wound Rotor Synchronous Machine (Generic)" "Gen 38" {
-        }
-        [
-            position = 14116, 5100
-            scale = 1, -1
-        ]
-
         component "core/Transmission Line" TL_29_38 {
         }
         [
@@ -412,14 +367,6 @@ model "Frequency support of renewable grid using large scale ESS." {
             rotation = left
         ]
 
-        component "core/Three Phase Wound Rotor Synchronous Machine (Generic)" "Gen 37" {
-        }
-        [
-            position = 7260, 3060
-            rotation = down
-            scale = 1, -1
-        ]
-
         component "core/Three-phase Meter" "BUS 37 (Three-phase Meter4)3" {
             Ts = "replaced_by_execution_rate"
         }
@@ -450,14 +397,6 @@ model "Frequency support of renewable grid using large scale ESS." {
         [
             position = 7396, 3940
             rotation = right
-        ]
-
-        component "core/Three Phase Wound Rotor Synchronous Machine (Generic)" "Gen 30" {
-        }
-        [
-            position = 5848, 3048
-            rotation = down
-            scale = 1, -1
         ]
 
         component "core/Transmission Line" "Transmission Line12" {
@@ -497,13 +436,6 @@ model "Frequency support of renewable grid using large scale ESS." {
         [
             position = 5984, 3928
             rotation = right
-        ]
-
-        component "core/Three Phase Wound Rotor Synchronous Machine (Generic)" "Gen 39" {
-        }
-        [
-            position = 2736, 7024
-            scale = 1, -1
         ]
 
         component "core/Transmission Line" "Transmission Line13" {
@@ -1661,66 +1593,6 @@ model "Frequency support of renewable grid using large scale ESS." {
             position = 8204, 10340
         ]
 
-        component "core/Constant" Constant1 {
-        }
-        [
-            position = 7580, 11496
-        ]
-
-        component "core/Constant" Constant2 {
-        }
-        [
-            position = 7568, 11412
-        ]
-
-        component "core/Constant" Constant3 {
-        }
-        [
-            position = 10340, 10624
-        ]
-
-        component "core/Constant" Constant4 {
-        }
-        [
-            position = 10328, 10540
-        ]
-
-        component "core/Constant" Constant5 {
-        }
-        [
-            position = 11044, 10600
-        ]
-
-        component "core/Constant" Constant6 {
-        }
-        [
-            position = 11032, 10516
-        ]
-
-        component "core/Constant" Constant7 {
-        }
-        [
-            position = 11804, 10616
-        ]
-
-        component "core/Constant" Constant8 {
-        }
-        [
-            position = 11792, 10532
-        ]
-
-        component "core/Constant" Constant9 {
-        }
-        [
-            position = 12516, 10588
-        ]
-
-        component "core/Constant" Constant10 {
-        }
-        [
-            position = 12504, 10504
-        ]
-
         component "core/Constant" Constant11 {
         }
         [
@@ -1733,52 +1605,697 @@ model "Frequency support of renewable grid using large scale ESS." {
             position = 14064, 7516
         ]
 
-        component "core/Constant" Constant13 {
+        component "core/Diesel Genset" Gen_31 {
+            Sb = "1000"
+            Ts = "0.0001"
+            Vn = "16500"
+            phaseOff = "0.0"
         }
         [
-            position = 14348, 5260
+            position = 6948, 11484
         ]
 
-        component "core/Constant" Constant14 {
+        component "core/Diesel Genset" Gen_32 {
+            Sb = "1000"
+            Ts = "0.0001"
+            Vn = "16500"
+            phaseOff = "0.0"
         }
         [
-            position = 14336, 5176
+            position = 9652, 10588
         ]
 
-        component "core/Constant" Constant15 {
+        component "core/Diesel Genset" Gen_34 {
+            Sb = "1000"
+            Ts = "0.0001"
+            Vn = "16500"
+            phaseOff = "0.0"
         }
         [
-            position = 7056, 2952
+            position = 10388, 10564
         ]
 
-        component "core/Constant" Constant16 {
+        component "core/Diesel Genset" Gen_33 {
+            Sb = "1000"
+            Ts = "0.0001"
+            Vn = "16500"
+            phaseOff = "0.0"
         }
         [
-            position = 7044, 2868
+            position = 11092, 10544
         ]
 
-        component "core/Constant" Constant17 {
+        component "core/Diesel Genset" Gen_36 {
+            Sb = "1000"
+            Ts = "0.0001"
+            Vn = "16500"
+            phaseOff = "0.0"
         }
         [
-            position = 5656, 2944
+            position = 11800, 10560
         ]
 
-        component "core/Constant" Constant18 {
+        component "core/Diesel Genset" Gen_39 {
+            Sb = "1000"
+            Ts = "0.0001"
+            Vn = "16500"
+            phaseOff = "0.0"
         }
         [
-            position = 5644, 2860
+            position = 2852, 7364
         ]
 
-        component "core/Constant" Constant19 {
+        component "core/Diesel Genset" Gen_30 {
+            Sb = "1000"
+            Ts = "0.0001"
+            Vn = "16500"
+            phaseOff = "0.0"
         }
         [
-            position = 2824, 7252
+            position = 5560, 2988
         ]
 
-        component "core/Constant" Constant20 {
+        component "core/Diesel Genset" Gen_37 {
+            Sb = "1000"
+            Ts = "0.0001"
+            Vn = "16500"
+            phaseOff = "0.0"
         }
         [
-            position = 2812, 7168
+            position = 7040, 3048
+        ]
+
+        component "core/Diesel Genset" Gen_38 {
+            Sb = "1000"
+            Ts = "0.0001"
+            Vn = "16500"
+            phaseOff = "0.0"
+        }
+        [
+            position = 13628, 5136
+        ]
+
+        component "core/Bus Join" "GenConfig #30" {
+            inputs = "9"
+        }
+        [
+            position = 5408, 3288
+        ]
+
+        component "core/Constant" "Gen_On #30 Generator" {
+        }
+        [
+            position = 5360, 3288
+        ]
+
+        component "core/Constant" "Vref #30 Generator" {
+        }
+        [
+            position = 5360, 3348
+        ]
+
+        component "core/Constant" "wref #30 Generator" {
+        }
+        [
+            position = 5360, 3408
+        ]
+
+        component "core/Constant" "Pref #30 Generator" {
+            value = "0.9090909090909091"
+        }
+        [
+            position = 5360, 3468
+        ]
+
+        component "core/Constant" "pf_ref #30 Generator" {
+            value = "0.9488224931659196"
+        }
+        [
+            position = 5360, 3528
+        ]
+
+        component "core/Constant" "Gen_OP_mode #30 Generator" {
+            value = "2"
+        }
+        [
+            position = 5360, 3588
+        ]
+
+        component "core/Constant" "Gen_Control_mode #30 Generator" {
+            value = "0"
+        }
+        [
+            position = 5360, 3648
+        ]
+
+        component "core/Constant" "Load_share_on #30 Generator" {
+            value = "0"
+        }
+        [
+            position = 5360, 3708
+        ]
+
+        component "core/Constant" "Load_share #30 Generator" {
+            value = "0"
+        }
+        [
+            position = 5360, 3768
+        ]
+
+        component "core/Bus Join" "GenConfig #31" {
+            inputs = "9"
+        }
+        [
+            position = 6800, 11784
+        ]
+
+        component "core/Constant" "Gen_On #31 Generator" {
+        }
+        [
+            position = 6748, 11784
+        ]
+
+        component "core/Constant" "Vref #31 Generator" {
+        }
+        [
+            position = 6748, 11844
+        ]
+
+        component "core/Constant" "wref #31 Generator" {
+        }
+        [
+            position = 6748, 11904
+        ]
+
+        component "core/Constant" "Pref #31 Generator" {
+            value = "0.9090909090909091"
+        }
+        [
+            position = 6748, 11964
+        ]
+
+        component "core/Constant" "pf_ref #31 Generator" {
+            value = "0.8434063237827871"
+        }
+        [
+            position = 6748, 12024
+        ]
+
+        component "core/Constant" "Gen_OP_mode #31 Generator" {
+            value = "2"
+        }
+        [
+            position = 6748, 12084
+        ]
+
+        component "core/Constant" "Gen_Control_mode #31 Generator" {
+            value = "0"
+        }
+        [
+            position = 6748, 12144
+        ]
+
+        component "core/Constant" "Load_share_on #31 Generator" {
+            value = "0"
+        }
+        [
+            position = 6748, 12204
+        ]
+
+        component "core/Constant" "Load_share #31 Generator" {
+            value = "0"
+        }
+        [
+            position = 6748, 12264
+        ]
+
+        component "core/Bus Join" "GenConfig #32" {
+            inputs = "9"
+        }
+        [
+            position = 9504, 10888
+        ]
+
+        component "core/Constant" "Gen_On #32 Generator" {
+        }
+        [
+            position = 9452, 10888
+        ]
+
+        component "core/Constant" "Vref #32 Generator" {
+        }
+        [
+            position = 9452, 10948
+        ]
+
+        component "core/Constant" "wref #32 Generator" {
+        }
+        [
+            position = 9452, 11008
+        ]
+
+        component "core/Constant" "Pref #32 Generator" {
+            value = "0.909090909090909"
+        }
+        [
+            position = 9452, 11068
+        ]
+
+        component "core/Constant" "pf_ref #32 Generator" {
+            value = "0.9999972188411881"
+        }
+        [
+            position = 9452, 11128
+        ]
+
+        component "core/Constant" "Gen_OP_mode #32 Generator" {
+            value = "2"
+        }
+        [
+            position = 9452, 11188
+        ]
+
+        component "core/Constant" "Gen_Control_mode #32 Generator" {
+            value = "0"
+        }
+        [
+            position = 9452, 11248
+        ]
+
+        component "core/Constant" "Load_share_on #32 Generator" {
+            value = "0"
+        }
+        [
+            position = 9452, 11308
+        ]
+
+        component "core/Constant" "Load_share #32 Generator" {
+            value = "0"
+        }
+        [
+            position = 9452, 11368
+        ]
+
+        component "core/Bus Join" "GenConfig #33" {
+            inputs = "9"
+        }
+        [
+            position = 10944, 10844
+        ]
+
+        component "core/Constant" "Gen_On #33 Generator" {
+        }
+        [
+            position = 10892, 10844
+        ]
+
+        component "core/Constant" "Vref #33 Generator" {
+        }
+        [
+            position = 10892, 10904
+        ]
+
+        component "core/Constant" "wref #33 Generator" {
+        }
+        [
+            position = 10892, 10964
+        ]
+
+        component "core/Constant" "Pref #33 Generator" {
+            value = "0.9090909090909091"
+        }
+        [
+            position = 10892, 11024
+        ]
+
+        component "core/Constant" "pf_ref #33 Generator" {
+            value = "0.9939792023305702"
+        }
+        [
+            position = 10892, 11084
+        ]
+
+        component "core/Constant" "Gen_OP_mode #33 Generator" {
+            value = "2"
+        }
+        [
+            position = 10892, 11144
+        ]
+
+        component "core/Constant" "Gen_Control_mode #33 Generator" {
+            value = "0"
+        }
+        [
+            position = 10892, 11204
+        ]
+
+        component "core/Constant" "Load_share_on #33 Generator" {
+            value = "0"
+        }
+        [
+            position = 10892, 11264
+        ]
+
+        component "core/Constant" "Load_share #33 Generator" {
+            value = "0"
+        }
+        [
+            position = 10892, 11324
+        ]
+
+        component "core/Bus Join" "GenConfig #34" {
+            inputs = "9"
+        }
+        [
+            position = 10240, 10864
+        ]
+
+        component "core/Constant" "Gen_On #34 Generator" {
+        }
+        [
+            position = 10188, 10864
+        ]
+
+        component "core/Constant" "Vref #34 Generator" {
+        }
+        [
+            position = 10188, 10924
+        ]
+
+        component "core/Constant" "wref #34 Generator" {
+        }
+        [
+            position = 10188, 10984
+        ]
+
+        component "core/Constant" "Pref #34 Generator" {
+            value = "0.909090909090909"
+        }
+        [
+            position = 10188, 11044
+        ]
+
+        component "core/Constant" "pf_ref #34 Generator" {
+            value = "0.9596828574888399"
+        }
+        [
+            position = 10188, 11104
+        ]
+
+        component "core/Constant" "Gen_OP_mode #34 Generator" {
+            value = "2"
+        }
+        [
+            position = 10188, 11164
+        ]
+
+        component "core/Constant" "Gen_Control_mode #34 Generator" {
+            value = "0"
+        }
+        [
+            position = 10188, 11224
+        ]
+
+        component "core/Constant" "Load_share_on #34 Generator" {
+            value = "0"
+        }
+        [
+            position = 10188, 11284
+        ]
+
+        component "core/Constant" "Load_share #34 Generator" {
+            value = "0"
+        }
+        [
+            position = 10188, 11344
+        ]
+
+        component "core/Bus Join" "GenConfig #36" {
+            inputs = "9"
+        }
+        [
+            position = 11648, 10860
+        ]
+
+        component "core/Constant" "Gen_On #36 Generator" {
+        }
+        [
+            position = 11600, 10860
+        ]
+
+        component "core/Constant" "Vref #36 Generator" {
+        }
+        [
+            position = 11600, 10920
+        ]
+
+        component "core/Constant" "wref #36 Generator" {
+        }
+        [
+            position = 11600, 10980
+        ]
+
+        component "core/Constant" "Pref #36 Generator" {
+            value = "0.9090909090909091"
+        }
+        [
+            position = 11600, 11040
+        ]
+
+        component "core/Constant" "pf_ref #36 Generator" {
+            value = "0.9910455898269843"
+        }
+        [
+            position = 11600, 11100
+        ]
+
+        component "core/Constant" "Gen_OP_mode #36 Generator" {
+            value = "2"
+        }
+        [
+            position = 11600, 11160
+        ]
+
+        component "core/Constant" "Gen_Control_mode #36 Generator" {
+            value = "0"
+        }
+        [
+            position = 11600, 11220
+        ]
+
+        component "core/Constant" "Load_share_on #36 Generator" {
+            value = "0"
+        }
+        [
+            position = 11600, 11280
+        ]
+
+        component "core/Constant" "Load_share #36 Generator" {
+            value = "0"
+        }
+        [
+            position = 11600, 11340
+        ]
+
+        component "core/Bus Join" "GenConfig #37" {
+            inputs = "9"
+        }
+        [
+            position = 6888, 3348
+        ]
+
+        component "core/Constant" "Gen_On #37 Generator" {
+        }
+        [
+            position = 6840, 3348
+        ]
+
+        component "core/Constant" "Vref #37 Generator" {
+        }
+        [
+            position = 6840, 3408
+        ]
+
+        component "core/Constant" "wref #37 Generator" {
+        }
+        [
+            position = 6840, 3468
+        ]
+
+        component "core/Constant" "Pref #37 Generator" {
+            value = "0.9090909090909091"
+        }
+        [
+            position = 6840, 3528
+        ]
+
+        component "core/Constant" "pf_ref #37 Generator" {
+            value = "0.9978645238242663"
+        }
+        [
+            position = 6840, 3588
+        ]
+
+        component "core/Constant" "Gen_OP_mode #37 Generator" {
+            value = "2"
+        }
+        [
+            position = 6840, 3648
+        ]
+
+        component "core/Constant" "Gen_Control_mode #37 Generator" {
+            value = "0"
+        }
+        [
+            position = 6840, 3708
+        ]
+
+        component "core/Constant" "Load_share_on #37 Generator" {
+            value = "0"
+        }
+        [
+            position = 6840, 3768
+        ]
+
+        component "core/Constant" "Load_share #37 Generator" {
+            value = "0"
+        }
+        [
+            position = 6840, 3828
+        ]
+
+        component "core/Bus Join" "GenConfig #38" {
+            inputs = "9"
+        }
+        [
+            position = 13480, 5436
+        ]
+
+        component "core/Constant" "Gen_On #38 Generator" {
+        }
+        [
+            position = 13428, 5436
+        ]
+
+        component "core/Constant" "Vref #38 Generator" {
+        }
+        [
+            position = 13428, 5496
+        ]
+
+        component "core/Constant" "wref #38 Generator" {
+        }
+        [
+            position = 13428, 5556
+        ]
+
+        component "core/Constant" "Pref #38 Generator" {
+            value = "0.909090909090909"
+        }
+        [
+            position = 13428, 5616
+        ]
+
+        component "core/Constant" "pf_ref #38 Generator" {
+            value = "0.999999837618707"
+        }
+        [
+            position = 13428, 5676
+        ]
+
+        component "core/Constant" "Gen_OP_mode #38 Generator" {
+            value = "2"
+        }
+        [
+            position = 13428, 5736
+        ]
+
+        component "core/Constant" "Gen_Control_mode #38 Generator" {
+            value = "0"
+        }
+        [
+            position = 13428, 5796
+        ]
+
+        component "core/Constant" "Load_share_on #38 Generator" {
+            value = "0"
+        }
+        [
+            position = 13428, 5856
+        ]
+
+        component "core/Constant" "Load_share #38 Generator" {
+            value = "0"
+        }
+        [
+            position = 13428, 5916
+        ]
+
+        component "core/Bus Join" "GenConfig #39" {
+            inputs = "9"
+        }
+        [
+            position = 2704, 7664
+        ]
+
+        component "core/Constant" "Gen_On #39 Generator" {
+        }
+        [
+            position = 2652, 7664
+        ]
+
+        component "core/Constant" "Vref #39 Generator" {
+        }
+        [
+            position = 2652, 7724
+        ]
+
+        component "core/Constant" "wref #39 Generator" {
+        }
+        [
+            position = 2652, 7784
+        ]
+
+        component "core/Constant" "Pref #39 Generator" {
+            value = "0.9090909090909091"
+        }
+        [
+            position = 2652, 7844
+        ]
+
+        component "core/Constant" "pf_ref #39 Generator" {
+            value = "0.9993350133150499"
+        }
+        [
+            position = 2652, 7904
+        ]
+
+        component "core/Constant" "Gen_OP_mode #39 Generator" {
+            value = "2"
+        }
+        [
+            position = 2652, 7964
+        ]
+
+        component "core/Constant" "Gen_Control_mode #39 Generator" {
+            value = "0"
+        }
+        [
+            position = 2652, 8024
+        ]
+
+        component "core/Constant" "Load_share_on #39 Generator" {
+            value = "0"
+        }
+        [
+            position = 2652, 8084
+        ]
+
+        component "core/Constant" "Load_share #39 Generator" {
+            value = "0"
+        }
+        [
+            position = 2652, 8144
         ]
 
         junction Junction1 pe
@@ -2641,18 +3158,6 @@ model "Frequency support of renewable grid using large scale ESS." {
             position = 7464, 3344
         ]
 
-        connect "3 ph WRSYNC Generic2.C" "BUS 32 (Three-phase Meter4).C-" as Connection8
-        [
-            breakpoints = 9848, 10492; 9848, 10416; 9880, 10412
-        ]
-        connect "3 ph WRSYNC Generic2.B" "BUS 32 (Three-phase Meter4).B-" as Connection9
-        [
-            breakpoints = 9988, 10528
-        ]
-        connect "3 ph WRSYNC Generic2.A" "BUS 32 (Three-phase Meter4).A-" as Connection10
-        [
-            breakpoints = 10036, 10424; 10080, 10424
-        ]
         connect Junction1 "Transmission Line4.c_out" as Connection30
         connect "Constant Impedance Load1.C" Junction1 as Connection31
         connect "BUS 32 (Three-phase Meter4).B+" Junction2 as Connection32
@@ -2662,18 +3167,6 @@ model "Frequency support of renewable grid using large scale ESS." {
         connect "Transmission Line4.a_in" Tr1.prm_3 as Connection38
         connect "Transmission Line4.b_in" Tr1.prm_2 as Connection39
         connect "Transmission Line4.c_in" Tr1.prm_1 as Connection40
-        connect "Gen 34.C" "BUS 34 (Three-phase Meter4)1.C-" as Connection41
-        [
-            breakpoints = 10580, 10480; 10580, 10404; 10612, 10400
-        ]
-        connect "Gen 34.B" "BUS 34 (Three-phase Meter4)1.B-" as Connection42
-        [
-            breakpoints = 10720, 10516
-        ]
-        connect "Gen 34.A" "BUS 34 (Three-phase Meter4)1.A-" as Connection43
-        [
-            breakpoints = 10768, 10412; 10812, 10412
-        ]
         connect "BUS 34 (Three-phase Meter4)1.C+" Junction4 as Connection44
         connect Junction4 "Transmission Line5.c_out" as Connection45
         connect "BUS 34 (Three-phase Meter4)1.B+" Junction5 as Connection47
@@ -2683,18 +3176,6 @@ model "Frequency support of renewable grid using large scale ESS." {
         connect "Transmission Line5.a_in" Tr2.prm_3 as Connection53
         connect "Transmission Line5.b_in" Tr2.prm_2 as Connection54
         connect "Transmission Line5.c_in" Tr2.prm_1 as Connection55
-        connect "Gen 33.C" "BUS 33 (Three-phase Meter4)2.C-" as Connection56
-        [
-            breakpoints = 11280, 10480; 11280, 10404; 11312, 10400
-        ]
-        connect "Gen 33.B" "BUS 33 (Three-phase Meter4)2.B-" as Connection57
-        [
-            breakpoints = 11420, 10516
-        ]
-        connect "Gen 33.A" "BUS 33 (Three-phase Meter4)2.A-" as Connection58
-        [
-            breakpoints = 11468, 10412; 11512, 10412
-        ]
         connect "BUS 33 (Three-phase Meter4)2.C+" Junction7 as Connection59
         connect Junction7 "Transmission Line6.c_out" as Connection60
         connect "Constant Impedance Load3.C" Junction7 as Connection61
@@ -2707,18 +3188,6 @@ model "Frequency support of renewable grid using large scale ESS." {
         connect "Transmission Line6.a_in" Tr3.prm_3 as Connection68
         connect "Transmission Line6.b_in" Tr3.prm_2 as Connection69
         connect "Transmission Line6.c_in" Tr3.prm_1 as Connection70
-        connect "Gen 36.C" "BUS 36 (Three-phase Meter4)3.C-" as Connection71
-        [
-            breakpoints = 12032, 10488; 12032, 10412; 12064, 10408
-        ]
-        connect "Gen 36.B" "BUS 36 (Three-phase Meter4)3.B-" as Connection72
-        [
-            breakpoints = 12172, 10524
-        ]
-        connect "Gen 36.A" "BUS 36 (Three-phase Meter4)3.A-" as Connection73
-        [
-            breakpoints = 12220, 10420; 12264, 10420
-        ]
         connect "BUS 36 (Three-phase Meter4)3.C+" Junction10 as Connection74
         connect Junction10 "Transmission Line7.c_out" as Connection75
         connect "Constant Impedance Load4.C" Junction10 as Connection76
@@ -2731,18 +3200,6 @@ model "Frequency support of renewable grid using large scale ESS." {
         connect "Transmission Line7.a_in" Tr4.prm_3 as Connection83
         connect "Transmission Line7.b_in" Tr4.prm_2 as Connection84
         connect "Transmission Line7.c_in" Tr4.prm_1 as Connection85
-        connect G31.C Bus31.C- as Connection86
-        [
-            breakpoints = 7144, 11360; 7144, 11284; 7176, 11280
-        ]
-        connect G31.B Bus31.B- as Connection87
-        [
-            breakpoints = 7284, 11396
-        ]
-        connect G31.A Bus31.A- as Connection88
-        [
-            breakpoints = 7332, 11292; 7376, 11292
-        ]
         connect Bus31.C+ Junction13 as Connection89
         connect Junction13 TL_6_31.c_out as Connection90
         connect "Constant Impedance Load5.C" Junction13 as Connection91
@@ -2782,18 +3239,6 @@ model "Frequency support of renewable grid using large scale ESS." {
         connect "Transmission Line9.a_in" Tr6.prm_3 as Connection113
         connect "Transmission Line9.b_in" Tr6.prm_2 as Connection114
         connect "Transmission Line9.c_in" Tr6.prm_1 as Connection115
-        connect "Gen 38.C" "BUS 38 (Three-phase Meter4)2.C-" as Connection116
-        [
-            breakpoints = 13860, 5056; 13860, 4980; 13892, 4976
-        ]
-        connect "Gen 38.B" "BUS 38 (Three-phase Meter4)2.B-" as Connection117
-        [
-            breakpoints = 14000, 5092
-        ]
-        connect "Gen 38.A" "BUS 38 (Three-phase Meter4)2.A-" as Connection118
-        [
-            breakpoints = 14048, 4988; 14092, 4988
-        ]
         connect "BUS 38 (Three-phase Meter4)2.C+" Junction19 as Connection119
         connect Junction19 TL_29_38.c_out as Connection120
         connect "Constant Impedance Load7.C" Junction19 as Connection121
@@ -2806,30 +3251,6 @@ model "Frequency support of renewable grid using large scale ESS." {
         connect TL_29_38.a_in Tr7.prm_3 as Connection128
         connect TL_29_38.b_in Tr7.prm_2 as Connection129
         connect TL_29_38.c_in Tr7.prm_1 as Connection130
-        connect "Gen 37.C" "BUS 37 (Three-phase Meter4)3.C-" as Connection131
-        [
-            breakpoints = 7516, 3108; 7516, 3180; 7484, 3188
-        ]
-        connect "Gen 37.B" "BUS 37 (Three-phase Meter4)3.B-" as Connection132
-        [
-            breakpoints = 7376, 3068
-        ]
-        connect "Gen 37.A" "BUS 37 (Three-phase Meter4)3.A-" as Connection133
-        [
-            breakpoints = 7328, 3172; 7284, 3172
-        ]
-        connect "Gen 30.C" "BUS 30 (Three-phase Meter4)4.C-" as Connection146
-        [
-            breakpoints = 6104, 3096; 6104, 3168; 6072, 3176
-        ]
-        connect "Gen 30.B" "BUS 30 (Three-phase Meter4)4.B-" as Connection147
-        [
-            breakpoints = 5964, 3056
-        ]
-        connect "Gen 30.A" "BUS 30 (Three-phase Meter4)4.A-" as Connection148
-        [
-            breakpoints = 5916, 3160; 5872, 3160
-        ]
         connect "BUS 30 (Three-phase Meter4)4.C+" Junction25 as Connection149
         connect Junction25 "Transmission Line12.c_out" as Connection150
         connect "Constant Impedance Load9.C" Junction25 as Connection151
@@ -2842,18 +3263,6 @@ model "Frequency support of renewable grid using large scale ESS." {
         connect "Transmission Line12.a_in" Tr9.prm_3 as Connection158
         connect "Transmission Line12.b_in" Tr9.prm_2 as Connection159
         connect "Transmission Line12.c_in" Tr9.prm_1 as Connection160
-        connect "Gen 39.C" "Bus 39.C-" as Connection161
-        [
-            breakpoints = 2872, 6884; 2872, 6808; 2904, 6804
-        ]
-        connect "Gen 39.B" "Bus 39.B-" as Connection162
-        [
-            breakpoints = 3012, 6920
-        ]
-        connect "Gen 39.A" "Bus 39.A-" as Connection163
-        [
-            breakpoints = 3060, 6816; 3104, 6816
-        ]
         connect Junction28 "Transmission Line13.c_out" as Connection165
         connect "Constant Impedance Load10.C" Junction28 as Connection166
         connect Junction29 "Transmission Line13.b_out" as Connection168
@@ -3989,32 +4398,11 @@ model "Frequency support of renewable grid using large scale ESS." {
         [
             breakpoints = 7648, 9696; 7452, 9716
         ]
-        connect Constant1.out G31._ as Connection956
-        connect G31.Vfd Constant2.out as Connection957
         connect Tr4.sec_2 "Transmission Line14.b_out" as Connection958
         connect Tr4.sec_3 "Transmission Line14.a_out" as Connection959
         connect Tr4.sec_1 "Transmission Line14.c_out" as Connection960
         connect Constant11.out "Gen 35._" as Connection961
         connect Constant12.out "Gen 35.Vfd" as Connection962
-        connect Constant13.out "Gen 38._" as Connection963
-        connect Constant14.out "Gen 38.Vfd" as Connection964
-        connect Constant15.out "Gen 37.Vfd" as Connection965
-        connect Constant16.out "Gen 37._" as Connection966
-        connect Constant17.out "Gen 30.Vfd" as Connection967
-        connect Constant18.out "Gen 30._" as Connection968
-        connect Constant20.out "Gen 39._" as Connection969
-        connect Constant19.out "Gen 39.Vfd" as Connection970
-        [
-            breakpoints = 2832, 7024; 2828, 7016
-        ]
-        connect Constant4.out "3 ph WRSYNC Generic2.Vfd" as Connection971
-        connect Constant3.out "3 ph WRSYNC Generic2._" as Connection972
-        connect Constant6.out "Gen 34.Vfd" as Connection973
-        connect Constant5.out "Gen 34._" as Connection974
-        connect Constant8.out "Gen 33.Vfd" as Connection975
-        connect Constant7.out "Gen 33._" as Connection976
-        connect Constant10.out "Gen 36.Vfd" as Connection977
-        connect Constant9.out "Gen 36._" as Connection978
         connect "Constant Impedance Load2.C" Junction4 as Connection981
         [
             breakpoints = 10632, 10236
@@ -4117,9 +4505,132 @@ model "Frequency support of renewable grid using large scale ESS." {
         [
             breakpoints = 7304, 3844; 7616, 3828; 7544, 3348
         ]
+        connect Gen_31.A Bus31.A- as Connection1022
+        connect Gen_31.B Bus31.B- as Connection1023
+        connect Gen_31.C Bus31.C- as Connection1024
+        connect Gen_32.A "BUS 32 (Three-phase Meter4).A-" as Connection1025
+        connect Gen_32.B "BUS 32 (Three-phase Meter4).B-" as Connection1026
+        connect Gen_32.C "BUS 32 (Three-phase Meter4).C-" as Connection1027
+        connect Gen_34.A "BUS 34 (Three-phase Meter4)1.A-" as Connection1028
+        connect Gen_34.B "BUS 34 (Three-phase Meter4)1.B-" as Connection1029
+        connect Gen_34.C "BUS 34 (Three-phase Meter4)1.C-" as Connection1030
+        connect Gen_33.A "BUS 33 (Three-phase Meter4)2.A-" as Connection1031
+        connect Gen_33.B "BUS 33 (Three-phase Meter4)2.B-" as Connection1032
+        connect Gen_33.C "BUS 33 (Three-phase Meter4)2.C-" as Connection1033
+        connect Gen_36.A "BUS 36 (Three-phase Meter4)3.A-" as Connection1034
+        connect Gen_36.B "BUS 36 (Three-phase Meter4)3.B-" as Connection1035
+        connect Gen_36.C "BUS 36 (Three-phase Meter4)3.C-" as Connection1036
+        connect Gen_39.A "Bus 39.A-" as Connection1037
+        connect Gen_39.B "Bus 39.B-" as Connection1038
+        connect Gen_39.C "Bus 39.C-" as Connection1039
+        connect Gen_30.A "BUS 30 (Three-phase Meter4)4.A-" as Connection1040
+        connect Gen_30.B "BUS 30 (Three-phase Meter4)4.B-" as Connection1041
+        connect Gen_30.C "BUS 30 (Three-phase Meter4)4.C-" as Connection1042
+        connect Gen_37.A "BUS 37 (Three-phase Meter4)3.A-" as Connection1043
+        connect Gen_37.B "BUS 37 (Three-phase Meter4)3.B-" as Connection1044
+        connect Gen_37.C "BUS 37 (Three-phase Meter4)3.C-" as Connection1045
+        connect Gen_38.A "BUS 38 (Three-phase Meter4)2.A-" as Connection1046
+        connect Gen_38.B "BUS 38 (Three-phase Meter4)2.B-" as Connection1047
+        connect Gen_38.C "BUS 38 (Three-phase Meter4)2.C-" as Connection1048
+        connect "Gen_On #30 Generator.out" "GenConfig #30.in" as Connection1049
+        connect "Vref #30 Generator.out" "GenConfig #30.in1" as Connection1050
+        connect "wref #30 Generator.out" "GenConfig #30.in2" as Connection1051
+        connect "Pref #30 Generator.out" "GenConfig #30.in3" as Connection1052
+        connect "pf_ref #30 Generator.out" "GenConfig #30.in4" as Connection1053
+        connect "Gen_OP_mode #30 Generator.out" "GenConfig #30.in5" as Connection1054
+        connect "Gen_Control_mode #30 Generator.out" "GenConfig #30.in6" as Connection1055
+        connect "Load_share_on #30 Generator.out" "GenConfig #30.in7" as Connection1056
+        connect "Load_share #30 Generator.out" "GenConfig #30.in8" as Connection1057
+        connect "GenConfig #30.out" Gen_30.Inputs as Connection1058
+        connect "Gen_On #31 Generator.out" "GenConfig #31.in" as Connection1059
+        connect "Vref #31 Generator.out" "GenConfig #31.in1" as Connection1060
+        connect "wref #31 Generator.out" "GenConfig #31.in2" as Connection1061
+        connect "Pref #31 Generator.out" "GenConfig #31.in3" as Connection1062
+        connect "pf_ref #31 Generator.out" "GenConfig #31.in4" as Connection1063
+        connect "Gen_OP_mode #31 Generator.out" "GenConfig #31.in5" as Connection1064
+        connect "Gen_Control_mode #31 Generator.out" "GenConfig #31.in6" as Connection1065
+        connect "Load_share_on #31 Generator.out" "GenConfig #31.in7" as Connection1066
+        connect "Load_share #31 Generator.out" "GenConfig #31.in8" as Connection1067
+        connect "GenConfig #31.out" Gen_31.Inputs as Connection1068
+        connect "Gen_On #32 Generator.out" "GenConfig #32.in" as Connection1069
+        connect "Vref #32 Generator.out" "GenConfig #32.in1" as Connection1070
+        connect "wref #32 Generator.out" "GenConfig #32.in2" as Connection1071
+        connect "Pref #32 Generator.out" "GenConfig #32.in3" as Connection1072
+        connect "pf_ref #32 Generator.out" "GenConfig #32.in4" as Connection1073
+        connect "Gen_OP_mode #32 Generator.out" "GenConfig #32.in5" as Connection1074
+        connect "Gen_Control_mode #32 Generator.out" "GenConfig #32.in6" as Connection1075
+        connect "Load_share_on #32 Generator.out" "GenConfig #32.in7" as Connection1076
+        connect "Load_share #32 Generator.out" "GenConfig #32.in8" as Connection1077
+        connect "GenConfig #32.out" Gen_32.Inputs as Connection1078
+        connect "Gen_On #33 Generator.out" "GenConfig #33.in" as Connection1079
+        connect "Vref #33 Generator.out" "GenConfig #33.in1" as Connection1080
+        connect "wref #33 Generator.out" "GenConfig #33.in2" as Connection1081
+        connect "Pref #33 Generator.out" "GenConfig #33.in3" as Connection1082
+        connect "pf_ref #33 Generator.out" "GenConfig #33.in4" as Connection1083
+        connect "Gen_OP_mode #33 Generator.out" "GenConfig #33.in5" as Connection1084
+        connect "Gen_Control_mode #33 Generator.out" "GenConfig #33.in6" as Connection1085
+        connect "Load_share_on #33 Generator.out" "GenConfig #33.in7" as Connection1086
+        connect "Load_share #33 Generator.out" "GenConfig #33.in8" as Connection1087
+        connect "GenConfig #33.out" Gen_33.Inputs as Connection1088
+        connect "Gen_On #34 Generator.out" "GenConfig #34.in" as Connection1089
+        connect "Vref #34 Generator.out" "GenConfig #34.in1" as Connection1090
+        connect "wref #34 Generator.out" "GenConfig #34.in2" as Connection1091
+        connect "Pref #34 Generator.out" "GenConfig #34.in3" as Connection1092
+        connect "pf_ref #34 Generator.out" "GenConfig #34.in4" as Connection1093
+        connect "Gen_OP_mode #34 Generator.out" "GenConfig #34.in5" as Connection1094
+        connect "Gen_Control_mode #34 Generator.out" "GenConfig #34.in6" as Connection1095
+        connect "Load_share_on #34 Generator.out" "GenConfig #34.in7" as Connection1096
+        connect "Load_share #34 Generator.out" "GenConfig #34.in8" as Connection1097
+        connect "GenConfig #34.out" Gen_34.Inputs as Connection1098
+        connect "Gen_On #36 Generator.out" "GenConfig #36.in" as Connection1099
+        connect "Vref #36 Generator.out" "GenConfig #36.in1" as Connection1100
+        connect "wref #36 Generator.out" "GenConfig #36.in2" as Connection1101
+        connect "Pref #36 Generator.out" "GenConfig #36.in3" as Connection1102
+        connect "pf_ref #36 Generator.out" "GenConfig #36.in4" as Connection1103
+        connect "Gen_OP_mode #36 Generator.out" "GenConfig #36.in5" as Connection1104
+        connect "Gen_Control_mode #36 Generator.out" "GenConfig #36.in6" as Connection1105
+        connect "Load_share_on #36 Generator.out" "GenConfig #36.in7" as Connection1106
+        connect "Load_share #36 Generator.out" "GenConfig #36.in8" as Connection1107
+        connect "GenConfig #36.out" Gen_36.Inputs as Connection1108
+        connect "Gen_On #37 Generator.out" "GenConfig #37.in" as Connection1109
+        connect "Vref #37 Generator.out" "GenConfig #37.in1" as Connection1110
+        connect "wref #37 Generator.out" "GenConfig #37.in2" as Connection1111
+        connect "Pref #37 Generator.out" "GenConfig #37.in3" as Connection1112
+        connect "pf_ref #37 Generator.out" "GenConfig #37.in4" as Connection1113
+        connect "Gen_OP_mode #37 Generator.out" "GenConfig #37.in5" as Connection1114
+        connect "Gen_Control_mode #37 Generator.out" "GenConfig #37.in6" as Connection1115
+        connect "Load_share_on #37 Generator.out" "GenConfig #37.in7" as Connection1116
+        connect "Load_share #37 Generator.out" "GenConfig #37.in8" as Connection1117
+        connect "GenConfig #37.out" Gen_37.Inputs as Connection1118
+        connect "Gen_On #38 Generator.out" "GenConfig #38.in" as Connection1119
+        connect "Vref #38 Generator.out" "GenConfig #38.in1" as Connection1120
+        connect "wref #38 Generator.out" "GenConfig #38.in2" as Connection1121
+        connect "Pref #38 Generator.out" "GenConfig #38.in3" as Connection1122
+        connect "pf_ref #38 Generator.out" "GenConfig #38.in4" as Connection1123
+        connect "Gen_OP_mode #38 Generator.out" "GenConfig #38.in5" as Connection1124
+        connect "Gen_Control_mode #38 Generator.out" "GenConfig #38.in6" as Connection1125
+        connect "Load_share_on #38 Generator.out" "GenConfig #38.in7" as Connection1126
+        connect "Load_share #38 Generator.out" "GenConfig #38.in8" as Connection1127
+        connect "GenConfig #38.out" Gen_38.Inputs as Connection1128
+        connect "Gen_On #39 Generator.out" "GenConfig #39.in" as Connection1129
+        connect "Vref #39 Generator.out" "GenConfig #39.in1" as Connection1130
+        connect "wref #39 Generator.out" "GenConfig #39.in2" as Connection1131
+        connect "Pref #39 Generator.out" "GenConfig #39.in3" as Connection1132
+        connect "pf_ref #39 Generator.out" "GenConfig #39.in4" as Connection1133
+        connect "Gen_OP_mode #39 Generator.out" "GenConfig #39.in5" as Connection1134
+        connect "Gen_Control_mode #39 Generator.out" "GenConfig #39.in6" as Connection1135
+        connect "Load_share_on #39 Generator.out" "GenConfig #39.in7" as Connection1136
+        connect "Load_share #39 Generator.out" "GenConfig #39.in8" as Connection1137
+        connect "GenConfig #39.out" Gen_39.Inputs as Connection1138
     }
 
     default {
+        "core/Bus Join" {
+            inputs = "2"
+            force_tml = "True"
+            execution_rate = "inherit"
+        }
+
         "core/Constant" {
             value = "1"
             signal_type = "real"
@@ -4160,6 +4671,94 @@ model "Frequency support of renewable grid using large scale ESS." {
             SCA = "1.0e6/3"
             pf_modeC = "Unit"
             pfC = "0.9"
+        }
+
+        "core/Diesel Genset" {
+            Sb = "2.2e6"
+            Vn = "480.0"
+            f = "60.0"
+            load = "5"
+            Ts = "200e-6"
+            Rs = "9.4035e-4"
+            Lls = "1.389e-5"
+            Lmd = "6.5282e-4"
+            Lmq = "4.778e-4"
+            Rf_prime = "2.1574e-4"
+            Llfd_prime = "1.4195e-4"
+            Rkd = "0.0443938909091"
+            Rkq = "0.00399796363636"
+            Llkd = "0.00155586168397"
+            Llkq = "9.96738215238e-05"
+            Ns_Nfd = "0.02512"
+            Ns_Nkd = "1.0"
+            Ns_Nkq = "1.0"
+            pms = "2.0"
+            J = "42.9467"
+            F = "0.572003113298"
+            T1 = "1.0e-4"
+            T2 = "1e-6"
+            T3 = "0.5001"
+            K = "10.0"
+            T4 = "25.0e-3"
+            T5 = "9.0e-4"
+            T6 = "5.74e-3"
+            Pm0 = "0.0"
+            Tmax = "10"
+            Tmin = "-10"
+            Td = "24.0e-3"
+            Tr = "2.0e-6"
+            exc_Kp = "0.025"
+            exc_Ki = "0.007"
+            Ka = "1.0"
+            Ta = "2.0e-3"
+            Vrmax = "10.0"
+            Vrmin = "-10.0"
+            Te = "1.0e-8"
+            Ke = "1.0"
+            Kf = "0.01"
+            Tf = "2.0e-6"
+            Vt0 = "0.0"
+            Vf0 = "0.0"
+            Efmax = "[\'inf\']"
+            Efmin = "[\'-inf\']"
+            delta_f = "0.5"
+            delta_phi = "1.0"
+            phase_Kp = "0.01"
+            phase_Ki = "0.00012"
+            phase_upLim = "0.1"
+            phase_lowLim = "-0.1"
+            phaseOff = "0"
+            dw_K = "1.0"
+            V_Kp = "0.0071"
+            V_Ki = "0.0354"
+            V_upLim = "1"
+            V_lowLim = "-1"
+            delta_V = "1.0"
+            w_sp_Kp = "0.01"
+            w_sp_Ki = "0.01"
+            w_sp_upLim = "10"
+            w_sp_lowLim = "-10"
+            P_droop = "2.7"
+            P_rise = "10"
+            P_fall = "-10"
+            w_droop = "0.1"
+            w_rise = "10"
+            w_fall = "-10"
+            gov_Kp = "0.5"
+            delta_wn = "0.1"
+            inner_w_droop = "0.1"
+            inner_w_rise = "10"
+            inner_w_fall = "-10"
+            pf_Kp = "0.05"
+            pf_Ki = "0.075"
+            pf_upLim = "10"
+            pf_lowLim = "-10"
+            pf_rise = "10"
+            pf_fall = "-10"
+            exc_dwn = "75"
+            V_rise = "10"
+            V_fall = "-10"
+            V_inner_droop = "0.1"
         }
 
         "core/Three Phase Two Winding Transformer" {
