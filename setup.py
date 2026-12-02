@@ -81,11 +81,11 @@ def gen_config(busNum: int, Pn: float, Pref: float, pf_ref: float, Vpu=1):
     #print("Generator properties:", mdl.get_property_values(generator))
     pos = mdl.get_position(generator)
     set_prop(prop(generator, "Vn"), 16500)# from per unit input
-    set_prop(prop(generator, "Sb"), Pref)# from per unit input
+    set_prop(prop(generator, "Sb"), Pn)# from per unit input
     set_prop(prop(generator, "Ts"), 0.0001)
     try: 
         #generator = mdl.create_component("core/Diesel Genset", name=f"gen #{busNum}", position=(pos[0]-500, pos[1]+300))
-        meter = mdl.get_item(f"BUS {busNum}")
+        meter = mdl.get_item(f"Bus {busNum}")
         posMeter = mdl.get_position(meter)
         gnd = mdl.create_component("core/Ground", name=f"GND #{busNum}", position=(posMeter[0]-300, posMeter[1]+500))
         #print("Generator terminals:", [mdl.get_name(t) for t in mdl.get_items(generator, item_type=ITEM_TERMINAL)])
