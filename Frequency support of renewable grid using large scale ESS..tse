@@ -210,7 +210,7 @@ model "Frequency support of renewable grid using large scale ESS." {
             Ts = "replaced_by_execution_rate"
         }
         [
-            position = 12164, 10360
+            position = 12180, 10388
             rotation = right
             size = 56, 240
         ]
@@ -242,11 +242,11 @@ model "Frequency support of renewable grid using large scale ESS." {
         component "core/Transmission Line" TL_6_31 {
         }
         [
-            position = 7256, 10772
+            position = 7268, 10788
             rotation = right
         ]
 
-        component "core/Three-phase Meter" Bus31 {
+        component "core/Three-phase Meter" "Bus 31" {
             Ts = "replaced_by_execution_rate"
         }
         [
@@ -267,7 +267,7 @@ model "Frequency support of renewable grid using large scale ESS." {
             VCn = "480/np.sqrt(3)"
         }
         [
-            position = 7284, 11012
+            position = 7536, 10996
             rotation = down
             size = 184, 152
         ]
@@ -1632,7 +1632,7 @@ model "Frequency support of renewable grid using large scale ESS." {
             phaseOff = "0.0"
         }
         [
-            position = 11800, 10560
+            position = 11780, 10564
         ]
 
         component "core/Diesel Genset" Gen_39 {
@@ -2026,7 +2026,7 @@ model "Frequency support of renewable grid using large scale ESS." {
         component "core/Constant" "Gen_On #36 Generator" {
         }
         [
-            position = 11600, 10860
+            position = 11536, 10840
         ]
 
         component "core/Constant" "Vref #36 Generator" {
@@ -2297,36 +2297,6 @@ model "Frequency support of renewable grid using large scale ESS." {
             position = 13900, 8036
         ]
 
-        component "core/Ground" "GND #30" {
-        }
-        [
-            position = 5672, 3724
-        ]
-
-        component "core/Ground" "GND #32" {
-        }
-        [
-            position = 9680, 10864
-        ]
-
-        component "core/Ground" "GND #33" {
-        }
-        [
-            position = 11112, 10852
-        ]
-
-        component "core/Ground" "GND #34" {
-        }
-        [
-            position = 10412, 10852
-        ]
-
-        component "core/Ground" "GND #35" {
-        }
-        [
-            position = 13396, 8248
-        ]
-
         component "core/Bus Join" "GenConfig #35" {
             inputs = "9"
         }
@@ -2393,24 +2363,6 @@ model "Frequency support of renewable grid using large scale ESS." {
         }
         [
             position = 13700, 8816
-        ]
-
-        component "core/Ground" "GND #36" {
-        }
-        [
-            position = 11864, 10860
-        ]
-
-        component "core/Ground" "GND #37" {
-        }
-        [
-            position = 7084, 3736
-        ]
-
-        component "core/Ground" "GND #39" {
-        }
-        [
-            position = 2888, 7700
         ]
 
         junction Junction1 pe
@@ -3315,13 +3267,13 @@ model "Frequency support of renewable grid using large scale ESS." {
         connect "Transmission Line7.a_in" Tr4.prm_3 as Connection83
         connect "Transmission Line7.b_in" Tr4.prm_2 as Connection84
         connect "Transmission Line7.c_in" Tr4.prm_1 as Connection85
-        connect Bus31.C+ Junction13 as Connection89
+        connect "Bus 31.C+" Junction13 as Connection89
         connect Junction13 TL_6_31.c_out as Connection90
         connect "Constant Impedance Load5.C" Junction13 as Connection91
-        connect Bus31.B+ Junction14 as Connection92
+        connect "Bus 31.B+" Junction14 as Connection92
         connect Junction14 TL_6_31.b_out as Connection93
         connect "Constant Impedance Load5.B" Junction14 as Connection94
-        connect Bus31.A+ Junction15 as Connection95
+        connect "Bus 31.A+" Junction15 as Connection95
         connect Junction15 TL_6_31.a_out as Connection96
         connect "Constant Impedance Load5.A" Junction15 as Connection97
         connect TL_6_31.a_in Tr5.prm_3 as Connection98
@@ -4600,9 +4552,9 @@ model "Frequency support of renewable grid using large scale ESS." {
         [
             breakpoints = 7304, 3844; 7616, 3828; 7544, 3348
         ]
-        connect Gen_31.A Bus31.A- as Connection1022
-        connect Gen_31.B Bus31.B- as Connection1023
-        connect Gen_31.C Bus31.C- as Connection1024
+        connect Gen_31.A "Bus 31.A-" as Connection1022
+        connect Gen_31.B "Bus 31.B-" as Connection1023
+        connect Gen_31.C "Bus 31.C-" as Connection1024
         connect Gen_32.A "Bus 32.A-" as Connection1025
         connect Gen_32.B "Bus 32.B-" as Connection1026
         connect Gen_32.C "Bus 32.C-" as Connection1027
@@ -4720,22 +4672,6 @@ model "Frequency support of renewable grid using large scale ESS." {
         connect Gen_35.A "Bus 35.A-" as Connection1139
         connect Gen_35.B "Bus 35.B-" as Connection1140
         connect Gen_35.C "Bus 35.C-" as Connection1141
-        connect Gen_30.A "Bus 30.A+" as Connection1142
-        connect Gen_30.B "Bus 30.B+" as Connection1143
-        connect Gen_30.C "Bus 30.C+" as Connection1144
-        connect "Bus 30.GND" "GND #30.node" as Connection1145
-        connect Gen_32.A "Bus 32.A+" as Connection1146
-        connect Gen_32.B "Bus 32.B+" as Connection1147
-        connect Gen_32.C "Bus 32.C+" as Connection1148
-        connect "Bus 32.GND" "GND #32.node" as Connection1149
-        connect Gen_33.A "Bus 33.A+" as Connection1150
-        connect Gen_33.B "Bus 33.B+" as Connection1151
-        connect Gen_33.C "Bus 33.C+" as Connection1152
-        connect "Bus 33.GND" "GND #33.node" as Connection1153
-        connect Gen_34.A "Bus 34.A+" as Connection1154
-        connect Gen_34.B "Bus 34.B+" as Connection1155
-        connect Gen_34.C "Bus 34.C+" as Connection1156
-        connect "Bus 34.GND" "GND #34.node" as Connection1157
         connect "Gen_On #35 Generator.out" "GenConfig #35.in" as Connection1158
         connect "Vref #35 Generator.out" "GenConfig #35.in1" as Connection1159
         connect "wref #35 Generator.out" "GenConfig #35.in2" as Connection1160
@@ -4746,22 +4682,6 @@ model "Frequency support of renewable grid using large scale ESS." {
         connect "Load_share_on #35 Generator.out" "GenConfig #35.in7" as Connection1165
         connect "Load_share #35 Generator.out" "GenConfig #35.in8" as Connection1166
         connect "GenConfig #35.out" Gen_35.Inputs as Connection1167
-        connect Gen_35.A "Bus 35.A+" as Connection1168
-        connect Gen_35.B "Bus 35.B+" as Connection1169
-        connect Gen_35.C "Bus 35.C+" as Connection1170
-        connect "Bus 35.GND" "GND #35.node" as Connection1171
-        connect Gen_36.A "Bus 36.A+" as Connection1172
-        connect Gen_36.B "Bus 36.B+" as Connection1173
-        connect Gen_36.C "Bus 36.C+" as Connection1174
-        connect "Bus 36.GND" "GND #36.node" as Connection1175
-        connect Gen_37.A "Bus 37.A+" as Connection1176
-        connect Gen_37.B "Bus 37.B+" as Connection1177
-        connect Gen_37.C "Bus 37.C+" as Connection1178
-        connect "Bus 37.GND" "GND #37.node" as Connection1179
-        connect Gen_39.A "Bus 39.A+" as Connection1180
-        connect Gen_39.B "Bus 39.B+" as Connection1181
-        connect Gen_39.C "Bus 39.C+" as Connection1182
-        connect "Bus 39.GND" "GND #39.node" as Connection1183
         connect "Bus 35.B+" Junction189 as Connection1185
         connect Junction189 "Transmission Line9.b_out" as Connection1186
         [

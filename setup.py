@@ -113,15 +113,15 @@ def gen_config(busNum: int, Pn: float, Pref: float, pf_ref: float, Vpu=1):
             c = add_const(f"{sig} #{busNum} Generator", values[sig],
               (pos[0] - 200, pos[1] + 300 + 60 * i))
             term_name = "in" if i == 0 else f"in{i}"
-            mdl.create_connection(mdl.term(c, "out"), mdl.term(gen_input, term_name))
+            mdl.create_connection(mdl.term(c, "out9"), mdl.term(gen_input, term_name))
         mdl.create_connection(mdl.term(gen_input, "out"), mdl.term(generator, "Inputs"))
         
     except Exception as e:
         print("Faild to set generator config",repr(e))
     try: 
-        mdl.create_connection(mdl.term(generator, "A"), mdl.term(meter, "A+"))
-        mdl.create_connection(mdl.term(generator, "B"), mdl.term(meter,"B+"))
-        mdl.create_connection(mdl.term(generator, "C"), mdl.term(meter,"C+"))
+        #mdl.create_connection(mdl.term(generator, "A"), mdl.term(meter, "A-"))
+        #mdl.create_connection(mdl.term(generator, "B"), mdl.term(meter,"B-"))
+        #mdl.create_connection(mdl.term(generator, "C"), mdl.term(meter,"C-"))
         mdl.create_connection(mdl.term(meter,"GND"),mdl.term(gnd,"node"))
         
     except Exception as e:
