@@ -3,6 +3,9 @@ from pathlib import Path
 import pandas as pd
 from typhoon.api.schematic_editor import SchematicAPI
 
+PN_UNIT_SCALE = 1e6  # MW to W
+GEN_RATING_MARGIN = 1.1  # 10% margin on generator rating
+
 mdl = SchematicAPI()
 
 root = Path(__file__).parent
@@ -20,7 +23,9 @@ print([p.name for p in root.glob("*.tse")])
 mdl.load(str(model_file))
 
 lines = pd.read_excel(params_file, sheet_name="Line Data")
+gens = pd.read_excel(params_file, sheet_name="Generator Data")
 print(lines.columns.tolist())   # use this to fill in the column names below
+print(gens.columns.tolist())    # use this to fill in the column names below
 
 set_prop, prop = mdl.set_property_value, mdl.prop
 
@@ -58,11 +63,93 @@ for _, row in lines.iterrows():
     B = float(row["B (pu)"]) if "B (pu)" in row and pd.notna(row["B (pu)"]) else 0.0
     length = LineLength
     
-    print(f"Configuring TL_{fromB}_{toB} with R={R}, X={X}, B={B}, length={length}")
+    #print(f"Configuring TL_{fromB}_{toB} with R={R}, X={X}, B={B}, length={length}")
     try:
-        count += config_TL(fromB, toB, R, X, length, B)
+        #count += config_TL(fromB, toB, R, X, length, B)
+        pass
     except Exception as e:
         print(f"Error occurred while configuring TL_{fromB}_{toB}: {e}")
+
+def add_const(name, value, position=(0, 0)):
+    c = mdl.create_component("core/Constant", name=name, position=position)
+    mdl.set_property_value(mdl.prop(c, "value"), value)
+    return c
+
+
+def gen_config(busNum: int, Pn: float, Pref: float, pf_ref: float, Vpu=1):
+    generator = mdl.get_item(f"Gen_{busNum}")
+    #print("Generator properties:", mdl.get_property_values(generator))
+    pos = mdl.get_position(generator)
+    set_prop(prop(generator, "Vn"), 16500)# from per unit input
+    set_prop(prop(generator, "Sb"), Pn)# from per unit input
+    set_prop(prop(generator, "Ts"), 0.0001)
+    try: 
+        #generator = mdl.create_component("core/Diesel Genset", name=f"gen #{busNum}", position=(pos[0]-500, pos[1]+300))
+        meter = mdl.get_item(f"Bus {busNum}")
+        posMeter = mdl.get_position(meter)
+        gnd = mdl.create_component("core/Ground", name=f"GND #{busNum}", position=(posMeter[0]-300, posMeter[1]+500))
+        #print("Generator terminals:", [mdl.get_name(t) for t in mdl.get_items(generator, item_type=ITEM_TERMINAL)])
+        #print("Meter terminals:", [mdl.get_name(t) for t in mdl.get_items(meter, item_type=ITEM_TERMINAL)])
+    except Exception as e:
+        print("failed to create meter",repr(e))
+    try:
+        SIGNALS = ["Gen_On", "Vref", "wref", "Pref", "pf_ref",
+       "Gen_OP_mode", "Gen_Control_mode", "Load_share_on", "Load_share"]
+        values = {
+            "Gen_On": 1,
+            "Vref": 1,
+            "wref": 1,
+            "Pref": Pref,
+            "pf_ref": pf_ref,
+            "Gen_OP_mode": 2,
+            "Gen_Control_mode": 0,   # placeholder: check what values this expects
+            "Load_share_on": 0,
+            "Load_share": 0,
+        }
+        gen_input = mdl.create_component("core/Bus Join", name=f"GenConfig #{busNum}",
+                                        position=(pos[0] - 150, pos[1] + 300))
+        set_prop(prop(gen_input, "inputs"), len(SIGNALS))
+        for i, sig in enumerate(SIGNALS):
+            c = add_const(f"{sig} #{busNum} Generator", values[sig],
+              (pos[0] - 200, pos[1] + 300 + 60 * i))
+            term_name = "in" if i == 0 else f"in{i}"
+            mdl.create_connection(mdl.term(c, "out9"), mdl.term(gen_input, term_name))
+        mdl.create_connection(mdl.term(gen_input, "out"), mdl.term(generator, "Inputs"))
+        
+    except Exception as e:
+        print("Faild to set generator config",repr(e))
+    try: 
+        #mdl.create_connection(mdl.term(generator, "A"), mdl.term(meter, "A-"))
+        #mdl.create_connection(mdl.term(generator, "B"), mdl.term(meter,"B-"))
+        #mdl.create_connection(mdl.term(generator, "C"), mdl.term(meter,"C-"))
+        #mdl.create_connection(mdl.term(meter,"GND"),mdl.term(gnd,"node"))
+        pass
+    except Exception as e:
+        print("failed to create generator connections",repr(e))
+n_gen, missing_gen = 0, []
+for _, g in gens.iterrows():
+    busNum = int(g["Bus"])
+    P_mw = float(g["P generation (MW)"])
+    Q_mvar = float(g["Q generation (Mvar)"])
+    Vpu = float(g["Voltage setpoint (pu)"])
+ 
+    S = math.hypot(P_mw, Q_mvar)
+    pf = abs(P_mw) / S if S > 0 else 1.0        # magnitude only; sign convention not applied
+    Pn_mw = P_mw * GEN_RATING_MARGIN
+    Pref_pu = P_mw / Pn_mw if Pn_mw else 0.0
+ 
+    print(f"Gen bus {busNum}: P={P_mw} MW, Q={Q_mvar} Mvar, pf={pf:.3f}, "
+          f"Pn={Pn_mw:.1f} MW, Pref={Pref_pu:.3f} pu, V={Vpu} pu")
+    try:
+        if gen_config(busNum, Pn_mw * PN_UNIT_SCALE, Pref_pu, pf, Vpu):
+            n_gen += 1
+        else:
+            missing_gen.append(busNum)
+    except Exception as e:
+        #pass
+        print(f"Error configuring generator for bus {busNum}:", repr(e))
+ 
+
 mdl.save()
 print("saved")
 print(f"Total Transmission Lines configured: {count}")
