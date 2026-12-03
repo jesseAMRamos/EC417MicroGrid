@@ -122,8 +122,8 @@ def gen_config(busNum: int, Pn: float, Pref: float, pf_ref: float, Vpu=1):
         #mdl.create_connection(mdl.term(generator, "A"), mdl.term(meter, "A-"))
         #mdl.create_connection(mdl.term(generator, "B"), mdl.term(meter,"B-"))
         #mdl.create_connection(mdl.term(generator, "C"), mdl.term(meter,"C-"))
-        mdl.create_connection(mdl.term(meter,"GND"),mdl.term(gnd,"node"))
-        
+        #mdl.create_connection(mdl.term(meter,"GND"),mdl.term(gnd,"node"))
+        pass
     except Exception as e:
         print("failed to create generator connections",repr(e))
 n_gen, missing_gen = 0, []
