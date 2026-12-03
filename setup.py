@@ -87,7 +87,7 @@ def gen_config(busNum: int, Pn: float, Pref: float, pf_ref: float, Vpu=1):
         #generator = mdl.create_component("core/Diesel Genset", name=f"gen #{busNum}", position=(pos[0]-500, pos[1]+300))
         meter = mdl.get_item(f"Bus {busNum}")
         posMeter = mdl.get_position(meter)
-        gnd = mdl.create_component("core/Ground", name=f"GND #{busNum}", position=(posMeter[0]-300, posMeter[1]+500))
+        #gnd = mdl.create_component("core/Ground", name=f"GND #{busNum}", position=(posMeter[0]-300, posMeter[1]+500))
         #print("Generator terminals:", [mdl.get_name(t) for t in mdl.get_items(generator, item_type=ITEM_TERMINAL)])
         #print("Meter terminals:", [mdl.get_name(t) for t in mdl.get_items(meter, item_type=ITEM_TERMINAL)])
     except Exception as e:
