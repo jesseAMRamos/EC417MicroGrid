@@ -3,7 +3,7 @@ from pathlib import Path
 import pandas as pd
 from typhoon.api.schematic_editor import SchematicAPI
 
-PN_UNIT_SCALE = 1e6  # MW to W
+PN_UNIT_SCALE = 1e5  # MW to W
 GEN_RATING_MARGIN = 1.1  # 10% margin on generator rating
 
 mdl = SchematicAPI()
@@ -135,13 +135,13 @@ for _, g in gens.iterrows():
  
     S = math.hypot(P_mw, Q_mvar)
     pf = abs(P_mw) / S if S > 0 else 1.0        # magnitude only; sign convention not applied
-    Pn_mw = P_mw * GEN_RATING_MARGIN
-    Pref_pu = P_mw / Pn_mw if Pn_mw else 0.0
+    #Pn_mw = P_mw * GEN_RATING_MARGIN
+    Pref_pu = P_mw / S if S > 0 else 0.0
  
     print(f"Gen bus {busNum}: P={P_mw} MW, Q={Q_mvar} Mvar, pf={pf:.3f}, "
-          f"Pn={Pn_mw:.1f} MW, Pref={Pref_pu:.3f} pu, V={Vpu} pu")
+          f"Pn={P_mw:.1f} MW, Pref={Pref_pu:.3f} pu, V={Vpu} pu")
     try:
-        if gen_config(busNum, Pn_mw * PN_UNIT_SCALE, Pref_pu, pf, Vpu):
+        if gen_config(busNum, P_mw, Pref_pu, pf, Vpu):
             n_gen += 1
         else:
             missing_gen.append(busNum)

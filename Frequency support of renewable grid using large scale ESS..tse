@@ -1586,7 +1586,7 @@ model "Frequency support of renewable grid using large scale ESS." {
         ]
 
         component "core/Diesel Genset" Gen_31 {
-            Sb = "628430000.0"
+            Sb = "571.3"
             Ts = "0.0001"
             Vn = "16500"
             phaseOff = "0.0"
@@ -1596,7 +1596,7 @@ model "Frequency support of renewable grid using large scale ESS." {
         ]
 
         component "core/Diesel Genset" Gen_32 {
-            Sb = "715000000.0000001"
+            Sb = "650.0"
             Ts = "0.0001"
             Vn = "16500"
             phaseOff = "0.0"
@@ -1606,7 +1606,7 @@ model "Frequency support of renewable grid using large scale ESS." {
         ]
 
         component "core/Diesel Genset" Gen_34 {
-            Sb = "558800000.0000001"
+            Sb = "508.0"
             Ts = "0.0001"
             Vn = "16500"
             phaseOff = "0.0"
@@ -1616,7 +1616,7 @@ model "Frequency support of renewable grid using large scale ESS." {
         ]
 
         component "core/Diesel Genset" Gen_33 {
-            Sb = "695200000.0"
+            Sb = "632.0"
             Ts = "0.0001"
             Vn = "16500"
             phaseOff = "0.0"
@@ -1626,7 +1626,7 @@ model "Frequency support of renewable grid using large scale ESS." {
         ]
 
         component "core/Diesel Genset" Gen_36 {
-            Sb = "616000000.0"
+            Sb = "560.0"
             Ts = "0.0001"
             Vn = "16500"
             phaseOff = "0.0"
@@ -1636,7 +1636,7 @@ model "Frequency support of renewable grid using large scale ESS." {
         ]
 
         component "core/Diesel Genset" Gen_39 {
-            Sb = "1100000000.0"
+            Sb = "1000.0"
             Ts = "0.0001"
             Vn = "16500"
             phaseOff = "0.0"
@@ -1646,7 +1646,7 @@ model "Frequency support of renewable grid using large scale ESS." {
         ]
 
         component "core/Diesel Genset" Gen_30 {
-            Sb = "275000000.0"
+            Sb = "250.0"
             Ts = "0.0001"
             Vn = "16500"
             phaseOff = "0.0"
@@ -1656,7 +1656,7 @@ model "Frequency support of renewable grid using large scale ESS." {
         ]
 
         component "core/Diesel Genset" Gen_37 {
-            Sb = "594000000.0"
+            Sb = "540.0"
             Ts = "0.0001"
             Vn = "16500"
             phaseOff = "0.0"
@@ -1666,7 +1666,7 @@ model "Frequency support of renewable grid using large scale ESS." {
         ]
 
         component "core/Diesel Genset" Gen_38 {
-            Sb = "913000000.0000001"
+            Sb = "830.0"
             Ts = "0.0001"
             Vn = "16500"
             phaseOff = "0.0"
@@ -2288,7 +2288,7 @@ model "Frequency support of renewable grid using large scale ESS." {
         ]
 
         component "core/Diesel Genset" Gen_35 {
-            Sb = "715000000.0000001"
+            Sb = "650.0"
             Ts = "0.0001"
             Vn = "16500"
             phaseOff = "0.0"
