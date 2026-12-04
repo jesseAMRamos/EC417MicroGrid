@@ -4,7 +4,7 @@ version = 4.2
 // Saved by sw version: 2026.3
 //
 
-model "Frequency support of renewable grid using large scale ESS." {
+model "Frequency support of renewable grid using large scale ESS. (3)" {
     configuration {
         hil_device = "VHIL+"
         hil_configuration_id = 1
@@ -90,7 +90,7 @@ model "Frequency support of renewable grid using large scale ESS." {
             Ts = "replaced_by_execution_rate"
         }
         [
-            position = 9980, 10364
+            position = 9984, 10360
             rotation = right
             size = 56, 240
         ]
@@ -441,8 +441,7 @@ model "Frequency support of renewable grid using large scale ESS." {
             Ts = "replaced_by_execution_rate"
         }
         [
-            position = 3188, 7200
-            rotation = right
+            position = 3396, 7116
             size = 56, 240
         ]
 
@@ -1577,792 +1576,832 @@ model "Frequency support of renewable grid using large scale ESS." {
         ]
 
         component "core/Scope" Scope1 {
-            selected_signals = "[\'BUS 16.VAn\', \'BUS 16.VBn\', \'BUS 16.VCn\']"
-            signals_data = "{\"plot_settings\": {\"layout\": \"Vertical\", \"background_color\": \"white\", \"legend_visible\": true, \"signals_tooltips_enabled\": true}, \"signals\": {\"BUS 16.VAn\": {\"viewports\": [1], \"type\": \"digital\", \"color\": {\"1\": \"#FF0000\"}, \"display\": {\"1\": \"solid\"}, \"is_manual\": {\"1\": false}}, \"BUS 16.VBn\": {\"viewports\": [2], \"type\": \"digital\", \"color\": {\"2\": \"#FF0000\"}, \"display\": {\"2\": \"solid\"}, \"is_manual\": {\"2\": false}}, \"BUS 16.VCn\": {\"viewports\": [3], \"type\": \"digital\", \"color\": {\"3\": \"#FF0000\"}, \"display\": {\"3\": \"solid\"}, \"is_manual\": {\"3\": false}}}, \"viewports\": {\"1\": {\"log_scale_x\": false, \"log_scale_y\": false, \"y_axis_db\": false}, \"2\": {\"log_scale_x\": false, \"log_scale_y\": false, \"y_axis_db\": false}, \"3\": {\"log_scale_x\": false, \"log_scale_y\": false, \"y_axis_db\": false}, \"4\": {\"log_scale_x\": false, \"log_scale_y\": false, \"y_axis_db\": false}, \"5\": {\"log_scale_x\": false, \"log_scale_y\": false, \"y_axis_db\": false}, \"6\": {\"log_scale_x\": false, \"log_scale_y\": false, \"y_axis_db\": false}}}"
+            selected_signals = "[\'BUS 19 (Three-phase Meter4)6.IA\', \'BUS 19 (Three-phase Meter4)6.VAn\', \'BUS 19 (Three-phase Meter4)6.VBn\', \'BUS 19 (Three-phase Meter4)6.VCn\', \'Bus 31.VAn\']"
+            signals_data = "{\"plot_settings\": {\"layout\": \"Vertical\", \"background_color\": \"white\", \"legend_visible\": true, \"signals_tooltips_enabled\": true}, \"signals\": {\"BUS 19 (Three-phase Meter4)6.IA\": {\"viewports\": [1], \"type\": \"analog\", \"color\": {\"1\": \"#FF0000\"}, \"display\": {\"1\": \"solid\"}, \"is_manual\": {\"1\": false}}, \"BUS 19 (Three-phase Meter4)6.VAn\": {\"viewports\": [2], \"type\": \"analog\", \"color\": {\"2\": \"#FF0000\"}, \"display\": {\"2\": \"solid\"}, \"is_manual\": {\"2\": false}}, \"BUS 19 (Three-phase Meter4)6.VBn\": {\"viewports\": [3], \"type\": \"analog\", \"color\": {\"3\": \"#FF0000\"}, \"display\": {\"3\": \"solid\"}, \"is_manual\": {\"3\": false}}, \"BUS 19 (Three-phase Meter4)6.VCn\": {\"viewports\": [4], \"type\": \"analog\", \"color\": {\"4\": \"#FF0000\"}, \"display\": {\"4\": \"solid\"}, \"is_manual\": {\"4\": false}}, \"Bus 31.VAn\": {\"viewports\": [5], \"type\": \"analog\", \"color\": {\"5\": \"#FF0000\"}, \"display\": {\"5\": \"solid\"}, \"is_manual\": {\"5\": false}}}, \"viewports\": {\"1\": {\"log_scale_x\": false, \"log_scale_y\": false, \"y_axis_db\": false}, \"2\": {\"log_scale_x\": false, \"log_scale_y\": false, \"y_axis_db\": false}, \"3\": {\"log_scale_x\": false, \"log_scale_y\": false, \"y_axis_db\": false}, \"4\": {\"log_scale_x\": false, \"log_scale_y\": false, \"y_axis_db\": false}, \"5\": {\"log_scale_x\": false, \"log_scale_y\": false, \"y_axis_db\": false}, \"6\": {\"log_scale_x\": false, \"log_scale_y\": false, \"y_axis_db\": false}}}"
             user_range_data = "{\"1\": {\"user_x_range_mode\": \"Zoom to fit\", \"user_y_range_mode\": \"Zoom to fit\", \"user_x_range\": [0, 1], \"user_y_range\": [0, 1]}, \"2\": {\"user_x_range_mode\": \"Zoom to fit\", \"user_y_range_mode\": \"Zoom to fit\", \"user_x_range\": [0, 1], \"user_y_range\": [0, 1]}, \"3\": {\"user_x_range_mode\": \"Zoom to fit\", \"user_y_range_mode\": \"Zoom to fit\", \"user_x_range\": [0, 1], \"user_y_range\": [0, 1]}, \"4\": {\"user_x_range_mode\": \"Zoom to fit\", \"user_y_range_mode\": \"Zoom to fit\", \"user_x_range\": [0, 1], \"user_y_range\": [0, 1]}, \"5\": {\"user_x_range_mode\": \"Zoom to fit\", \"user_y_range_mode\": \"Zoom to fit\", \"user_x_range\": [0, 1], \"user_y_range\": [0, 1]}, \"6\": {\"user_x_range_mode\": \"Zoom to fit\", \"user_y_range_mode\": \"Zoom to fit\", \"user_x_range\": [0, 1], \"user_y_range\": [0, 1]}}"
         }
         [
             position = 8204, 10340
         ]
 
-        component "core/Diesel Genset" Gen_31 {
-            Sb = "0.9090909090909091"
-            Ts = "0.0001"
+        component "core/Diesel Genset" "Diesel Genset1" {
+            Sb = "750e6"
+            Ts = "100e-6"
             Vn = "16500"
+            load = "2"
             phaseOff = "0.0"
         }
         [
-            position = 6948, 11484
+            position = 7276, 11564
+            rotation = left
+            scale = -1, 1
         ]
 
-        component "core/Diesel Genset" Gen_32 {
-            Sb = "0.909090909090909"
-            Ts = "0.0001"
+        component "core/Bus Join" "Bus Join1" {
+            inputs = "9"
+        }
+        [
+            position = 7020, 11772
+            size = 48, 160
+        ]
+
+        component "core/Constant" Constant0 {
+        }
+        [
+            position = 6892, 11620
+        ]
+
+        component "core/Constant" Constant11 {
+        }
+        [
+            position = 6820, 11648
+        ]
+
+        component "core/Constant" Constant12 {
+        }
+        [
+            position = 6888, 11688
+        ]
+
+        component "core/Constant" Constant13 {
+            value = ".9"
+        }
+        [
+            position = 6812, 11724
+        ]
+
+        component "core/Constant" Constant14 {
+            value = ".9"
+        }
+        [
+            position = 6888, 11756
+        ]
+
+        component "core/Constant" Constant15 {
+            value = "2"
+        }
+        [
+            position = 6812, 11796
+        ]
+
+        component "core/Constant" Constant16 {
+            value = "0"
+        }
+        [
+            position = 6884, 11820
+        ]
+
+        component "core/Constant" Constant17 {
+        }
+        [
+            position = 6820, 11864
+        ]
+
+        component "core/Constant" Constant18 {
+        }
+        [
+            position = 6912, 11876
+        ]
+
+        component "core/Diesel Genset" "Diesel Genset2" {
+            Sb = "750e6"
+            Ts = "100e-6"
             Vn = "16500"
+            load = "2"
             phaseOff = "0.0"
         }
         [
-            position = 9652, 10588
+            position = 9984, 10640
+            rotation = left
+            scale = -1, 1
         ]
 
-        component "core/Diesel Genset" Gen_34 {
-            Sb = "0.909090909090909"
-            Ts = "0.0001"
+        component "core/Bus Join" "Bus Join2" {
+            inputs = "9"
+        }
+        [
+            position = 9692, 10876
+            size = 48, 160
+        ]
+
+        component "core/Constant" Constant19 {
+        }
+        [
+            position = 9564, 10724
+        ]
+
+        component "core/Constant" Constant20 {
+        }
+        [
+            position = 9492, 10752
+        ]
+
+        component "core/Constant" Constant21 {
+        }
+        [
+            position = 9560, 10792
+        ]
+
+        component "core/Constant" Constant22 {
+            value = ".9"
+        }
+        [
+            position = 9484, 10828
+        ]
+
+        component "core/Constant" Constant23 {
+            value = ".9"
+        }
+        [
+            position = 9560, 10860
+        ]
+
+        component "core/Constant" Constant24 {
+            value = "2"
+        }
+        [
+            position = 9484, 10900
+        ]
+
+        component "core/Constant" Constant25 {
+            value = "0"
+        }
+        [
+            position = 9556, 10924
+        ]
+
+        component "core/Constant" Constant26 {
+        }
+        [
+            position = 9492, 10968
+        ]
+
+        component "core/Constant" Constant27 {
+        }
+        [
+            position = 9584, 10980
+        ]
+
+        component "core/Diesel Genset" "Diesel Genset3" {
+            Sb = "750e6"
+            Ts = "100e-6"
             Vn = "16500"
+            load = "2"
             phaseOff = "0.0"
         }
         [
-            position = 10388, 10564
+            position = 10724, 10636
+            rotation = left
+            scale = -1, 1
         ]
 
-        component "core/Diesel Genset" Gen_33 {
-            Sb = "0.9090909090909091"
-            Ts = "0.0001"
+        component "core/Bus Join" "Bus Join3" {
+            inputs = "9"
+        }
+        [
+            position = 10548, 10744
+            size = 48, 160
+        ]
+
+        component "core/Constant" Constant28 {
+        }
+        [
+            position = 10420, 10592
+        ]
+
+        component "core/Constant" Constant29 {
+        }
+        [
+            position = 10348, 10620
+        ]
+
+        component "core/Constant" Constant30 {
+        }
+        [
+            position = 10416, 10660
+        ]
+
+        component "core/Constant" Constant31 {
+            value = ".9"
+        }
+        [
+            position = 10340, 10696
+        ]
+
+        component "core/Constant" Constant32 {
+            value = ".9"
+        }
+        [
+            position = 10416, 10728
+        ]
+
+        component "core/Constant" Constant33 {
+            value = "2"
+        }
+        [
+            position = 10340, 10768
+        ]
+
+        component "core/Constant" Constant34 {
+            value = "0"
+        }
+        [
+            position = 10412, 10792
+        ]
+
+        component "core/Constant" Constant35 {
+        }
+        [
+            position = 10348, 10836
+        ]
+
+        component "core/Constant" Constant36 {
+        }
+        [
+            position = 10440, 10848
+        ]
+
+        component "core/Diesel Genset" "Diesel Genset4" {
+            Sb = "750e6"
+            Ts = "100e-6"
             Vn = "16500"
+            load = "2"
             phaseOff = "0.0"
         }
         [
-            position = 11092, 10544
+            position = 11412, 10628
+            rotation = left
+            scale = -1, 1
         ]
 
-        component "core/Diesel Genset" Gen_36 {
-            Sb = "0.9090909090909091"
-            Ts = "0.0001"
+        component "core/Bus Join" "Bus Join4" {
+            inputs = "9"
+        }
+        [
+            position = 11256, 10736
+            size = 48, 160
+        ]
+
+        component "core/Constant" Constant37 {
+        }
+        [
+            position = 11128, 10584
+        ]
+
+        component "core/Constant" Constant38 {
+        }
+        [
+            position = 11056, 10612
+        ]
+
+        component "core/Constant" Constant39 {
+        }
+        [
+            position = 11124, 10652
+        ]
+
+        component "core/Constant" Constant40 {
+            value = ".9"
+        }
+        [
+            position = 11048, 10688
+        ]
+
+        component "core/Constant" Constant41 {
+            value = ".9"
+        }
+        [
+            position = 11124, 10720
+        ]
+
+        component "core/Constant" Constant42 {
+            value = "2"
+        }
+        [
+            position = 11048, 10760
+        ]
+
+        component "core/Constant" Constant43 {
+            value = "0"
+        }
+        [
+            position = 11120, 10784
+        ]
+
+        component "core/Constant" Constant44 {
+        }
+        [
+            position = 11056, 10828
+        ]
+
+        component "core/Constant" Constant45 {
+        }
+        [
+            position = 11148, 10840
+        ]
+
+        component "core/Diesel Genset" "Diesel Genset5" {
+            Sb = "750e6"
+            Ts = "100e-6"
             Vn = "16500"
+            load = "2"
             phaseOff = "0.0"
         }
         [
-            position = 11780, 10564
+            position = 12180, 10644
+            rotation = left
+            scale = -1, 1
         ]
 
-        component "core/Diesel Genset" Gen_39 {
-            Sb = "0.9090909090909091"
-            Ts = "0.0001"
+        component "core/Bus Join" "Bus Join5" {
+            inputs = "9"
+        }
+        [
+            position = 11880, 10868
+            size = 48, 160
+        ]
+
+        component "core/Constant" Constant46 {
+        }
+        [
+            position = 11752, 10716
+        ]
+
+        component "core/Constant" Constant47 {
+        }
+        [
+            position = 11680, 10744
+        ]
+
+        component "core/Constant" Constant48 {
+        }
+        [
+            position = 11748, 10784
+        ]
+
+        component "core/Constant" Constant49 {
+            value = ".9"
+        }
+        [
+            position = 11672, 10820
+        ]
+
+        component "core/Constant" Constant50 {
+            value = ".9"
+        }
+        [
+            position = 11748, 10852
+        ]
+
+        component "core/Constant" Constant51 {
+            value = "2"
+        }
+        [
+            position = 11672, 10892
+        ]
+
+        component "core/Constant" Constant52 {
+            value = "0"
+        }
+        [
+            position = 11744, 10916
+        ]
+
+        component "core/Constant" Constant53 {
+        }
+        [
+            position = 11680, 10960
+        ]
+
+        component "core/Constant" Constant54 {
+        }
+        [
+            position = 11772, 10972
+        ]
+
+        component "core/Diesel Genset" "Diesel Genset6" {
+            Sb = "750e6"
+            Ts = "100e-6"
             Vn = "16500"
+            load = "2"
             phaseOff = "0.0"
         }
         [
-            position = 2852, 7364
+            position = 14032, 7752
+            rotation = down
+            scale = 1, -1
         ]
 
-        component "core/Diesel Genset" Gen_30 {
-            Sb = "0.9090909090909091"
-            Ts = "0.0001"
+        component "core/Bus Join" "Bus Join6" {
+            inputs = "9"
+        }
+        [
+            position = 13964, 8312
+            size = 48, 160
+        ]
+
+        component "core/Constant" Constant55 {
+        }
+        [
+            position = 13836, 8160
+        ]
+
+        component "core/Constant" Constant56 {
+        }
+        [
+            position = 13764, 8188
+        ]
+
+        component "core/Constant" Constant57 {
+        }
+        [
+            position = 13832, 8228
+        ]
+
+        component "core/Constant" Constant58 {
+            value = ".9"
+        }
+        [
+            position = 13756, 8264
+        ]
+
+        component "core/Constant" Constant59 {
+            value = ".9"
+        }
+        [
+            position = 13832, 8296
+        ]
+
+        component "core/Constant" Constant60 {
+            value = "2"
+        }
+        [
+            position = 13756, 8336
+        ]
+
+        component "core/Constant" Constant61 {
+            value = "0"
+        }
+        [
+            position = 13828, 8360
+        ]
+
+        component "core/Constant" Constant62 {
+        }
+        [
+            position = 13764, 8404
+        ]
+
+        component "core/Constant" Constant63 {
+        }
+        [
+            position = 13856, 8416
+        ]
+
+        component "core/Diesel Genset" "Diesel Genset7" {
+            Sb = "750e6"
+            Ts = "100e-6"
             Vn = "16500"
+            load = "2"
             phaseOff = "0.0"
         }
         [
-            position = 5560, 2988
+            position = 13992, 5220
+            rotation = left
+            scale = -1, 1
         ]
 
-        component "core/Diesel Genset" Gen_37 {
-            Sb = "0.9090909090909091"
-            Ts = "0.0001"
+        component "core/Bus Join" "Bus Join7" {
+            inputs = "9"
+        }
+        [
+            position = 13744, 5556
+            size = 48, 160
+        ]
+
+        component "core/Constant" Constant64 {
+        }
+        [
+            position = 13616, 5404
+        ]
+
+        component "core/Constant" Constant65 {
+        }
+        [
+            position = 13544, 5432
+        ]
+
+        component "core/Constant" Constant66 {
+        }
+        [
+            position = 13612, 5472
+        ]
+
+        component "core/Constant" Constant67 {
+            value = ".9"
+        }
+        [
+            position = 13536, 5508
+        ]
+
+        component "core/Constant" Constant68 {
+            value = ".9"
+        }
+        [
+            position = 13612, 5540
+        ]
+
+        component "core/Constant" Constant69 {
+            value = "2"
+        }
+        [
+            position = 13536, 5580
+        ]
+
+        component "core/Constant" Constant70 {
+            value = "0"
+        }
+        [
+            position = 13608, 5604
+        ]
+
+        component "core/Constant" Constant71 {
+        }
+        [
+            position = 13544, 5648
+        ]
+
+        component "core/Constant" Constant72 {
+        }
+        [
+            position = 13636, 5660
+        ]
+
+        component "core/Diesel Genset" "Diesel Genset8" {
+            Sb = "750e6"
+            Ts = "100e-6"
             Vn = "16500"
+            load = "2"
             phaseOff = "0.0"
         }
         [
-            position = 7040, 3048
+            position = 7384, 2944
+            rotation = right
+            scale = -1, 1
         ]
 
-        component "core/Diesel Genset" Gen_38 {
-            Sb = "0.909090909090909"
-            Ts = "0.0001"
+        component "core/Bus Join" "Bus Join8" {
+            inputs = "9"
+        }
+        [
+            position = 7692, 2720
+            rotation = down
+            size = 48, 160
+        ]
+
+        component "core/Constant" Constant73 {
+        }
+        [
+            position = 7820, 2872
+            rotation = down
+        ]
+
+        component "core/Constant" Constant74 {
+        }
+        [
+            position = 7892, 2844
+            rotation = down
+        ]
+
+        component "core/Constant" Constant75 {
+        }
+        [
+            position = 7824, 2804
+            rotation = down
+        ]
+
+        component "core/Constant" Constant76 {
+            value = ".9"
+        }
+        [
+            position = 7900, 2768
+            rotation = down
+        ]
+
+        component "core/Constant" Constant77 {
+            value = ".9"
+        }
+        [
+            position = 7824, 2736
+            rotation = down
+        ]
+
+        component "core/Constant" Constant78 {
+            value = "2"
+        }
+        [
+            position = 7900, 2696
+            rotation = down
+        ]
+
+        component "core/Constant" Constant79 {
+            value = "0"
+        }
+        [
+            position = 7828, 2672
+            rotation = down
+        ]
+
+        component "core/Constant" Constant80 {
+        }
+        [
+            position = 7892, 2628
+            rotation = down
+        ]
+
+        component "core/Constant" Constant81 {
+        }
+        [
+            position = 7800, 2616
+            rotation = down
+        ]
+
+        component "core/Diesel Genset" "Diesel Genset9" {
+            Sb = "750e6"
+            Ts = "100e-6"
             Vn = "16500"
+            load = "2"
             phaseOff = "0.0"
         }
         [
-            position = 13628, 5136
+            position = 5968, 2948
+            rotation = right
+            scale = -1, 1
         ]
 
-        component "core/Bus Join" "GenConfig #30" {
+        component "core/Bus Join" "Bus Join9" {
             inputs = "9"
         }
         [
-            position = 5408, 3288
+            position = 6248, 2712
+            rotation = down
             size = 48, 160
         ]
 
-        component "core/Constant" "Gen_On #30 Generator" {
+        component "core/Constant" Constant82 {
         }
         [
-            position = 5360, 3288
+            position = 6376, 2864
+            rotation = down
         ]
 
-        component "core/Constant" "Vref #30 Generator" {
+        component "core/Constant" Constant83 {
         }
         [
-            position = 5360, 3348
+            position = 6448, 2836
+            rotation = down
         ]
 
-        component "core/Constant" "wref #30 Generator" {
+        component "core/Constant" Constant84 {
         }
         [
-            position = 5360, 3408
+            position = 6380, 2796
+            rotation = down
         ]
 
-        component "core/Constant" "Pref #30 Generator" {
-            value = "0.9090909090909091"
+        component "core/Constant" Constant85 {
+            value = ".9"
         }
         [
-            position = 5360, 3468
+            position = 6456, 2760
+            rotation = down
         ]
 
-        component "core/Constant" "pf_ref #30 Generator" {
-            value = "0.9488224931659196"
+        component "core/Constant" Constant86 {
+            value = ".9"
         }
         [
-            position = 5360, 3528
+            position = 6380, 2728
+            rotation = down
         ]
 
-        component "core/Constant" "Gen_OP_mode #30 Generator" {
+        component "core/Constant" Constant87 {
             value = "2"
         }
         [
-            position = 5360, 3588
+            position = 6456, 2688
+            rotation = down
         ]
 
-        component "core/Constant" "Gen_Control_mode #30 Generator" {
+        component "core/Constant" Constant88 {
             value = "0"
         }
         [
-            position = 5360, 3648
+            position = 6384, 2664
+            rotation = down
         ]
 
-        component "core/Constant" "Load_share_on #30 Generator" {
-            value = "0"
+        component "core/Constant" Constant89 {
         }
         [
-            position = 5360, 3708
+            position = 6448, 2620
+            rotation = down
         ]
 
-        component "core/Constant" "Load_share #30 Generator" {
-            value = "0"
+        component "core/Constant" Constant90 {
         }
         [
-            position = 5360, 3768
+            position = 6356, 2608
+            rotation = down
         ]
 
-        component "core/Bus Join" "GenConfig #31" {
-            inputs = "9"
-        }
-        [
-            position = 6800, 11784
-            size = 48, 160
-        ]
-
-        component "core/Constant" "Gen_On #31 Generator" {
-        }
-        [
-            position = 6748, 11784
-        ]
-
-        component "core/Constant" "Vref #31 Generator" {
-        }
-        [
-            position = 6748, 11844
-        ]
-
-        component "core/Constant" "wref #31 Generator" {
-        }
-        [
-            position = 6748, 11904
-        ]
-
-        component "core/Constant" "Pref #31 Generator" {
-            value = "0.9090909090909091"
-        }
-        [
-            position = 6748, 11964
-        ]
-
-        component "core/Constant" "pf_ref #31 Generator" {
-            value = "0.8434063237827871"
-        }
-        [
-            position = 6748, 12024
-        ]
-
-        component "core/Constant" "Gen_OP_mode #31 Generator" {
-            value = "2"
-        }
-        [
-            position = 6748, 12084
-        ]
-
-        component "core/Constant" "Gen_Control_mode #31 Generator" {
-            value = "0"
-        }
-        [
-            position = 6748, 12144
-        ]
-
-        component "core/Constant" "Load_share_on #31 Generator" {
-            value = "0"
-        }
-        [
-            position = 6748, 12204
-        ]
-
-        component "core/Constant" "Load_share #31 Generator" {
-            value = "0"
-        }
-        [
-            position = 6748, 12264
-        ]
-
-        component "core/Bus Join" "GenConfig #32" {
-            inputs = "9"
-        }
-        [
-            position = 9504, 10888
-            size = 48, 160
-        ]
-
-        component "core/Constant" "Gen_On #32 Generator" {
-        }
-        [
-            position = 9452, 10888
-        ]
-
-        component "core/Constant" "Vref #32 Generator" {
-        }
-        [
-            position = 9452, 10948
-        ]
-
-        component "core/Constant" "wref #32 Generator" {
-        }
-        [
-            position = 9452, 11008
-        ]
-
-        component "core/Constant" "Pref #32 Generator" {
-            value = "0.909090909090909"
-        }
-        [
-            position = 9452, 11068
-        ]
-
-        component "core/Constant" "pf_ref #32 Generator" {
-            value = "0.9999972188411881"
-        }
-        [
-            position = 9452, 11128
-        ]
-
-        component "core/Constant" "Gen_OP_mode #32 Generator" {
-            value = "2"
-        }
-        [
-            position = 9452, 11188
-        ]
-
-        component "core/Constant" "Gen_Control_mode #32 Generator" {
-            value = "0"
-        }
-        [
-            position = 9452, 11248
-        ]
-
-        component "core/Constant" "Load_share_on #32 Generator" {
-            value = "0"
-        }
-        [
-            position = 9452, 11308
-        ]
-
-        component "core/Constant" "Load_share #32 Generator" {
-            value = "0"
-        }
-        [
-            position = 9452, 11368
-        ]
-
-        component "core/Bus Join" "GenConfig #33" {
-            inputs = "9"
-        }
-        [
-            position = 10944, 10844
-            size = 48, 160
-        ]
-
-        component "core/Constant" "Gen_On #33 Generator" {
-        }
-        [
-            position = 10892, 10844
-        ]
-
-        component "core/Constant" "Vref #33 Generator" {
-        }
-        [
-            position = 10892, 10904
-        ]
-
-        component "core/Constant" "wref #33 Generator" {
-        }
-        [
-            position = 10892, 10964
-        ]
-
-        component "core/Constant" "Pref #33 Generator" {
-            value = "0.9090909090909091"
-        }
-        [
-            position = 10892, 11024
-        ]
-
-        component "core/Constant" "pf_ref #33 Generator" {
-            value = "0.9939792023305702"
-        }
-        [
-            position = 10892, 11084
-        ]
-
-        component "core/Constant" "Gen_OP_mode #33 Generator" {
-            value = "2"
-        }
-        [
-            position = 10892, 11144
-        ]
-
-        component "core/Constant" "Gen_Control_mode #33 Generator" {
-            value = "0"
-        }
-        [
-            position = 10892, 11204
-        ]
-
-        component "core/Constant" "Load_share_on #33 Generator" {
-            value = "0"
-        }
-        [
-            position = 10892, 11264
-        ]
-
-        component "core/Constant" "Load_share #33 Generator" {
-            value = "0"
-        }
-        [
-            position = 10892, 11324
-        ]
-
-        component "core/Bus Join" "GenConfig #34" {
-            inputs = "9"
-        }
-        [
-            position = 10240, 10864
-            size = 48, 160
-        ]
-
-        component "core/Constant" "Gen_On #34 Generator" {
-        }
-        [
-            position = 10188, 10864
-        ]
-
-        component "core/Constant" "Vref #34 Generator" {
-        }
-        [
-            position = 10188, 10924
-        ]
-
-        component "core/Constant" "wref #34 Generator" {
-        }
-        [
-            position = 10188, 10984
-        ]
-
-        component "core/Constant" "Pref #34 Generator" {
-            value = "0.909090909090909"
-        }
-        [
-            position = 10188, 11044
-        ]
-
-        component "core/Constant" "pf_ref #34 Generator" {
-            value = "0.9596828574888399"
-        }
-        [
-            position = 10188, 11104
-        ]
-
-        component "core/Constant" "Gen_OP_mode #34 Generator" {
-            value = "2"
-        }
-        [
-            position = 10188, 11164
-        ]
-
-        component "core/Constant" "Gen_Control_mode #34 Generator" {
-            value = "0"
-        }
-        [
-            position = 10188, 11224
-        ]
-
-        component "core/Constant" "Load_share_on #34 Generator" {
-            value = "0"
-        }
-        [
-            position = 10188, 11284
-        ]
-
-        component "core/Constant" "Load_share #34 Generator" {
-            value = "0"
-        }
-        [
-            position = 10188, 11344
-        ]
-
-        component "core/Bus Join" "GenConfig #36" {
-            inputs = "9"
-        }
-        [
-            position = 11648, 10860
-            size = 48, 160
-        ]
-
-        component "core/Constant" "Gen_On #36 Generator" {
-        }
-        [
-            position = 11536, 10840
-        ]
-
-        component "core/Constant" "Vref #36 Generator" {
-        }
-        [
-            position = 11600, 10920
-        ]
-
-        component "core/Constant" "wref #36 Generator" {
-        }
-        [
-            position = 11600, 10980
-        ]
-
-        component "core/Constant" "Pref #36 Generator" {
-            value = "0.9090909090909091"
-        }
-        [
-            position = 11600, 11040
-        ]
-
-        component "core/Constant" "pf_ref #36 Generator" {
-            value = "0.9910455898269843"
-        }
-        [
-            position = 11600, 11100
-        ]
-
-        component "core/Constant" "Gen_OP_mode #36 Generator" {
-            value = "2"
-        }
-        [
-            position = 11600, 11160
-        ]
-
-        component "core/Constant" "Gen_Control_mode #36 Generator" {
-            value = "0"
-        }
-        [
-            position = 11600, 11220
-        ]
-
-        component "core/Constant" "Load_share_on #36 Generator" {
-            value = "0"
-        }
-        [
-            position = 11600, 11280
-        ]
-
-        component "core/Constant" "Load_share #36 Generator" {
-            value = "0"
-        }
-        [
-            position = 11600, 11340
-        ]
-
-        component "core/Bus Join" "GenConfig #37" {
-            inputs = "9"
-        }
-        [
-            position = 6888, 3348
-            size = 48, 160
-        ]
-
-        component "core/Constant" "Gen_On #37 Generator" {
-        }
-        [
-            position = 6840, 3348
-        ]
-
-        component "core/Constant" "Vref #37 Generator" {
-        }
-        [
-            position = 6840, 3408
-        ]
-
-        component "core/Constant" "wref #37 Generator" {
-        }
-        [
-            position = 6840, 3468
-        ]
-
-        component "core/Constant" "Pref #37 Generator" {
-            value = "0.9090909090909091"
-        }
-        [
-            position = 6840, 3528
-        ]
-
-        component "core/Constant" "pf_ref #37 Generator" {
-            value = "0.9978645238242663"
-        }
-        [
-            position = 6840, 3588
-        ]
-
-        component "core/Constant" "Gen_OP_mode #37 Generator" {
-            value = "2"
-        }
-        [
-            position = 6840, 3648
-        ]
-
-        component "core/Constant" "Gen_Control_mode #37 Generator" {
-            value = "0"
-        }
-        [
-            position = 6840, 3708
-        ]
-
-        component "core/Constant" "Load_share_on #37 Generator" {
-            value = "0"
-        }
-        [
-            position = 6840, 3768
-        ]
-
-        component "core/Constant" "Load_share #37 Generator" {
-            value = "0"
-        }
-        [
-            position = 6840, 3828
-        ]
-
-        component "core/Bus Join" "GenConfig #38" {
-            inputs = "9"
-        }
-        [
-            position = 13480, 5436
-            size = 48, 160
-        ]
-
-        component "core/Constant" "Gen_On #38 Generator" {
-        }
-        [
-            position = 13428, 5436
-        ]
-
-        component "core/Constant" "Vref #38 Generator" {
-        }
-        [
-            position = 13428, 5496
-        ]
-
-        component "core/Constant" "wref #38 Generator" {
-        }
-        [
-            position = 13428, 5556
-        ]
-
-        component "core/Constant" "Pref #38 Generator" {
-            value = "0.909090909090909"
-        }
-        [
-            position = 13428, 5616
-        ]
-
-        component "core/Constant" "pf_ref #38 Generator" {
-            value = "0.999999837618707"
-        }
-        [
-            position = 13428, 5676
-        ]
-
-        component "core/Constant" "Gen_OP_mode #38 Generator" {
-            value = "2"
-        }
-        [
-            position = 13428, 5736
-        ]
-
-        component "core/Constant" "Gen_Control_mode #38 Generator" {
-            value = "0"
-        }
-        [
-            position = 13428, 5796
-        ]
-
-        component "core/Constant" "Load_share_on #38 Generator" {
-            value = "0"
-        }
-        [
-            position = 13428, 5856
-        ]
-
-        component "core/Constant" "Load_share #38 Generator" {
-            value = "0"
-        }
-        [
-            position = 13428, 5916
-        ]
-
-        component "core/Bus Join" "GenConfig #39" {
-            inputs = "9"
-        }
-        [
-            position = 2704, 7664
-            size = 48, 160
-        ]
-
-        component "core/Constant" "Gen_On #39 Generator" {
-        }
-        [
-            position = 2652, 7664
-        ]
-
-        component "core/Constant" "Vref #39 Generator" {
-        }
-        [
-            position = 2652, 7724
-        ]
-
-        component "core/Constant" "wref #39 Generator" {
-        }
-        [
-            position = 2652, 7784
-        ]
-
-        component "core/Constant" "Pref #39 Generator" {
-            value = "0.9090909090909091"
-        }
-        [
-            position = 2652, 7844
-        ]
-
-        component "core/Constant" "pf_ref #39 Generator" {
-            value = "0.9993350133150499"
-        }
-        [
-            position = 2652, 7904
-        ]
-
-        component "core/Constant" "Gen_OP_mode #39 Generator" {
-            value = "2"
-        }
-        [
-            position = 2652, 7964
-        ]
-
-        component "core/Constant" "Gen_Control_mode #39 Generator" {
-            value = "0"
-        }
-        [
-            position = 2652, 8024
-        ]
-
-        component "core/Constant" "Load_share_on #39 Generator" {
-            value = "0"
-        }
-        [
-            position = 2652, 8084
-        ]
-
-        component "core/Constant" "Load_share #39 Generator" {
-            value = "0"
-        }
-        [
-            position = 2652, 8144
-        ]
-
-        component "core/Diesel Genset" Gen_35 {
-            Sb = "0.909090909090909"
-            Ts = "0.0001"
+        component "core/Diesel Genset" "Diesel Genset10" {
+            Sb = "750e6"
+            Ts = "100e-6"
             Vn = "16500"
+            load = "2"
             phaseOff = "0.0"
         }
         [
-            position = 13900, 8036
+            position = 3740, 7124
+            rotation = down
+            scale = 1, -1
         ]
 
-        component "core/Bus Join" "GenConfig #35" {
+        component "core/Bus Join" "Bus Join10" {
             inputs = "9"
         }
         [
-            position = 13752, 8336
+            position = 3940, 7608
+            rotation = left
             size = 48, 160
         ]
 
-        component "core/Constant" "Gen_On #35 Generator" {
+        component "core/Constant" Constant91 {
         }
         [
-            position = 13700, 8336
+            position = 3788, 7736
+            rotation = left
         ]
 
-        component "core/Constant" "Vref #35 Generator" {
+        component "core/Constant" Constant92 {
         }
         [
-            position = 13700, 8396
+            position = 3816, 7808
+            rotation = left
         ]
 
-        component "core/Constant" "wref #35 Generator" {
+        component "core/Constant" Constant93 {
         }
         [
-            position = 13700, 8456
+            position = 3856, 7740
+            rotation = left
         ]
 
-        component "core/Constant" "Pref #35 Generator" {
-            value = "0.909090909090909"
+        component "core/Constant" Constant94 {
+            value = ".9"
         }
         [
-            position = 13700, 8516
+            position = 3892, 7816
+            rotation = left
         ]
 
-        component "core/Constant" "pf_ref #35 Generator" {
-            value = "0.968528810247185"
+        component "core/Constant" Constant95 {
+            value = ".9"
         }
         [
-            position = 13700, 8576
+            position = 3924, 7740
+            rotation = left
         ]
 
-        component "core/Constant" "Gen_OP_mode #35 Generator" {
+        component "core/Constant" Constant96 {
             value = "2"
         }
         [
-            position = 13700, 8636
+            position = 3964, 7816
+            rotation = left
         ]
 
-        component "core/Constant" "Gen_Control_mode #35 Generator" {
+        component "core/Constant" Constant97 {
             value = "0"
         }
         [
-            position = 13700, 8696
+            position = 3988, 7744
+            rotation = left
         ]
 
-        component "core/Constant" "Load_share_on #35 Generator" {
-            value = "0"
+        component "core/Constant" Constant98 {
         }
         [
-            position = 13700, 8756
+            position = 4032, 7808
+            rotation = left
         ]
 
-        component "core/Constant" "Load_share #35 Generator" {
-            value = "0"
+        component "core/Constant" Constant99 {
         }
         [
-            position = 13700, 8816
+            position = 4044, 7716
+            rotation = left
         ]
 
         junction Junction1 pe
@@ -4552,142 +4591,202 @@ model "Frequency support of renewable grid using large scale ESS." {
         [
             breakpoints = 7304, 3844; 7616, 3828; 7544, 3348
         ]
-        connect Gen_31.A "Bus 31.A-" as Connection1022
-        connect Gen_31.B "Bus 31.B-" as Connection1023
-        connect Gen_31.C "Bus 31.C-" as Connection1024
-        connect Gen_32.A "Bus 32.A-" as Connection1025
-        connect Gen_32.B "Bus 32.B-" as Connection1026
-        connect Gen_32.C "Bus 32.C-" as Connection1027
-        connect Gen_34.A "Bus 34.A-" as Connection1028
-        connect Gen_34.B "Bus 34.B-" as Connection1029
-        connect Gen_34.C "Bus 34.C-" as Connection1030
-        connect Gen_33.A "Bus 33.A-" as Connection1031
-        connect Gen_33.B "Bus 33.B-" as Connection1032
-        connect Gen_33.C "Bus 33.C-" as Connection1033
-        connect Gen_36.A "Bus 36.A-" as Connection1034
-        connect Gen_36.B "Bus 36.B-" as Connection1035
-        connect Gen_36.C "Bus 36.C-" as Connection1036
-        connect Gen_39.A "Bus 39.A-" as Connection1037
-        connect Gen_39.B "Bus 39.B-" as Connection1038
-        connect Gen_39.C "Bus 39.C-" as Connection1039
-        connect Gen_30.A "Bus 30.A-" as Connection1040
-        connect Gen_30.B "Bus 30.B-" as Connection1041
-        connect Gen_30.C "Bus 30.C-" as Connection1042
-        connect Gen_37.A "Bus 37.A-" as Connection1043
-        connect Gen_37.B "Bus 37.B-" as Connection1044
-        connect Gen_37.C "Bus 37.C-" as Connection1045
-        connect Gen_38.A "BUS 38.A-" as Connection1046
-        connect Gen_38.B "BUS 38.B-" as Connection1047
-        connect Gen_38.C "BUS 38.C-" as Connection1048
-        connect "Gen_On #30 Generator.out" "GenConfig #30.in" as Connection1049
-        connect "Vref #30 Generator.out" "GenConfig #30.in1" as Connection1050
-        connect "wref #30 Generator.out" "GenConfig #30.in2" as Connection1051
-        connect "Pref #30 Generator.out" "GenConfig #30.in3" as Connection1052
-        connect "pf_ref #30 Generator.out" "GenConfig #30.in4" as Connection1053
-        connect "Gen_OP_mode #30 Generator.out" "GenConfig #30.in5" as Connection1054
-        connect "Gen_Control_mode #30 Generator.out" "GenConfig #30.in6" as Connection1055
-        connect "Load_share_on #30 Generator.out" "GenConfig #30.in7" as Connection1056
-        connect "Load_share #30 Generator.out" "GenConfig #30.in8" as Connection1057
-        connect "GenConfig #30.out" Gen_30.Inputs as Connection1058
-        connect "Gen_On #31 Generator.out" "GenConfig #31.in" as Connection1059
-        connect "Vref #31 Generator.out" "GenConfig #31.in1" as Connection1060
-        connect "wref #31 Generator.out" "GenConfig #31.in2" as Connection1061
-        connect "Pref #31 Generator.out" "GenConfig #31.in3" as Connection1062
-        connect "pf_ref #31 Generator.out" "GenConfig #31.in4" as Connection1063
-        connect "Gen_OP_mode #31 Generator.out" "GenConfig #31.in5" as Connection1064
-        connect "Gen_Control_mode #31 Generator.out" "GenConfig #31.in6" as Connection1065
-        connect "Load_share_on #31 Generator.out" "GenConfig #31.in7" as Connection1066
-        connect "Load_share #31 Generator.out" "GenConfig #31.in8" as Connection1067
-        connect "GenConfig #31.out" Gen_31.Inputs as Connection1068
-        connect "Gen_On #32 Generator.out" "GenConfig #32.in" as Connection1069
-        connect "Vref #32 Generator.out" "GenConfig #32.in1" as Connection1070
-        connect "wref #32 Generator.out" "GenConfig #32.in2" as Connection1071
-        connect "Pref #32 Generator.out" "GenConfig #32.in3" as Connection1072
-        connect "pf_ref #32 Generator.out" "GenConfig #32.in4" as Connection1073
-        connect "Gen_OP_mode #32 Generator.out" "GenConfig #32.in5" as Connection1074
-        connect "Gen_Control_mode #32 Generator.out" "GenConfig #32.in6" as Connection1075
-        connect "Load_share_on #32 Generator.out" "GenConfig #32.in7" as Connection1076
-        connect "Load_share #32 Generator.out" "GenConfig #32.in8" as Connection1077
-        connect "GenConfig #32.out" Gen_32.Inputs as Connection1078
-        connect "Gen_On #33 Generator.out" "GenConfig #33.in" as Connection1079
-        connect "Vref #33 Generator.out" "GenConfig #33.in1" as Connection1080
-        connect "wref #33 Generator.out" "GenConfig #33.in2" as Connection1081
-        connect "Pref #33 Generator.out" "GenConfig #33.in3" as Connection1082
-        connect "pf_ref #33 Generator.out" "GenConfig #33.in4" as Connection1083
-        connect "Gen_OP_mode #33 Generator.out" "GenConfig #33.in5" as Connection1084
-        connect "Gen_Control_mode #33 Generator.out" "GenConfig #33.in6" as Connection1085
-        connect "Load_share_on #33 Generator.out" "GenConfig #33.in7" as Connection1086
-        connect "Load_share #33 Generator.out" "GenConfig #33.in8" as Connection1087
-        connect "GenConfig #33.out" Gen_33.Inputs as Connection1088
-        connect "Gen_On #34 Generator.out" "GenConfig #34.in" as Connection1089
-        connect "Vref #34 Generator.out" "GenConfig #34.in1" as Connection1090
-        connect "wref #34 Generator.out" "GenConfig #34.in2" as Connection1091
-        connect "Pref #34 Generator.out" "GenConfig #34.in3" as Connection1092
-        connect "pf_ref #34 Generator.out" "GenConfig #34.in4" as Connection1093
-        connect "Gen_OP_mode #34 Generator.out" "GenConfig #34.in5" as Connection1094
-        connect "Gen_Control_mode #34 Generator.out" "GenConfig #34.in6" as Connection1095
-        connect "Load_share_on #34 Generator.out" "GenConfig #34.in7" as Connection1096
-        connect "Load_share #34 Generator.out" "GenConfig #34.in8" as Connection1097
-        connect "GenConfig #34.out" Gen_34.Inputs as Connection1098
-        connect "Gen_On #36 Generator.out" "GenConfig #36.in" as Connection1099
-        connect "Vref #36 Generator.out" "GenConfig #36.in1" as Connection1100
-        connect "wref #36 Generator.out" "GenConfig #36.in2" as Connection1101
-        connect "Pref #36 Generator.out" "GenConfig #36.in3" as Connection1102
-        connect "pf_ref #36 Generator.out" "GenConfig #36.in4" as Connection1103
-        connect "Gen_OP_mode #36 Generator.out" "GenConfig #36.in5" as Connection1104
-        connect "Gen_Control_mode #36 Generator.out" "GenConfig #36.in6" as Connection1105
-        connect "Load_share_on #36 Generator.out" "GenConfig #36.in7" as Connection1106
-        connect "Load_share #36 Generator.out" "GenConfig #36.in8" as Connection1107
-        connect "GenConfig #36.out" Gen_36.Inputs as Connection1108
-        connect "Gen_On #37 Generator.out" "GenConfig #37.in" as Connection1109
-        connect "Vref #37 Generator.out" "GenConfig #37.in1" as Connection1110
-        connect "wref #37 Generator.out" "GenConfig #37.in2" as Connection1111
-        connect "Pref #37 Generator.out" "GenConfig #37.in3" as Connection1112
-        connect "pf_ref #37 Generator.out" "GenConfig #37.in4" as Connection1113
-        connect "Gen_OP_mode #37 Generator.out" "GenConfig #37.in5" as Connection1114
-        connect "Gen_Control_mode #37 Generator.out" "GenConfig #37.in6" as Connection1115
-        connect "Load_share_on #37 Generator.out" "GenConfig #37.in7" as Connection1116
-        connect "Load_share #37 Generator.out" "GenConfig #37.in8" as Connection1117
-        connect "GenConfig #37.out" Gen_37.Inputs as Connection1118
-        connect "Gen_On #38 Generator.out" "GenConfig #38.in" as Connection1119
-        connect "Vref #38 Generator.out" "GenConfig #38.in1" as Connection1120
-        connect "wref #38 Generator.out" "GenConfig #38.in2" as Connection1121
-        connect "Pref #38 Generator.out" "GenConfig #38.in3" as Connection1122
-        connect "pf_ref #38 Generator.out" "GenConfig #38.in4" as Connection1123
-        connect "Gen_OP_mode #38 Generator.out" "GenConfig #38.in5" as Connection1124
-        connect "Gen_Control_mode #38 Generator.out" "GenConfig #38.in6" as Connection1125
-        connect "Load_share_on #38 Generator.out" "GenConfig #38.in7" as Connection1126
-        connect "Load_share #38 Generator.out" "GenConfig #38.in8" as Connection1127
-        connect "GenConfig #38.out" Gen_38.Inputs as Connection1128
-        connect "Gen_On #39 Generator.out" "GenConfig #39.in" as Connection1129
-        connect "Vref #39 Generator.out" "GenConfig #39.in1" as Connection1130
-        connect "wref #39 Generator.out" "GenConfig #39.in2" as Connection1131
-        connect "Pref #39 Generator.out" "GenConfig #39.in3" as Connection1132
-        connect "pf_ref #39 Generator.out" "GenConfig #39.in4" as Connection1133
-        connect "Gen_OP_mode #39 Generator.out" "GenConfig #39.in5" as Connection1134
-        connect "Gen_Control_mode #39 Generator.out" "GenConfig #39.in6" as Connection1135
-        connect "Load_share_on #39 Generator.out" "GenConfig #39.in7" as Connection1136
-        connect "Load_share #39 Generator.out" "GenConfig #39.in8" as Connection1137
-        connect "GenConfig #39.out" Gen_39.Inputs as Connection1138
-        connect Gen_35.A "Bus 35.A-" as Connection1139
-        connect Gen_35.B "Bus 35.B-" as Connection1140
-        connect Gen_35.C "Bus 35.C-" as Connection1141
-        connect "Gen_On #35 Generator.out" "GenConfig #35.in" as Connection1158
-        connect "Vref #35 Generator.out" "GenConfig #35.in1" as Connection1159
-        connect "wref #35 Generator.out" "GenConfig #35.in2" as Connection1160
-        connect "Pref #35 Generator.out" "GenConfig #35.in3" as Connection1161
-        connect "pf_ref #35 Generator.out" "GenConfig #35.in4" as Connection1162
-        connect "Gen_OP_mode #35 Generator.out" "GenConfig #35.in5" as Connection1163
-        connect "Gen_Control_mode #35 Generator.out" "GenConfig #35.in6" as Connection1164
-        connect "Load_share_on #35 Generator.out" "GenConfig #35.in7" as Connection1165
-        connect "Load_share #35 Generator.out" "GenConfig #35.in8" as Connection1166
-        connect "GenConfig #35.out" Gen_35.Inputs as Connection1167
         connect "Bus 35.B+" Junction189 as Connection1185
         connect Junction189 "Transmission Line9.b_out" as Connection1186
         [
             breakpoints = 13628, 7748
         ]
         connect "Constant Impedance Load6.B" Junction189 as Connection1187
+        connect "Bus Join1.out" "Diesel Genset1.Inputs" as Connection1056
+        [
+            breakpoints = 7064, 11728
+        ]
+        connect Constant0.out "Bus Join1.in" as Connection1057
+        connect Constant11.out "Bus Join1.in1" as Connection1058
+        [
+            breakpoints = 6964, 11660
+        ]
+        connect Constant12.out "Bus Join1.in2" as Connection1059
+        connect Constant13.out "Bus Join1.in3" as Connection1060
+        connect Constant14.out "Bus Join1.in4" as Connection1061
+        connect Constant15.out "Bus Join1.in5" as Connection1062
+        connect Constant16.out "Bus Join1.in6" as Connection1063
+        connect Constant17.out "Bus Join1.in7" as Connection1064
+        connect Constant18.out "Bus Join1.in8" as Connection1065
+        connect "Bus Join2.out" "Diesel Genset2.Inputs" as Connection1191
+        [
+            breakpoints = 9736, 10832
+        ]
+        connect Constant19.out "Bus Join2.in" as Connection1192
+        connect Constant20.out "Bus Join2.in1" as Connection1193
+        [
+            breakpoints = 9636, 10764
+        ]
+        connect Constant21.out "Bus Join2.in2" as Connection1194
+        connect Constant22.out "Bus Join2.in3" as Connection1195
+        connect Constant23.out "Bus Join2.in4" as Connection1196
+        connect Constant24.out "Bus Join2.in5" as Connection1197
+        connect Constant25.out "Bus Join2.in6" as Connection1198
+        connect Constant26.out "Bus Join2.in7" as Connection1199
+        connect Constant27.out "Bus Join2.in8" as Connection1200
+        connect "Bus Join3.out" "Diesel Genset3.Inputs" as Connection1201
+        [
+            breakpoints = 10592, 10700
+        ]
+        connect Constant28.out "Bus Join3.in" as Connection1202
+        connect Constant29.out "Bus Join3.in1" as Connection1203
+        [
+            breakpoints = 10492, 10632
+        ]
+        connect Constant30.out "Bus Join3.in2" as Connection1204
+        connect Constant31.out "Bus Join3.in3" as Connection1205
+        connect Constant32.out "Bus Join3.in4" as Connection1206
+        connect Constant33.out "Bus Join3.in5" as Connection1207
+        connect Constant34.out "Bus Join3.in6" as Connection1208
+        connect Constant35.out "Bus Join3.in7" as Connection1209
+        connect Constant36.out "Bus Join3.in8" as Connection1210
+        connect "Bus Join4.out" "Diesel Genset4.Inputs" as Connection1211
+        [
+            breakpoints = 11300, 10692
+        ]
+        connect Constant37.out "Bus Join4.in" as Connection1212
+        connect Constant38.out "Bus Join4.in1" as Connection1213
+        [
+            breakpoints = 11200, 10624
+        ]
+        connect Constant39.out "Bus Join4.in2" as Connection1214
+        connect Constant40.out "Bus Join4.in3" as Connection1215
+        connect Constant41.out "Bus Join4.in4" as Connection1216
+        connect Constant42.out "Bus Join4.in5" as Connection1217
+        connect Constant43.out "Bus Join4.in6" as Connection1218
+        connect Constant44.out "Bus Join4.in7" as Connection1219
+        connect Constant45.out "Bus Join4.in8" as Connection1220
+        connect "Bus Join5.out" "Diesel Genset5.Inputs" as Connection1221
+        [
+            breakpoints = 11924, 10824
+        ]
+        connect Constant46.out "Bus Join5.in" as Connection1222
+        connect Constant47.out "Bus Join5.in1" as Connection1223
+        [
+            breakpoints = 11824, 10756
+        ]
+        connect Constant48.out "Bus Join5.in2" as Connection1224
+        connect Constant49.out "Bus Join5.in3" as Connection1225
+        connect Constant50.out "Bus Join5.in4" as Connection1226
+        connect Constant51.out "Bus Join5.in5" as Connection1227
+        connect Constant52.out "Bus Join5.in6" as Connection1228
+        connect Constant53.out "Bus Join5.in7" as Connection1229
+        connect Constant54.out "Bus Join5.in8" as Connection1230
+        connect "Bus Join6.out" "Diesel Genset6.Inputs" as Connection1231
+        [
+            breakpoints = 14008, 8268
+        ]
+        connect Constant55.out "Bus Join6.in" as Connection1232
+        connect Constant56.out "Bus Join6.in1" as Connection1233
+        [
+            breakpoints = 13908, 8200
+        ]
+        connect Constant57.out "Bus Join6.in2" as Connection1234
+        connect Constant58.out "Bus Join6.in3" as Connection1235
+        connect Constant59.out "Bus Join6.in4" as Connection1236
+        connect Constant60.out "Bus Join6.in5" as Connection1237
+        connect Constant61.out "Bus Join6.in6" as Connection1238
+        connect Constant62.out "Bus Join6.in7" as Connection1239
+        connect Constant63.out "Bus Join6.in8" as Connection1240
+        connect "Bus Join7.out" "Diesel Genset7.Inputs" as Connection1241
+        [
+            breakpoints = 13788, 5512
+        ]
+        connect Constant64.out "Bus Join7.in" as Connection1242
+        connect Constant65.out "Bus Join7.in1" as Connection1243
+        [
+            breakpoints = 13688, 5444
+        ]
+        connect Constant66.out "Bus Join7.in2" as Connection1244
+        connect Constant67.out "Bus Join7.in3" as Connection1245
+        connect Constant68.out "Bus Join7.in4" as Connection1246
+        connect Constant69.out "Bus Join7.in5" as Connection1247
+        connect Constant70.out "Bus Join7.in6" as Connection1248
+        connect Constant71.out "Bus Join7.in7" as Connection1249
+        connect Constant72.out "Bus Join7.in8" as Connection1250
+        connect "Bus Join8.out" "Diesel Genset8.Inputs" as Connection1251
+        [
+            breakpoints = 7648, 2764
+        ]
+        connect Constant73.out "Bus Join8.in" as Connection1252
+        connect Constant74.out "Bus Join8.in1" as Connection1253
+        [
+            breakpoints = 7748, 2832
+        ]
+        connect Constant75.out "Bus Join8.in2" as Connection1254
+        connect Constant76.out "Bus Join8.in3" as Connection1255
+        connect Constant77.out "Bus Join8.in4" as Connection1256
+        connect Constant78.out "Bus Join8.in5" as Connection1257
+        connect Constant79.out "Bus Join8.in6" as Connection1258
+        connect Constant80.out "Bus Join8.in7" as Connection1259
+        connect Constant81.out "Bus Join8.in8" as Connection1260
+        connect "Bus Join9.out" "Diesel Genset9.Inputs" as Connection1261
+        [
+            breakpoints = 6204, 2756
+        ]
+        connect Constant82.out "Bus Join9.in" as Connection1262
+        connect Constant83.out "Bus Join9.in1" as Connection1263
+        [
+            breakpoints = 6304, 2824
+        ]
+        connect Constant84.out "Bus Join9.in2" as Connection1264
+        connect Constant85.out "Bus Join9.in3" as Connection1265
+        connect Constant86.out "Bus Join9.in4" as Connection1266
+        connect Constant87.out "Bus Join9.in5" as Connection1267
+        connect Constant88.out "Bus Join9.in6" as Connection1268
+        connect Constant89.out "Bus Join9.in7" as Connection1269
+        connect Constant90.out "Bus Join9.in8" as Connection1270
+        connect "Bus Join10.out" "Diesel Genset10.Inputs" as Connection1271
+        [
+            breakpoints = 3896, 7564
+        ]
+        connect Constant91.out "Bus Join10.in" as Connection1272
+        connect Constant92.out "Bus Join10.in1" as Connection1273
+        [
+            breakpoints = 3828, 7664
+        ]
+        connect Constant93.out "Bus Join10.in2" as Connection1274
+        connect Constant94.out "Bus Join10.in3" as Connection1275
+        connect Constant95.out "Bus Join10.in4" as Connection1276
+        connect Constant96.out "Bus Join10.in5" as Connection1277
+        connect Constant97.out "Bus Join10.in6" as Connection1278
+        connect Constant98.out "Bus Join10.in7" as Connection1279
+        connect Constant99.out "Bus Join10.in8" as Connection1280
+        connect "Diesel Genset2.C" "Bus 32.C-" as Connection1281
+        connect "Diesel Genset2.B" "Bus 32.B-" as Connection1282
+        connect "Diesel Genset2.A" "Bus 32.A-" as Connection1283
+        connect "Bus 34.C-" "Diesel Genset3.C" as Connection1284
+        connect "Bus 34.B-" "Diesel Genset3.B" as Connection1285
+        connect "Bus 34.A-" "Diesel Genset3.A" as Connection1286
+        connect "Bus 33.C-" "Diesel Genset4.C" as Connection1287
+        connect "Bus 33.B-" "Diesel Genset4.B" as Connection1288
+        connect "Bus 33.A-" "Diesel Genset4.A" as Connection1289
+        connect "Bus 36.C-" "Diesel Genset5.C" as Connection1290
+        connect "Bus 36.B-" "Diesel Genset5.B" as Connection1291
+        connect "Bus 36.A-" "Diesel Genset5.A" as Connection1292
+        connect "Bus 31.C-" "Diesel Genset1.C" as Connection1293
+        connect "Bus 31.B-" "Diesel Genset1.B" as Connection1294
+        connect "Bus 31.A-" "Diesel Genset1.A" as Connection1295
+        connect "Diesel Genset6.A" "Bus 35.A-" as Connection1296
+        connect "Diesel Genset6.B" "Bus 35.B-" as Connection1297
+        connect "Diesel Genset6.C" "Bus 35.C-" as Connection1298
+        connect "BUS 38.C-" "Diesel Genset7.C" as Connection1299
+        connect "BUS 38.B-" "Diesel Genset7.B" as Connection1300
+        connect "BUS 38.A-" "Diesel Genset7.A" as Connection1301
+        connect "Bus 37.A-" "Diesel Genset8.A" as Connection1302
+        connect "Bus 37.B-" "Diesel Genset8.B" as Connection1303
+        connect "Bus 37.C-" "Diesel Genset8.C" as Connection1304
+        connect "Bus 30.A-" "Diesel Genset9.A" as Connection1305
+        connect "Bus 30.B-" "Diesel Genset9.B" as Connection1306
+        connect "Bus 30.C-" "Diesel Genset9.C" as Connection1307
+        connect "Bus 39.A-" "Diesel Genset10.A" as Connection1308
+        connect "Bus 39.B-" "Diesel Genset10.B" as Connection1309
+        connect "Bus 39.C-" "Diesel Genset10.C" as Connection1310
     }
 
     default {
