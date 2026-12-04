@@ -67,11 +67,11 @@ model "Frequency support of renewable grid using large scale ESS. (3)" {
         export_encrypt_resources = True
         solver_type = "DAE"
         integration_method = "BDF"
-        max_sim_step = 1e-3
-        simulation_time = 1.0
+        max_sim_step = 1e-2
+        simulation_time = 0.5
         abs_tol = 1e-3
         rel_tol = 1e-3
-        init_sim_step = 1e-6
+        init_sim_step = 1e-3
         r_on_sw = 1e-3
         v_on_diode = 0.1
         data_sampling_rate = 0
@@ -1576,17 +1576,97 @@ model "Frequency support of renewable grid using large scale ESS. (3)" {
         ]
 
         component "core/Scope" Scope1 {
-            selected_signals = "[\'BUS 19 (Three-phase Meter4)6.IA\', \'BUS 19 (Three-phase Meter4)6.VAn\', \'BUS 19 (Three-phase Meter4)6.VBn\', \'BUS 19 (Three-phase Meter4)6.VCn\', \'Bus 31.VAn\']"
-            signals_data = "{\"plot_settings\": {\"layout\": \"Vertical\", \"background_color\": \"white\", \"legend_visible\": true, \"signals_tooltips_enabled\": true}, \"signals\": {\"BUS 19 (Three-phase Meter4)6.IA\": {\"viewports\": [1], \"type\": \"analog\", \"color\": {\"1\": \"#FF0000\"}, \"display\": {\"1\": \"solid\"}, \"is_manual\": {\"1\": false}}, \"BUS 19 (Three-phase Meter4)6.VAn\": {\"viewports\": [2], \"type\": \"analog\", \"color\": {\"2\": \"#FF0000\"}, \"display\": {\"2\": \"solid\"}, \"is_manual\": {\"2\": false}}, \"BUS 19 (Three-phase Meter4)6.VBn\": {\"viewports\": [3], \"type\": \"analog\", \"color\": {\"3\": \"#FF0000\"}, \"display\": {\"3\": \"solid\"}, \"is_manual\": {\"3\": false}}, \"BUS 19 (Three-phase Meter4)6.VCn\": {\"viewports\": [4], \"type\": \"analog\", \"color\": {\"4\": \"#FF0000\"}, \"display\": {\"4\": \"solid\"}, \"is_manual\": {\"4\": false}}, \"Bus 31.VAn\": {\"viewports\": [5], \"type\": \"analog\", \"color\": {\"5\": \"#FF0000\"}, \"display\": {\"5\": \"solid\"}, \"is_manual\": {\"5\": false}}}, \"viewports\": {\"1\": {\"log_scale_x\": false, \"log_scale_y\": false, \"y_axis_db\": false}, \"2\": {\"log_scale_x\": false, \"log_scale_y\": false, \"y_axis_db\": false}, \"3\": {\"log_scale_x\": false, \"log_scale_y\": false, \"y_axis_db\": false}, \"4\": {\"log_scale_x\": false, \"log_scale_y\": false, \"y_axis_db\": false}, \"5\": {\"log_scale_x\": false, \"log_scale_y\": false, \"y_axis_db\": false}, \"6\": {\"log_scale_x\": false, \"log_scale_y\": false, \"y_axis_db\": false}}}"
+            selected_signals = "[\'Bus 8.IB\', \'Bus 10.VAn\', \'Gen_30.Control.Gen_On\']"
+            signals_data = "{\"plot_settings\": {\"layout\": \"Vertical\", \"background_color\": \"white\", \"legend_visible\": true, \"signals_tooltips_enabled\": true}, \"signals\": {\"Bus 8.IB\": {\"type\": \"digital\", \"viewports\": []}, \"Bus 10.VAn\": {\"type\": \"digital\", \"viewports\": []}, \"Gen_30.Control.Gen_On\": {\"type\": \"digital\", \"viewports\": []}}, \"viewports\": {\"1\": {\"log_scale_x\": false, \"log_scale_y\": false, \"y_axis_db\": false}, \"2\": {\"log_scale_x\": false, \"log_scale_y\": false, \"y_axis_db\": false}, \"3\": {\"log_scale_x\": false, \"log_scale_y\": false, \"y_axis_db\": false}, \"4\": {\"log_scale_x\": false, \"log_scale_y\": false, \"y_axis_db\": false}, \"5\": {\"log_scale_x\": false, \"log_scale_y\": false, \"y_axis_db\": false}, \"6\": {\"log_scale_x\": false, \"log_scale_y\": false, \"y_axis_db\": false}}}"
             user_range_data = "{\"1\": {\"user_x_range_mode\": \"Zoom to fit\", \"user_y_range_mode\": \"Zoom to fit\", \"user_x_range\": [0, 1], \"user_y_range\": [0, 1]}, \"2\": {\"user_x_range_mode\": \"Zoom to fit\", \"user_y_range_mode\": \"Zoom to fit\", \"user_x_range\": [0, 1], \"user_y_range\": [0, 1]}, \"3\": {\"user_x_range_mode\": \"Zoom to fit\", \"user_y_range_mode\": \"Zoom to fit\", \"user_x_range\": [0, 1], \"user_y_range\": [0, 1]}, \"4\": {\"user_x_range_mode\": \"Zoom to fit\", \"user_y_range_mode\": \"Zoom to fit\", \"user_x_range\": [0, 1], \"user_y_range\": [0, 1]}, \"5\": {\"user_x_range_mode\": \"Zoom to fit\", \"user_y_range_mode\": \"Zoom to fit\", \"user_x_range\": [0, 1], \"user_y_range\": [0, 1]}, \"6\": {\"user_x_range_mode\": \"Zoom to fit\", \"user_y_range_mode\": \"Zoom to fit\", \"user_x_range\": [0, 1], \"user_y_range\": [0, 1]}}"
         }
         [
             position = 8204, 10340
         ]
 
-        component "core/Diesel Genset" "Diesel Genset1" {
-            Sb = "750e6"
-            Ts = "100e-6"
+        component "core/Diesel Genset" Gen_31 {
+            Sb = "571.3"
+            Ts = "0.0001"
+            Vn = "16500"
+            phaseOff = "0.0"
+        }
+        [
+            position = 6948, 11484
+        ]
+
+        component "core/Diesel Genset" Gen_32 {
+            Sb = "650.0"
+            Ts = "0.0001"
+            Vn = "16500"
+            phaseOff = "0.0"
+        }
+        [
+            position = 9652, 10588
+        ]
+
+        component "core/Diesel Genset" Gen_34 {
+            Sb = "508.0"
+            Ts = "0.0001"
+            Vn = "16500"
+            phaseOff = "0.0"
+        }
+        [
+            position = 10388, 10564
+        ]
+
+        component "core/Diesel Genset" Gen_33 {
+            Sb = "632.0"
+            Ts = "0.0001"
+            Vn = "16500"
+            phaseOff = "0.0"
+        }
+        [
+            position = 11092, 10544
+        ]
+
+        component "core/Diesel Genset" Gen_36 {
+            Sb = "560.0"
+            Ts = "0.0001"
+            Vn = "16500"
+            phaseOff = "0.0"
+        }
+        [
+            position = 11780, 10564
+        ]
+
+        component "core/Diesel Genset" Gen_39 {
+            Sb = "1000.0"
+            Ts = "0.0001"
+            Vn = "16500"
+            phaseOff = "0.0"
+        }
+        [
+            position = 2852, 7364
+        ]
+
+        component "core/Diesel Genset" Gen_30 {
+            Sb = "250.0"
+            Ts = "0.0001"
+            Vn = "16500"
+            phaseOff = "0.0"
+        }
+        [
+            position = 5560, 2988
+        ]
+
+        component "core/Diesel Genset" Gen_37 {
+            Sb = "540.0"
+            Ts = "0.0001"
+            Vn = "16500"
+            phaseOff = "0.0"
+        }
+        [
+            position = 7040, 3048
+        ]
+
+        component "core/Diesel Genset" Gen_38 {
+            Sb = "830.0"
+            Ts = "0.0001"
             Vn = "16500"
             load = "2"
             phaseOff = "0.0"
@@ -2315,9 +2395,9 @@ model "Frequency support of renewable grid using large scale ESS. (3)" {
             rotation = down
         ]
 
-        component "core/Diesel Genset" "Diesel Genset10" {
-            Sb = "750e6"
-            Ts = "100e-6"
+        component "core/Diesel Genset" Gen_35 {
+            Sb = "650.0"
+            Ts = "0.0001"
             Vn = "16500"
             load = "2"
             phaseOff = "0.0"
