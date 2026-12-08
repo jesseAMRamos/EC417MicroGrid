@@ -70,7 +70,7 @@ def gen_config(busNum: int, Pn: float, Pref: float, pf_ref: float, Vpu=1):
     #print("Configuring generator for bus", busNum, "with Pn:", Pn, "MW, Pref:", Pref, "pu, pf_ref:", pf_ref, "Vpu:", Vpu)
     pos = mdl.get_position(generator)
     set_prop(prop(generator, "Vn"), 16500)# from per unit input
-    set_prop(prop(generator, "Sb"), Pn)# from per unit input
+    set_prop(prop(generator, "Sb"), Pn)
     set_prop(prop(generator, "Ts"), 0.0001)
     try: 
         #generator = mdl.create_component("core/Diesel Genset", name=f"gen #{busNum}", position=(pos[0]-500, pos[1]+300))
@@ -87,7 +87,7 @@ def gen_config(busNum: int, Pn: float, Pref: float, pf_ref: float, Vpu=1):
     "Gen_OP_mode", "Gen_Control_mode", "Load_share_on", "Load_share"]
     values = {
         "Gen_On": 1,
-        "Vref": 1,
+        "Vref": Vpu,
         "wref": 1,
         "Pref": Pref,
         "pf_ref": pf_ref,
@@ -156,8 +156,8 @@ for _, row in lines.iterrows():
 n_gen, missing_gen = 0, []
 for _, g in gens.iterrows():
     busNum = int(g["Bus"])
-    P_mw = float(g["P generation (MW)"])
-    Q_mvar = float(g["Q generation (Mvar)"])
+    P_mw = float(g["P generation (MW)"])*1e6
+    Q_mvar = float(g["Q generation (Mvar)"])*1e6
     Vpu = float(g["Voltage setpoint (pu)"])
  
     S = math.hypot(P_mw, Q_mvar)
@@ -168,7 +168,7 @@ for _, g in gens.iterrows():
     #print(f"Gen bus {busNum}: P={P_mw} MW, Q={Q_mvar} Mvar, pf={pf:.3f}, "
     #     f"Pn={P_mw:.1f} MW, Pref={Pref_pu:.3f} pu, V={Vpu} pu")
     try:
-        if gen_config(busNum, P_mw, Pref_pu, pf, Vpu):
+        if gen_config(busNum, P_mw, Pref_pu, pf, Vpu=Vpu):
             n_gen += 1
             print(f"Generator configured for bus {busNum}: P={P_mw} MW, Q={Q_mvar} Mvar, pf={pf:.3f}, ")
         else:
