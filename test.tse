@@ -205,13 +205,13 @@ model "test" {
         ]
 
         component "core/Constant Impedance Load" CL_31 {
-            SAB = "9.2/3"
-            SAn = "9.2/3"
-            SBC = "9.2/3"
-            SBn = "9.2/3"
-            SCA = "9.2/3"
-            SCn = "9.2/3"
-            Sn_3ph = "9.2"
+            SAB = "9200000.0/3"
+            SAn = "9200000.0/3"
+            SBC = "9200000.0/3"
+            SBn = "9200000.0/3"
+            SCA = "9200000.0/3"
+            SCn = "9200000.0/3"
+            Sn_3ph = "9200000.0"
             VAB = "345000"
             VAn = "345000/np.sqrt(3)"
             VBC = "345000"
@@ -501,13 +501,13 @@ model "test" {
         ]
 
         component "core/Constant Impedance Load" CL_24 {
-            SAB = "308.6/3"
-            SAn = "308.6/3"
-            SBC = "308.6/3"
-            SBn = "308.6/3"
-            SCA = "308.6/3"
-            SCn = "308.6/3"
-            Sn_3ph = "308.6"
+            SAB = "308600000.0/3"
+            SAn = "308600000.0/3"
+            SBC = "308600000.0/3"
+            SBn = "308600000.0/3"
+            SCA = "308600000.0/3"
+            SCn = "308600000.0/3"
+            Sn_3ph = "308600000.0"
             VAB = "345000"
             VAn = "345000/np.sqrt(3)"
             VBC = "345000"
@@ -527,13 +527,13 @@ model "test" {
         ]
 
         component "core/Constant Impedance Load" CL_21 {
-            SAB = "274.0/3"
-            SAn = "274.0/3"
-            SBC = "274.0/3"
-            SBn = "274.0/3"
-            SCA = "274.0/3"
-            SCn = "274.0/3"
-            Sn_3ph = "274.0"
+            SAB = "274000000.0/3"
+            SAn = "274000000.0/3"
+            SBC = "274000000.0/3"
+            SBn = "274000000.0/3"
+            SCA = "274000000.0/3"
+            SCn = "274000000.0/3"
+            Sn_3ph = "274000000.0"
             VAB = "345000"
             VAn = "345000/np.sqrt(3)"
             VBC = "345000"
@@ -553,13 +553,13 @@ model "test" {
         ]
 
         component "core/Constant Impedance Load" CL_16 {
-            SAB = "329.4/3"
-            SAn = "329.4/3"
-            SBC = "329.4/3"
-            SBn = "329.4/3"
-            SCA = "329.4/3"
-            SCn = "329.4/3"
-            Sn_3ph = "329.4"
+            SAB = "329400000.0/3"
+            SAn = "329400000.0/3"
+            SBC = "329400000.0/3"
+            SBn = "329400000.0/3"
+            SCA = "329400000.0/3"
+            SCn = "329400000.0/3"
+            Sn_3ph = "329400000.0"
             VAB = "345000"
             VAn = "345000/np.sqrt(3)"
             VBC = "345000"
@@ -588,13 +588,13 @@ model "test" {
         ]
 
         component "core/Constant Impedance Load" CL_28 {
-            SAB = "206.0/3"
-            SAn = "206.0/3"
-            SBC = "206.0/3"
-            SBn = "206.0/3"
-            SCA = "206.0/3"
-            SCn = "206.0/3"
-            Sn_3ph = "206.0"
+            SAB = "206000000.0/3"
+            SAn = "206000000.0/3"
+            SBC = "206000000.0/3"
+            SBn = "206000000.0/3"
+            SCA = "206000000.0/3"
+            SCn = "206000000.0/3"
+            Sn_3ph = "206000000.0"
             VAB = "345000"
             VAn = "345000/np.sqrt(3)"
             VBC = "345000"
@@ -623,13 +623,13 @@ model "test" {
         ]
 
         component "core/Constant Impedance Load" CL_26 {
-            SAB = "139.0/3"
-            SAn = "139.0/3"
-            SBC = "139.0/3"
-            SBn = "139.0/3"
-            SCA = "139.0/3"
-            SCn = "139.0/3"
-            Sn_3ph = "139.0"
+            SAB = "139000000.0/3"
+            SAn = "139000000.0/3"
+            SBC = "139000000.0/3"
+            SBn = "139000000.0/3"
+            SCA = "139000000.0/3"
+            SCn = "139000000.0/3"
+            Sn_3ph = "139000000.0"
             VAB = "345000"
             VAn = "345000/np.sqrt(3)"
             VBC = "345000"
@@ -658,13 +658,13 @@ model "test" {
         ]
 
         component "core/Constant Impedance Load" CL_29 {
-            SAB = "283.5/3"
-            SAn = "283.5/3"
-            SBC = "283.5/3"
-            SBn = "283.5/3"
-            SCA = "283.5/3"
-            SCn = "283.5/3"
-            Sn_3ph = "283.5"
+            SAB = "283500000.0/3"
+            SAn = "283500000.0/3"
+            SBC = "283500000.0/3"
+            SBn = "283500000.0/3"
+            SCA = "283500000.0/3"
+            SCn = "283500000.0/3"
+            Sn_3ph = "283500000.0"
             VAB = "345000"
             VAn = "345000/np.sqrt(3)"
             VBC = "345000"
@@ -693,13 +693,13 @@ model "test" {
         ]
 
         component "core/Constant Impedance Load" CL_27 {
-            SAB = "281.0/3"
-            SAn = "281.0/3"
-            SBC = "281.0/3"
-            SBn = "281.0/3"
-            SCA = "281.0/3"
-            SCn = "281.0/3"
-            Sn_3ph = "281.0"
+            SAB = "281000000.0/3"
+            SAn = "281000000.0/3"
+            SBC = "281000000.0/3"
+            SBn = "281000000.0/3"
+            SCA = "281000000.0/3"
+            SCn = "281000000.0/3"
+            Sn_3ph = "281000000.0"
             VAB = "345000"
             VAn = "345000/np.sqrt(3)"
             VBC = "345000"
@@ -807,13 +807,13 @@ model "test" {
         ]
 
         component "core/Constant Impedance Load" CL_25 {
-            SAB = "224.0/3"
-            SAn = "224.0/3"
-            SBC = "224.0/3"
-            SBn = "224.0/3"
-            SCA = "224.0/3"
-            SCn = "224.0/3"
-            Sn_3ph = "224.0"
+            SAB = "224000000.0/3"
+            SAn = "224000000.0/3"
+            SBC = "224000000.0/3"
+            SBn = "224000000.0/3"
+            SCA = "224000000.0/3"
+            SCn = "224000000.0/3"
+            Sn_3ph = "224000000.0"
             VAB = "345000"
             VAn = "345000/np.sqrt(3)"
             VBC = "345000"
@@ -964,13 +964,13 @@ model "test" {
         ]
 
         component "core/Constant Impedance Load" CL_12 {
-            SAB = "7.5/3"
-            SAn = "7.5/3"
-            SBC = "7.5/3"
-            SBn = "7.5/3"
-            SCA = "7.5/3"
-            SCn = "7.5/3"
-            Sn_3ph = "7.5"
+            SAB = "7500000.0/3"
+            SAn = "7500000.0/3"
+            SBC = "7500000.0/3"
+            SBn = "7500000.0/3"
+            SCA = "7500000.0/3"
+            SCn = "7500000.0/3"
+            Sn_3ph = "7500000.0"
             VAB = "345000"
             VAn = "345000/np.sqrt(3)"
             VBC = "345000"
@@ -1022,13 +1022,13 @@ model "test" {
         ]
 
         component "core/Constant Impedance Load" CL_15 {
-            SAB = "320.0/3"
-            SAn = "320.0/3"
-            SBC = "320.0/3"
-            SBn = "320.0/3"
-            SCA = "320.0/3"
-            SCn = "320.0/3"
-            Sn_3ph = "320.0"
+            SAB = "320000000.0/3"
+            SAn = "320000000.0/3"
+            SBC = "320000000.0/3"
+            SBn = "320000000.0/3"
+            SCA = "320000000.0/3"
+            SCn = "320000000.0/3"
+            Sn_3ph = "320000000.0"
             VAB = "345000"
             VAn = "345000/np.sqrt(3)"
             VBC = "345000"
@@ -1084,13 +1084,13 @@ model "test" {
         ]
 
         component "core/Constant Impedance Load" CL_4 {
-            SAB = "500.0/3"
-            SAn = "500.0/3"
-            SBC = "500.0/3"
-            SBn = "500.0/3"
-            SCA = "500.0/3"
-            SCn = "500.0/3"
-            Sn_3ph = "500.0"
+            SAB = "500000000.0/3"
+            SAn = "500000000.0/3"
+            SBC = "500000000.0/3"
+            SBn = "500000000.0/3"
+            SCA = "500000000.0/3"
+            SCn = "500000000.0/3"
+            Sn_3ph = "500000000.0"
             VAB = "345000"
             VAn = "345000/np.sqrt(3)"
             VBC = "345000"
@@ -1132,13 +1132,13 @@ model "test" {
         ]
 
         component "core/Constant Impedance Load" CL_3 {
-            SAB = "322.0/3"
-            SAn = "322.0/3"
-            SBC = "322.0/3"
-            SBn = "322.0/3"
-            SCA = "322.0/3"
-            SCn = "322.0/3"
-            Sn_3ph = "322.0"
+            SAB = "322000000.0/3"
+            SAn = "322000000.0/3"
+            SBC = "322000000.0/3"
+            SBn = "322000000.0/3"
+            SCA = "322000000.0/3"
+            SCn = "322000000.0/3"
+            Sn_3ph = "322000000.0"
             VAB = "345000"
             VAn = "345000/np.sqrt(3)"
             VBC = "345000"
@@ -1186,13 +1186,13 @@ model "test" {
         ]
 
         component "core/Constant Impedance Load" CL_18 {
-            SAB = "158.0/3"
-            SAn = "158.0/3"
-            SBC = "158.0/3"
-            SBn = "158.0/3"
-            SCA = "158.0/3"
-            SCn = "158.0/3"
-            Sn_3ph = "158.0"
+            SAB = "158000000.0/3"
+            SAn = "158000000.0/3"
+            SBC = "158000000.0/3"
+            SBn = "158000000.0/3"
+            SCA = "158000000.0/3"
+            SCn = "158000000.0/3"
+            Sn_3ph = "158000000.0"
             VAB = "345000"
             VAn = "345000/np.sqrt(3)"
             VBC = "345000"
@@ -1247,13 +1247,13 @@ model "test" {
         ]
 
         component "core/Constant Impedance Load" CL_7 {
-            SAB = "233.8/3"
-            SAn = "233.8/3"
-            SBC = "233.8/3"
-            SBn = "233.8/3"
-            SCA = "233.8/3"
-            SCn = "233.8/3"
-            Sn_3ph = "233.8"
+            SAB = "233800000.0/3"
+            SAn = "233800000.0/3"
+            SBC = "233800000.0/3"
+            SBn = "233800000.0/3"
+            SCA = "233800000.0/3"
+            SCn = "233800000.0/3"
+            Sn_3ph = "233800000.0"
             VAB = "345000"
             VAn = "345000/np.sqrt(3)"
             VBC = "345000"
@@ -1289,13 +1289,13 @@ model "test" {
         ]
 
         component "core/Constant Impedance Load" CL_8 {
-            SAB = "522.0/3"
-            SAn = "522.0/3"
-            SBC = "522.0/3"
-            SBn = "522.0/3"
-            SCA = "522.0/3"
-            SCn = "522.0/3"
-            Sn_3ph = "522.0"
+            SAB = "522000000.0/3"
+            SAn = "522000000.0/3"
+            SBC = "522000000.0/3"
+            SBn = "522000000.0/3"
+            SCA = "522000000.0/3"
+            SCn = "522000000.0/3"
+            Sn_3ph = "522000000.0"
             VAB = "345000"
             VAn = "345000/np.sqrt(3)"
             VBC = "345000"
@@ -2170,13 +2170,13 @@ model "test" {
         ]
 
         component "core/Constant Impedance Load" CL_39 {
-            SAB = "1104.0/3"
-            SAn = "1104.0/3"
-            SBC = "1104.0/3"
-            SBn = "1104.0/3"
-            SCA = "1104.0/3"
-            SCn = "1104.0/3"
-            Sn_3ph = "1104.0"
+            SAB = "1104000000.0/3"
+            SAn = "1104000000.0/3"
+            SBC = "1104000000.0/3"
+            SBn = "1104000000.0/3"
+            SCA = "1104000000.0/3"
+            SCn = "1104000000.0/3"
+            Sn_3ph = "1104000000.0"
             VAB = "345000"
             VAn = "345000/np.sqrt(3)"
             VBC = "345000"
@@ -2446,21 +2446,6 @@ model "test" {
         junction Junction110 pe
         [
             position = 9076, 8144
-        ]
-
-        junction Junction111 pe
-        [
-            position = 10168, 8140
-        ]
-
-        junction Junction112 pe
-        [
-            position = 10152, 8036
-        ]
-
-        junction Junction113 pe
-        [
-            position = 10136, 7940
         ]
 
         junction Junction114 pe
@@ -2801,21 +2786,6 @@ model "test" {
         junction Junction206 pe
         [
             position = 4700, 5408
-        ]
-
-        junction Junction207 pe
-        [
-            position = 10164, 7940
-        ]
-
-        junction Junction208 pe
-        [
-            position = 10188, 8112
-        ]
-
-        junction Junction209 pe
-        [
-            position = 10188, 8036
         ]
 
         junction Junction210 pe
@@ -3277,17 +3247,11 @@ model "test" {
         [
             breakpoints = 9524, 8020; 9336, 8136; 9072, 8140
         ]
-        connect TL_10_13.a_in Junction111 as Connection643
-        connect TL_10_13.b_in Junction112 as Connection646
-        connect TL_10_13.c_in Junction113 as Connection649
         connect Tr12-13.sec_1 Junction114 as Connection658
-        connect Junction114 Junction113 as Connection659
         connect TL_13_14.a_in Junction114 as Connection660
         connect Tr12-13.sec_2 Junction115 as Connection661
-        connect Junction115 Junction112 as Connection662
         connect TL_13_14.b_in Junction115 as Connection663
         connect Tr12-13.sec_3 Junction116 as Connection664
-        connect Junction116 Junction111 as Connection665
         connect TL_13_14.c_in Junction116 as Connection666
         connect TL_14_15.a_out Junction120 as Connection682
         [
@@ -4200,21 +4164,6 @@ model "test" {
         [
             breakpoints = 10832, 6448; 10844, 6420
         ]
-        connect Junction113 Junction207 as Connection1444
-        connect Junction207 "Bus 13.C-" as Connection1445
-        connect "Bus 13.C+" Junction207 as Connection1446
-        [
-            breakpoints = 10336, 7896; 10304, 7828; 10168, 7840
-        ]
-        connect Junction111 Junction208 as Connection1447
-        connect Junction208 "Bus 13.A-" as Connection1448
-        connect "Bus 13.A+" Junction208 as Connection1449
-        [
-            breakpoints = 10244, 8196; 10192, 8192
-        ]
-        connect Junction112 Junction209 as Connection1450
-        connect Junction209 "Bus 13.B-" as Connection1451
-        connect "Bus 13.B+" Junction209 as Connection1452
         connect TL_14_15.b_in "Bus 14.B+" as Connection1454
         [
             breakpoints = 10420, 7488; 10164, 7472; 10144, 7408; 10036, 7396; 9992, 7396; 9992, 7396
@@ -4311,6 +4260,21 @@ model "test" {
         [
             breakpoints = 9204, 8780; 9120, 8776
         ]
+        connect "Bus 13.A-" Junction116 as Connection1495
+        [
+            breakpoints = 10188, 8112; 10168, 8140
+        ]
+        connect TL_10_13.a_in "Bus 13.A+" as Connection1496
+        connect Junction115 "Bus 13.B-" as Connection1497
+        [
+            breakpoints = 10092, 8044; 10152, 8036; 10188, 8036
+        ]
+        connect TL_10_13.b_in "Bus 13.B+" as Connection1498
+        connect "Bus 13.C-" Junction114 as Connection1499
+        [
+            breakpoints = 10164, 7940; 10136, 7940
+        ]
+        connect TL_10_13.c_in "Bus 13.C+" as Connection1500
     }
 
     default {

@@ -49,7 +49,7 @@ def config_TL(fromB, toB, R, X, length, B=0.0):
     Rf = R * Zbase / length * correction_factor            # ohm/kmm
     Lf = X * Zbase / (length * W) *correction_factor         # H/km
     Cf = B / Zbase / (length * W/correction_factor)         # F/km
-    
+
     set_prop(prop(tl, "R_metric"), diag(Rf))
     set_prop(prop(tl, "C_metric"), diag(Cf))
     set_prop(prop(tl, "L_metric"), diag(Lf))
@@ -166,10 +166,10 @@ for _, g in gens.iterrows():
     #    print(f"Error configuring generator for bus {busNum}:", repr(e))
 for _, l in loads.iterrows():
     busNum = int(l["Bus"])
-    Pload_mw = float(l["P load (MW)"])
-    Qload_mvar = float(l["Q load (Mvar)"])
+    Pload_mw = float(l["P load (MW)"])*1e6
+    Qload_mvar = float(l["Q load (Mvar)"])*1e6
     
-    print(f"Load bus {busNum}: P={Pload_mw} MW, Q={Qload_mvar} Mvar")
+    print(f"Load bus {busNum}: P={Pload_mw} W, Q={Qload_mvar} Var")
     try:
         load_config(busNum, Pload_mw, Qload_mvar)
     except Exception as e:
