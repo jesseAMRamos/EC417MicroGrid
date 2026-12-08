@@ -9,7 +9,7 @@ GEN_RATING_MARGIN = 1.1  # 10% margin on generator rating
 mdl = SchematicAPI()
 
 root = Path(__file__).parent
-model_file = root / "Frequency support of renewable grid using large scale ESS..tse"  # check exact name
+model_file = root / "test.tse"  # check exact name
 params_file = root / "IEEE39_PDF_Source_Data.xlsx"
 
 PowerBase = 100e6
@@ -24,6 +24,7 @@ mdl.load(str(model_file))
 
 lines = pd.read_excel(params_file, sheet_name="Line Data")
 gens = pd.read_excel(params_file, sheet_name="Generator Data")
+loads = pd.read_excel(params_file, sheet_name="Load Data")
 print(lines.columns.tolist())   # use this to fill in the column names below
 print(gens.columns.tolist())    # use this to fill in the column names below
 
@@ -44,9 +45,10 @@ def config_TL(fromB, toB, R, X, length, B=0.0):
     set_prop(prop(tl, "unit_sys"), "metric")
     set_prop(prop(tl, "Length_metric"), length)
 
-    Rf = R * Zbase / length                 # ohm/km
-    Lf = X * Zbase / (length * W)           # H/km
-    Cf = B / Zbase / (length * W)           # F/km
+    correction_factor = 437.2  # Placeholder for any correction factor needed
+    Rf = R * Zbase / length * correction_factor            # ohm/kmm
+    Lf = X * Zbase / (length * W) *correction_factor         # H/km
+    Cf = B / Zbase / (length * W/correction_factor)         # F/km
     
     set_prop(prop(tl, "R_metric"), diag(Rf))
     set_prop(prop(tl, "C_metric"), diag(Cf))
@@ -54,21 +56,7 @@ def config_TL(fromB, toB, R, X, length, B=0.0):
     
     return 1
 #config_TL(6, 11, 1, 1, 40)     # test; replace with a loop over `lines` once columns are confirmed
-count = 0
-for _, row in lines.iterrows():
-    fromB = int(row["From bus"])
-    toB = int(row["To bus"])
-    R = float(row["R (pu)"])
-    X = float(row["X (pu)"])
-    B = float(row["B (pu)"]) if "B (pu)" in row and pd.notna(row["B (pu)"]) else 0.0
-    length = LineLength
-    
-    #print(f"Configuring TL_{fromB}_{toB} with R={R}, X={X}, B={B}, length={length}")
-    try:
-        #count += config_TL(fromB, toB, R, X, length, B)
-        pass
-    except Exception as e:
-        print(f"Error occurred while configuring TL_{fromB}_{toB}: {e}")
+
 
 def add_const(name, value, position=(0, 0)):
     c = mdl.create_component("core/Constant", name=name, position=position)
@@ -126,6 +114,34 @@ def gen_config(busNum: int, Pn: float, Pref: float, pf_ref: float, Vpu=1):
         pass
     except Exception as e:
         print("failed to create generator connections",repr(e))
+
+def load_config(busNum: int, Pload: float, Qload: float, Vn = 345000):
+    load = mdl.get_item(f"CL_{busNum}")
+
+    S = math.hypot(Pload, Qload)
+    pf = abs(Pload) / S if S > 0 else 1.0
+    pf = round(pf, 3)
+    
+    set_prop(prop(load, "Vn_3ph"), Vn)  # from per unit input
+    set_prop(prop(load, "Sn_3ph"), Pload)  #in MW
+    set_prop(prop(load, "pf_3ph"), pf)
+    
+count = 0
+for _, row in lines.iterrows():
+    fromB = int(row["From bus"])
+    toB = int(row["To bus"])
+    R = float(row["R (pu)"])
+    X = float(row["X (pu)"])
+    B = float(row["B (pu)"]) if "B (pu)" in row and pd.notna(row["B (pu)"]) else 0.0
+    length = LineLength
+    
+    print(f"Configuring TL_{fromB}_{toB} with R={R}, X={X}, B={B}, length={length}")
+    try:
+        count += config_TL(fromB, toB, R, X, length, B)
+        pass
+    except Exception as e:
+        print(f"Error occurred while configuring TL_{fromB}_{toB}: {e}")
+
 n_gen, missing_gen = 0, []
 for _, g in gens.iterrows():
     busNum = int(g["Bus"])
@@ -138,17 +154,26 @@ for _, g in gens.iterrows():
     #Pn_mw = P_mw * GEN_RATING_MARGIN
     Pref_pu = P_mw / S if S > 0 else 0.0
  
-    print(f"Gen bus {busNum}: P={P_mw} MW, Q={Q_mvar} Mvar, pf={pf:.3f}, "
-          f"Pn={P_mw:.1f} MW, Pref={Pref_pu:.3f} pu, V={Vpu} pu")
+    #print(f"Gen bus {busNum}: P={P_mw} MW, Q={Q_mvar} Mvar, pf={pf:.3f}, "
+    #     f"Pn={P_mw:.1f} MW, Pref={Pref_pu:.3f} pu, V={Vpu} pu")
+    #try:
+        #if gen_config(busNum, P_mw, Pref_pu, pf, Vpu):
+    #        n_gen += 1
+    #    else:
+    #        missing_gen.append(busNum)
+    #except Exception as e:
+    #    #pass
+    #    print(f"Error configuring generator for bus {busNum}:", repr(e))
+for _, l in loads.iterrows():
+    busNum = int(l["Bus"])
+    Pload_mw = float(l["P load (MW)"])
+    Qload_mvar = float(l["Q load (Mvar)"])
+    
+    print(f"Load bus {busNum}: P={Pload_mw} MW, Q={Qload_mvar} Mvar")
     try:
-        if gen_config(busNum, P_mw, Pref_pu, pf, Vpu):
-            n_gen += 1
-        else:
-            missing_gen.append(busNum)
+        load_config(busNum, Pload_mw, Qload_mvar)
     except Exception as e:
-        #pass
-        print(f"Error configuring generator for bus {busNum}:", repr(e))
- 
+        print(f"Error configuring load for bus {busNum}:", repr(e))
 
 mdl.save()
 print("saved")

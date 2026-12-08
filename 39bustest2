@@ -1,10 +1,10 @@
 version = 4.2
 
 //
-// Saved by sw version: 2026.3
+// Saved by sw version: 2026.4
 //
 
-model "39bustest" {
+model "355pm12-7" {
     configuration {
         hil_device = "VHIL+"
         hil_configuration_id = 1
@@ -44,6 +44,11 @@ model "39bustest" {
         cce_type_mapping_real = "double"
         cce_type_mapping_uint = "unsigned int"
         cce_type_mapping_int = "int"
+        cce_platform = "generic"
+        cce_use_relative_names = False
+        cce_type_mapping_real = "double"
+        cce_type_mapping_uint = "unsigned int"
+        cce_type_mapping_int = "int"
         cce_term_var_location = "local"
         cce_directory = ""
         cce_custom_type_int = ""
@@ -62,11 +67,11 @@ model "39bustest" {
         export_encrypt_resources = True
         solver_type = "DAE"
         integration_method = "BDF"
-        max_sim_step = 1e-4
+        max_sim_step = 1e-2
         simulation_time = 1.0
         abs_tol = 1e-3
         rel_tol = 1e-3
-        init_sim_step = 1e-6
+        init_sim_step = 1e-3
         r_on_sw = 1e-3
         v_on_diode = 0.1
         data_sampling_rate = 0
@@ -74,1373 +79,4432 @@ model "39bustest" {
     }
 
     component Subsystem Root {
-        component Subsystem "39 Bus NE Grid" {
-            layout = dynamic
-
-            // ================= GEN 3 (BUS 32) =================
-            component "core/Three Phase Wound Rotor Synchronous Machine (Generic)" "3 ph WRSYNC Generic2" {
-                Vll = "20000"
-                S = "750e6"
-                Power = "650e6"
-                Freq = "60"
-                RPM = "1800"
-                Ts = "100e-6"
-                M_in = "Torque"
-            }
-            [
-                position = 8824, 8180
-                scale = 1, -1
-            ]
-
-            component "core/Transmission Line" "Transmission Line4" {
-                model_def = "RLC"
-                Length_metric = "1.0"
-                Frequency = "60.0"
-                R_sequence_metric = "[[0.05, 0, 0],[0, 0.01, 0], [0, 0, 0.01]]"
-                L_sequence_metric = "[[5e-5, 0, 0],[0, 1e-5, 0], [0, 0, 1e-5]]"
-                C_sequence_metric = "[[1e-9, 0, 0],[0, 1e-9, 0], [0, 0, 1e-9]]"
-            }
-            [
-                position = 8680, 7548
-                rotation = right
-            ]
-
-            component "core/Three-phase Meter" "BUS 32 (Three-phase Meter4)" {
-                Ts = "replaced_by_execution_rate"
-            }
-            [
-                position = 8700, 8008
-                rotation = right
-                size = 56, 240
-            ]
-
-            component "core/Constant Impedance Load" "Constant Impedance Load1" {
-                SAB = "1.0"
-                SAn = "1.0"
-                SBC = "1.0"
-                SBn = "1.0"
-                SCA = "1.0"
-                SCn = "1.0"
-                VAn = "20000/np.sqrt(3)"
-                VBn = "20000/np.sqrt(3)"
-                VCn = "20000/np.sqrt(3)"
-            }
-            [
-                position = 8692, 7780
-                rotation = down
-                size = 184, 152
-            ]
-
-            component "core/Three Phase Two Winding Transformer" Tr1 {
-                Sn = "750e6"
-                f = "60.0"
-                V1 = "20000.0"
-                V2 = "345000.0 * 1.070"
-                usc1 = "15.0"
-                Psc1 = "100000.0"
-            }
-            [
-                position = 8688, 7308
-                rotation = left
-            ]
-
-            // ================= GEN 5 (BUS 34) =================
-            component "core/Three Phase Wound Rotor Synchronous Machine (Generic)" "3 ph WRSYNC Generic3" {
-                Vll = "20000"
-                S = "600e6"
-                Power = "508e6"
-                Freq = "60"
-                RPM = "1800"
-                Ts = "100e-6"
-                M_in = "Torque"
-            }
-            [
-                position = 9556, 8168
-                scale = 1, -1
-            ]
-
-            component "core/Transmission Line" "Transmission Line5" {
-                model_def = "RLC"
-                Length_metric = "1.0"
-                Frequency = "60.0"
-                R_sequence_metric = "[[0.05, 0, 0],[0, 0.01, 0], [0, 0, 0.01]]"
-                L_sequence_metric = "[[5e-5, 0, 0],[0, 1e-5, 0], [0, 0, 1e-5]]"
-                C_sequence_metric = "[[1e-9, 0, 0],[0, 1e-9, 0], [0, 0, 1e-9]]"
-            }
-            [
-                position = 9412, 7536
-                rotation = right
-            ]
-
-            component "core/Three-phase Meter" "BUS 34 (Three-phase Meter4)1" {
-                Ts = "replaced_by_execution_rate"
-            }
-            [
-                position = 9432, 7996
-                rotation = right
-                size = 56, 240
-            ]
-
-            component "core/Constant Impedance Load" "Constant Impedance Load2" {
-                SAB = "1.0"
-                SAn = "1.0"
-                SBC = "1.0"
-                SBn = "1.0"
-                SCA = "1.0"
-                SCn = "1.0"
-                VAn = "20000/np.sqrt(3)"
-                VBn = "20000/np.sqrt(3)"
-                VCn = "20000/np.sqrt(3)"
-            }
-            [
-                position = 9424, 7768
-                rotation = down
-                size = 184, 152
-            ]
-
-            component "core/Three Phase Two Winding Transformer" Tr2 {
-                Sn = "600e6"
-                f = "60.0"
-                V1 = "20000.0"
-                V2 = "345000.0 * 1.009"
-                usc1 = "10.8"
-                Psc1 = "80000.0"
-            }
-            [
-                position = 9420, 7292
-                rotation = left
-            ]
-
-            // ================= GEN 4 (BUS 33) =================
-            component "core/Three Phase Wound Rotor Synchronous Machine (Generic)" "3 ph WRSYNC Generic4" {
-                Vll = "20000"
-                S = "750e6"
-                Power = "632e6"
-                Freq = "60"
-                RPM = "1800"
-                Ts = "100e-6"
-                M_in = "Torque"
-            }
-            [
-                position = 10256, 8168
-                scale = 1, -1
-            ]
-
-            component "core/Transmission Line" "Transmission Line6" {
-                model_def = "RLC"
-                Length_metric = "1.0"
-                Frequency = "60.0"
-                R_sequence_metric = "[[0.05, 0, 0],[0, 0.01, 0], [0, 0, 0.01]]"
-                L_sequence_metric = "[[5e-5, 0, 0],[0, 1e-5, 0], [0, 0, 1e-5]]"
-                C_sequence_metric = "[[1e-9, 0, 0],[0, 1e-9, 0], [0, 0, 1e-9]]"
-            }
-            [
-                position = 10112, 7536
-                rotation = right
-            ]
-
-            component "core/Three-phase Meter" "BUS 33 (Three-phase Meter4)2" {
-                Ts = "replaced_by_execution_rate"
-            }
-            [
-                position = 10132, 7996
-                rotation = right
-                size = 56, 240
-            ]
-
-            component "core/Constant Impedance Load" "Constant Impedance Load3" {
-                SAB = "1.0"
-                SAn = "1.0"
-                SBC = "1.0"
-                SBn = "1.0"
-                SCA = "1.0"
-                SCn = "1.0"
-                VAn = "20000/np.sqrt(3)"
-                VBn = "20000/np.sqrt(3)"
-                VCn = "20000/np.sqrt(3)"
-            }
-            [
-                position = 10124, 7768
-                rotation = down
-                size = 184, 152
-            ]
-
-            component "core/Three Phase Two Winding Transformer" Tr3 {
-                Sn = "750e6"
-                f = "60.0"
-                V1 = "20000.0"
-                V2 = "345000.0 * 1.070"
-                usc1 = "10.65"
-                Psc1 = "100000.0"
-            }
-            [
-                position = 10120, 7292
-                rotation = left
-            ]
-
-            // ================= GEN 7 (BUS 36) =================
-            component "core/Three Phase Wound Rotor Synchronous Machine (Generic)" "3 ph WRSYNC Generic5" {
-                Vll = "20000"
-                S = "650e6"
-                Power = "560e6"
-                Freq = "60"
-                RPM = "1800"
-                Ts = "100e-6"
-                M_in = "Torque"
-            }
-            [
-                position = 11008, 8176
-                scale = 1, -1
-            ]
-
-            component "core/Transmission Line" "Transmission Line7" {
-                model_def = "RLC"
-                Length_metric = "1.0"
-                Frequency = "60.0"
-                R_sequence_metric = "[[0.05, 0, 0],[0, 0.01, 0], [0, 0, 0.01]]"
-                L_sequence_metric = "[[5e-5, 0, 0],[0, 1e-5, 0], [0, 0, 1e-5]]"
-                C_sequence_metric = "[[1e-9, 0, 0],[0, 1e-9, 0], [0, 0, 1e-9]]"
-            }
-            [
-                position = 10864, 7544
-                rotation = right
-            ]
-
-            component "core/Three-phase Meter" "BUS 36 (Three-phase Meter4)3" {
-                Ts = "replaced_by_execution_rate"
-            }
-            [
-                position = 10884, 8004
-                rotation = right
-                size = 56, 240
-            ]
-
-            component "core/Constant Impedance Load" "Constant Impedance Load4" {
-                SAB = "1.0"
-                SAn = "1.0"
-                SBC = "1.0"
-                SBn = "1.0"
-                SCA = "1.0"
-                SCn = "1.0"
-                VAn = "20000/np.sqrt(3)"
-                VBn = "20000/np.sqrt(3)"
-                VCn = "20000/np.sqrt(3)"
-            }
-            [
-                position = 10876, 7776
-                rotation = down
-                size = 184, 152
-            ]
-
-            component "core/Three Phase Two Winding Transformer" Tr4 {
-                Sn = "650e6"
-                f = "60.0"
-                V1 = "20000.0"
-                V2 = "345000.0 * 1.000"
-                usc1 = "17.68"
-                Psc1 = "90000.0"
-            }
-            [
-                position = 10872, 7300
-                rotation = left
-            ]
-
-            // ================= GEN 2 SLACK (BUS 31) =================
-            component "core/Three Phase Wound Rotor Synchronous Machine (Generic)" G31 {
-                Vll = "20000"
-                S = "700e6"
-                Power = "573e6"
-                Freq = "60"
-                RPM = "1800"
-                Ts = "100e-6"
-                M_in = "Torque"
-                i_a = "True"
-                i_b = "True"
-                i_c = "True"
-            }
-            [
-                position = 6120, 9048
-                scale = 1, -1
-            ]
-
-            component "core/Transmission Line" "Transmission Line8" {
-                model_def = "RLC"
-                Length_metric = "1.0"
-                Frequency = "60.0"
-                R_sequence_metric = "[[0.05, 0, 0],[0, 0.01, 0], [0, 0, 0.01]]"
-                L_sequence_metric = "[[5e-5, 0, 0],[0, 1e-5, 0], [0, 0, 1e-5]]"
-                C_sequence_metric = "[[1e-9, 0, 0],[0, 1e-9, 0], [0, 0, 1e-9]]"
-            }
-            [
-                position = 5976, 8416
-                rotation = right
-            ]
-
-            component "core/Three-phase Meter" Bus31 {
-                Ts = "replaced_by_execution_rate"
-            }
-            [
-                position = 5996, 8876
-                rotation = right
-                size = 56, 240
-            ]
-
-            component "core/Constant Impedance Load" "Constant Impedance Load5" {
-                pf_mode_3ph = "Lagging"
-                pf_3ph = "0.8944"
-                pf_modeA = "Lagging"
-                pfA = "0.8944"
-                pf_modeB = "Lagging"
-                pfB = "0.8944"
-                pf_modeC = "Lagging"
-                pfC = "0.8944"
-                SAB = "10.2859e6/3"
-                SAn = "10.2859e6/3"
-                SBC = "10.2859e6/3"
-                SBn = "10.2859e6/3"
-                SCA = "10.2859e6/3"
-                SCn = "10.2859e6/3"
-                VAn = "20000/np.sqrt(3)"
-                VBn = "20000/np.sqrt(3)"
-                VCn = "20000/np.sqrt(3)"
-            }
-            [
-                position = 6004, 8656
-                rotation = down
-                size = 184, 152
-            ]
-
-            component "core/Three Phase Two Winding Transformer" Tr5 {
-                Sn = "700e6"
-                f = "60.0"
-                V1 = "20000.0"
-                V2 = "345000.0 * 1.070"
-                usc1 = "17.5"
-                Psc1 = "95000.0"
-            }
-            [
-                position = 5984, 8204
-                rotation = left
-            ]
-
-            // ================= GEN 6 (BUS 35) =================
-            component "core/Three Phase Wound Rotor Synchronous Machine (Generic)" "3 ph WRSYNC Generic7" {
-                Vll = "20000"
-                S = "750e6"
-                Power = "650e6"
-                Freq = "60"
-                RPM = "1800"
-                Ts = "100e-6"
-                M_in = "Torque"
-            }
-            [
-                position = 12588, 5268
-                rotation = right
-                scale = 1, -1
-            ]
-
-            component "core/Transmission Line" "Transmission Line9" {
-                model_def = "RLC"
-                Length_metric = "1.0"
-                Frequency = "60.0"
-                R_sequence_metric = "[[0.05, 0, 0],[0, 0.01, 0], [0, 0, 0.01]]"
-                L_sequence_metric = "[[5e-5, 0, 0],[0, 1e-5, 0], [0, 0, 1e-5]]"
-                C_sequence_metric = "[[1e-9, 0, 0],[0, 1e-9, 0], [0, 0, 1e-9]]"
-            }
-            [
-                position = 11956, 5412
-            ]
-
-            component "core/Three-phase Meter" "BUS 32 (Three-phase Meter4)1" {
-                Ts = "replaced_by_execution_rate"
-            }
-            [
-                position = 12416, 5392
-                size = 56, 240
-            ]
-
-            component "core/Constant Impedance Load" "Constant Impedance Load6" {
-                SAB = "1.0"
-                SAn = "1.0"
-                SBC = "1.0"
-                SBn = "1.0"
-                SCA = "1.0"
-                SCn = "1.0"
-                VAn = "20000/np.sqrt(3)"
-                VBn = "20000/np.sqrt(3)"
-                VCn = "20000/np.sqrt(3)"
-            }
-            [
-                position = 12188, 5400
-                rotation = right
-                size = 184, 152
-            ]
-
-            component "core/Three Phase Two Winding Transformer" Tr6 {
-                Sn = "750e6"
-                f = "60.0"
-                V1 = "20000.0"
-                V2 = "345000.0 * 1.025"
-                usc1 = "10.725"
-                Psc1 = "100000.0"
-            }
-            [
-                position = 11712, 5404
-                rotation = down
-            ]
-
-
-
-
-// ================= GEN 9 (BUS 38) =================
-            component "core/Three Phase Wound Rotor Synchronous Machine (Generic)" "3 ph WRSYNC Generic8" {
-                Vll = "20000"
-                S = "950e6"
-                Power = "830e6"
-                Freq = "60"
-                RPM = "1800"
-                Ts = "100e-6"
-                M_in = "Torque"
-            }
-            [
-                position = 12836, 2744
-                scale = 1, -1
-            ]
-
-            component "core/Transmission Line" "Transmission Line10" {
-                model_def = "RLC"
-                Length_metric = "1.0"
-                Frequency = "60.0"
-                R_sequence_metric = "[[0.05, 0, 0],[0, 0.01, 0], [0, 0, 0.01]]"
-                L_sequence_metric = "[[5e-5, 0, 0],[0, 1e-5, 0], [0, 0, 1e-5]]"
-                C_sequence_metric = "[[1e-9, 0, 0],[0, 1e-9, 0], [0, 0, 1e-9]]"
-            }
-            [
-                position = 12692, 2112
-                rotation = right
-            ]
-
-            component "core/Three-phase Meter" "BUS 38 (Three-phase Meter4)2" {
-                Ts = "replaced_by_execution_rate"
-            }
-            [
-                position = 12712, 2572
-                rotation = right
-                size = 56, 240
-            ]
-
-            component "core/Constant Impedance Load" "Constant Impedance Load7" {
-                SAB = "1.0"
-                SAn = "1.0"
-                SBC = "1.0"
-                SBn = "1.0"
-                SCA = "1.0"
-                SCn = "1.0"
-                VAn = "20000/np.sqrt(3)"
-                VBn = "20000/np.sqrt(3)"
-                VCn = "20000/np.sqrt(3)"
-            }
-            [
-                position = 12704, 2344
-                rotation = down
-                size = 184, 152
-            ]
-
-            component "core/Three Phase Two Winding Transformer" Tr7 {
-                Sn = "950e6"
-                f = "60.0"
-                V1 = "20000.0"
-                V2 = "345000.0 * 1.025"
-                usc1 = "11.7"
-                Psc1 = "120000.0"
-            }
-            [
-                position = 12700, 1868
-                rotation = left
-            ]
-
-            // ================= GEN 8 (BUS 37) =================
-            component "core/Three Phase Wound Rotor Synchronous Machine (Generic)" "3 ph WRSYNC Generic9" {
-                Vll = "20000"
-                S = "650e6"
-                Power = "540e6"
-                Freq = "60"
-                RPM = "1800"
-                Ts = "100e-6"
-                M_in = "Torque"
-            }
-            [
-                position = 5980, 704
-                rotation = down
-                scale = 1, -1
-            ]
-
-            component "core/Transmission Line" "Transmission Line11" {
-                model_def = "RLC"
-                Length_metric = "1.0"
-                Frequency = "60.0"
-                R_sequence_metric = "[[0.05, 0, 0],[0, 0.01, 0], [0, 0, 0.01]]"
-                L_sequence_metric = "[[5e-5, 0, 0],[0, 1e-5, 0], [0, 0, 1e-5]]"
-                C_sequence_metric = "[[1e-9, 0, 0],[0, 1e-9, 0], [0, 0, 1e-9]]"
-            }
-            [
-                position = 6124, 1336
-                rotation = left
-            ]
-
-            component "core/Three-phase Meter" "BUS 37 (Three-phase Meter4)3" {
-                Ts = "replaced_by_execution_rate"
-            }
-            [
-                position = 6104, 880
-                rotation = left
-                size = 56, 240
-            ]
-
-            component "core/Constant Impedance Load" "Constant Impedance Load8" {
-                SAB = "1.0"
-                SAn = "1.0"
-                SBC = "1.0"
-                SBn = "1.0"
-                SCA = "1.0"
-                SCn = "1.0"
-                VAn = "20000/np.sqrt(3)"
-                VBn = "20000/np.sqrt(3)"
-                VCn = "20000/np.sqrt(3)"
-            }
-            [
-                position = 6112, 1104
-                size = 184, 152
-            ]
-
-            component "core/Three Phase Two Winding Transformer" Tr8 {
-                Sn = "650e6"
-                f = "60.0"
-                V1 = "20000.0"
-                V2 = "345000.0 * 1.025"
-                usc1 = "17.4"
-                Psc1 = "90000.0"
-            }
-            [
-                position = 6116, 1584
-                rotation = right
-            ]
-
-            // ================= GEN 10 (BUS 30) =================
-            component "core/Three Phase Wound Rotor Synchronous Machine (Generic)" "3 ph WRSYNC Generic10" {
-                Vll = "20000"
-                S = "300e6"
-                Power = "250e6"
-                Freq = "60"
-                RPM = "1800"
-                Ts = "100e-6"
-                M_in = "Torque"
-            }
-            [
-                position = 4568, 692
-                rotation = down
-                scale = 1, -1
-            ]
-
-            component "core/Transmission Line" "Transmission Line12" {
-                model_def = "RLC"
-                Length_metric = "1.0"
-                Frequency = "60.0"
-                R_sequence_metric = "[[0.05, 0, 0],[0, 0.01, 0], [0, 0, 0.01]]"
-                L_sequence_metric = "[[5e-5, 0, 0],[0, 1e-5, 0], [0, 0, 1e-5]]"
-                C_sequence_metric = "[[1e-9, 0, 0],[0, 1e-9, 0], [0, 0, 1e-9]]"
-            }
-            [
-                position = 4712, 1324
-                rotation = left
-            ]
-
-            component "core/Three-phase Meter" "BUS 30 (Three-phase Meter4)4" {
-                Ts = "replaced_by_execution_rate"
-            }
-            [
-                position = 4692, 868
-                rotation = left
-                size = 56, 240
-            ]
-
-            component "core/Constant Impedance Load" "Constant Impedance Load9" {
-                SAB = "1.0"
-                SAn = "1.0"
-                SBC = "1.0"
-                SBn = "1.0"
-                SCA = "1.0"
-                SCn = "1.0"
-                VAn = "20000/np.sqrt(3)"
-                VBn = "20000/np.sqrt(3)"
-                VCn = "20000/np.sqrt(3)"
-            }
-            [
-                position = 4700, 1092
-                size = 184, 152
-            ]
-
-            component "core/Three Phase Two Winding Transformer" Tr9 {
-                Sn = "300e6"
-                f = "60.0"
-                V1 = "20000.0"
-                V2 = "345000.0 * 1.025"
-                usc1 = "13.575"
-                Psc1 = "45000.0"
-            }
-            [
-                position = 4704, 1572
-                rotation = right
-            ]
-
-            // ================= GEN 1 EQUIV (BUS 39) =================
-            component "core/Three Phase Wound Rotor Synchronous Machine (Generic)" "3 ph WRSYNC Generic11" {
-                Vll = "20000"
-                S = "1200e6"
-                Power = "1000e6"
-                Freq = "60"
-                RPM = "1800"
-                Ts = "100e-6"
-                M_in = "Torque"
-            }
-            [
-                position = 1456, 4668
-                scale = 1, -1
-            ]
-
-            component "core/Transmission Line" "Transmission Line13" {
-                model_def = "RLC"
-                Length_metric = "1.0"
-                Frequency = "60.0"
-                R_sequence_metric = "[[0.05, 0, 0],[0, 0.01, 0], [0, 0, 0.01]]"
-                L_sequence_metric = "[[5e-5, 0, 0],[0, 1e-5, 0], [0, 0, 1e-5]]"
-                C_sequence_metric = "[[1e-9, 0, 0],[0, 1e-9, 0], [0, 0, 1e-9]]"
-            }
-            [
-                position = 1704, 3940
-                rotation = right
-            ]
-
-            component "core/Three-phase Meter" "Bus 39" {
-                Ts = "replaced_by_execution_rate"
-            }
-            [
-                position = 1908, 4844
-                rotation = right
-                size = 56, 240
-            ]
-
-            // Bus 39 load: 1104.0 MW, 250.0 Mvar -> S = 1131.97 MVA
-            component "core/Constant Impedance Load" "Constant Impedance Load10" {
-                pf_mode_3ph = "Lagging"
-                pf_3ph = "0.9753"
-                pf_modeA = "Lagging"
-                pfA = "0.9753"
-                pf_modeB = "Lagging"
-                pfB = "0.9753"
-                pf_modeC = "Lagging"
-                pfC = "0.9753"
-                SAB = "1131.97e6/3"
-                SAn = "1131.97e6/3"
-                SBC = "1131.97e6/3"
-                SBn = "1131.97e6/3"
-                SCA = "1131.97e6/3"
-                SCn = "1131.97e6/3"
-                VAn = "345000/np.sqrt(3)"
-                VBn = "345000/np.sqrt(3)"
-                VCn = "345000/np.sqrt(3)"
-            }
-            [
-                position = 1716, 4172
-                rotation = down
-                size = 184, 152
-            ]
-
-            component "core/Three-phase Meter" "BUS 23" {
-                Ts = "replaced_by_execution_rate"
-            }
-            [
-                position = 10860, 6888
-                rotation = right
-                size = 56, 240
-            ]
-
-            component "core/Three-phase Meter" "BUS 20 (Three-phase Meter4)5" {
-                Ts = "replaced_by_execution_rate"
-            }
-            [
-                position = 9388, 6812
-                rotation = right
-                size = 56, 240
-            ]
-
-            component "core/Three Phase Two Winding Transformer" Tr10 {
-                Sn = "500e6"
-                f = "60.0"
-                V1 = "345000.0"
-                V2 = "345000.0 * 1.060"
-                usc1 = "6.9"
-                Psc1 = "60000.0"
-            }
-            [
-                position = 9400, 6660
-                rotation = left
-            ]
-
-            component "core/Three-phase Meter" "BUS 19 (Three-phase Meter4)6" {
-                Ts = "replaced_by_execution_rate"
-            }
-            [
-                position = 9704, 6480
-                rotation = right
-                size = 56, 240
-            ]
-
-            component "core/Transmission Line" "Transmission Line14" {
-                model_def = "RLC"
-                Length_metric = "1.0"
-                Frequency = "60.0"
-                R_sequence_metric = "[[0.05, 0, 0],[0, 0.01, 0], [0, 0, 0.01]]"
-                L_sequence_metric = "[[5e-5, 0, 0],[0, 1e-5, 0], [0, 0, 1e-5]]"
-                C_sequence_metric = "[[1e-9, 0, 0],[0, 1e-9, 0], [0, 0, 1e-9]]"
-            }
-            [
-                position = 10864, 7088
-                rotation = right
-            ]
-
-            component "core/Transmission Line" "Transmission Line15" {
-                model_def = "RLC"
-                Length_metric = "1.0"
-                Frequency = "60.0"
-                R_sequence_metric = "[[0.05, 0, 0],[0, 0.01, 0], [0, 0, 0.01]]"
-                L_sequence_metric = "[[5e-5, 0, 0],[0, 1e-5, 0], [0, 0, 1e-5]]"
-                C_sequence_metric = "[[1e-9, 0, 0],[0, 1e-9, 0], [0, 0, 1e-9]]"
-            }
-            [
-                position = 10120, 7040
-                rotation = right
-            ]
-
-            component "core/Transmission Line" "Transmission Line16" {
-                model_def = "RLC"
-                Length_metric = "1.0"
-                Frequency = "60.0"
-                R_sequence_metric = "[[0.05, 0, 0],[0, 0.01, 0], [0, 0, 0.01]]"
-                L_sequence_metric = "[[5e-5, 0, 0],[0, 1e-5, 0], [0, 0, 1e-5]]"
-                C_sequence_metric = "[[1e-9, 0, 0],[0, 1e-9, 0], [0, 0, 1e-9]]"
-            }
-            [
-                position = 9412, 7072
-                rotation = right
-            ]
-
-            component "core/Transmission Line" "Transmission Line17" {
-                model_def = "RLC"
-                Length_metric = "1.0"
-                Frequency = "60.0"
-                R_sequence_metric = "[[0.05, 0, 0],[0, 0.01, 0], [0, 0, 0.01]]"
-                L_sequence_metric = "[[5e-5, 0, 0],[0, 1e-5, 0], [0, 0, 1e-5]]"
-                C_sequence_metric = "[[1e-9, 0, 0],[0, 1e-9, 0], [0, 0, 1e-9]]"
-            }
-            [
-                position = 10600, 6308
-                rotation = right
-            ]
-
-            component "core/Three-phase Meter" "BUS 22" {
-                Ts = "replaced_by_execution_rate"
-            }
-            [
-                position = 11224, 5664
-                rotation = right
-                size = 56, 240
-            ]
-
-            // Line 22-23: R=0.0006 pu, X=0.0096 pu, B=0.1846 pu
-            component "core/Transmission Line" "Transmission Line 22-23" {
-                model_def = "RLC"
-                Length_metric = "1.0"
-                Frequency = "60.0"
-                R_sequence_metric = "[[1.785, 0, 0],[0, 0.714, 0], [0, 0, 0.714]]"
-                L_sequence_metric = "[[0.0806, 0, 0],[0, 0.0303, 0], [0, 0, 0.0303]]"
-                C_sequence_metric = "[[2.05e-7, 0, 0],[0, 4.11e-7, 0], [0, 0, 4.11e-7]]"
-            }
-            [
-                position = 11244, 5940
-                rotation = right
-            ]
-
-            component "core/Transmission Line" "Transmission Line18" {
-                model_def = "RLC"
-                Length_metric = "1.0"
-                Frequency = "60.0"
-                R_sequence_metric = "[[0.05, 0, 0],[0, 0.01, 0], [0, 0, 0.01]]"
-                L_sequence_metric = "[[5e-5, 0, 0],[0, 1e-5, 0], [0, 0, 1e-5]]"
-                C_sequence_metric = "[[1e-9, 0, 0],[0, 1e-9, 0], [0, 0, 1e-9]]"
-            }
-            [
-                position = 11380, 5412
-            ]
-
-            component "core/Three-phase Meter" "BUS 21" {
-                Ts = "replaced_by_execution_rate"
-            }
-            [
-                position = 11172, 5008
-                rotation = right
-                size = 56, 240
-            ]
-
-            component "core/Three-phase Meter" "BUS 16" {
-                Ts = "replaced_by_execution_rate"
-            }
-            [
-                position = 10532, 4508
-                rotation = right
-                size = 56, 240
-            ]
-
-            component "core/Transmission Line" "Transmission Line19" {
-                model_def = "RLC"
-                Length_metric = "1.0"
-                Frequency = "60.0"
-                R_sequence_metric = "[[0.05, 0, 0],[0, 0.01, 0], [0, 0, 0.01]]"
-                L_sequence_metric = "[[5e-5, 0, 0],[0, 1e-5, 0], [0, 0, 1e-5]]"
-                C_sequence_metric = "[[1e-9, 0, 0],[0, 1e-9, 0], [0, 0, 1e-9]]"
-            }
-            [
-                position = 11164, 4760
-                rotation = right
-            ]
-
-            component "core/Transmission Line" "Transmission Line20" {
-                model_def = "RLC"
-                Length_metric = "1.0"
-                Frequency = "60.0"
-                R_sequence_metric = "[[0.05, 0, 0],[0, 0.01, 0], [0, 0, 0.01]]"
-                L_sequence_metric = "[[5e-5, 0, 0],[0, 1e-5, 0], [0, 0, 1e-5]]"
-                C_sequence_metric = "[[1e-9, 0, 0],[0, 1e-9, 0], [0, 0, 1e-9]]"
-            }
-            [
-                position = 11180, 5272
-                rotation = right
-            ]
-
-            component "core/Transmission Line" "Transmission Line21" {
-                model_def = "RLC"
-                Length_metric = "1.0"
-                Frequency = "60.0"
-                R_sequence_metric = "[[0.05, 0, 0],[0, 0.01, 0], [0, 0, 0.01]]"
-                L_sequence_metric = "[[5e-5, 0, 0],[0, 1e-5, 0], [0, 0, 1e-5]]"
-                C_sequence_metric = "[[1e-9, 0, 0],[0, 1e-9, 0], [0, 0, 1e-9]]"
-            }
-            [
-                position = 10332, 5604
-                rotation = right
-            ]
-
-            // Line 19-16: R=0.0016 pu, X=0.0195 pu, B=0.304 pu
-            component "core/Transmission Line" TL-19-16 {
-                model_def = "RLC"
-                Length_metric = "1.0"
-                Frequency = "60.0"
-                R_sequence_metric = "[[4.76, 0, 0],[0, 1.904, 0], [0, 0, 1.904]]"
-                L_sequence_metric = "[[0.1538, 0, 0],[0, 0.0616, 0], [0, 0, 0.0616]]"
-                C_sequence_metric = "[[3.38e-7, 0, 0],[0, 6.77e-7, 0], [0, 0, 6.77e-7]]"
-            }
-            [
-                position = 9644, 5020
-                rotation = right
-            ]
-
-            component "core/Three-phase Meter" "BUS 17" {
-                Ts = "replaced_by_execution_rate"
-            }
-            [
-                position = 9720, 4064
-                size = 56, 240
-            ]
-
-            // Line 16-17: R=0.0007 pu, X=0.0089 pu, B=0.1342 pu
-            component "core/Transmission Line" TL-16-17 {
-                model_def = "RLC"
-                Length_metric = "1.0"
-                Frequency = "60.0"
-                R_sequence_metric = "[[2.083, 0, 0],[0, 0.833, 0], [0, 0, 0.833]]"
-                L_sequence_metric = "[[0.0702, 0, 0],[0, 0.0281, 0], [0, 0, 0.0281]]"
-                C_sequence_metric = "[[1.49e-7, 0, 0],[0, 2.99e-7, 0], [0, 0, 2.99e-7]]"
-            }
-            [
-                position = 10500, 4220
-                rotation = right
-            ]
-
-            // Line 17-27: R=0.0013 pu, X=0.0173 pu, B=0.3216 pu
-            component "core/Transmission Line" TL-17-27 {
-                model_def = "RLC"
-                Length_metric = "1.0"
-                Frequency = "60.0"
-                R_sequence_metric = "[[3.868, 0, 0],[0, 1.547, 0], [0, 0, 1.547]]"
-                L_sequence_metric = "[[0.1365, 0, 0],[0, 0.0546, 0], [0, 0, 0.0546]]"
-                C_sequence_metric = "[[3.58e-7, 0, 0],[0, 7.17e-7, 0], [0, 0, 7.17e-7]]"
-            }
-            [
-                position = 10052, 3740
-                rotation = right
-            ]
-
-            // Bus 22 load: 0 MW, 0 Mvar
-            component "core/Constant Impedance Load" "Constant Impedance Load12" {
-                SAB = "1.0"
-                SAn = "1.0"
-                SBC = "1.0"
-                SBn = "1.0"
-                SCA = "1.0"
-                SCn = "1.0"
-                VAn = "345000/np.sqrt(3)"
-                VBn = "345000/np.sqrt(3)"
-                VCn = "345000/np.sqrt(3)"
-            }
-            [
-                position = 11504, 5632
-                rotation = down
-                size = 184, 152
-            ]
-
-            component "core/Three-phase Meter" "Bus 24" {
-                Ts = "replaced_by_execution_rate"
-            }
-            [
-                position = 10576, 6104
-                rotation = right
-                size = 56, 240
-            ]
-
-            // Bus 24 load: 308.6 MW, -92.2 Mvar -> S = 322.06 MVA (leading)
-            component "core/Constant Impedance Load" "Constant Impedance Load13" {
-                pf_mode_3ph = "Leading"
-                pf_3ph = "0.9582"
-                pf_modeA = "Leading"
-                pfA = "0.9582"
-                pf_modeB = "Leading"
-                pfB = "0.9582"
-                pf_modeC = "Leading"
-                pfC = "0.9582"
-                SAB = "322.06e6/3"
-                SAn = "322.06e6/3"
-                SBC = "322.06e6/3"
-                SBn = "322.06e6/3"
-                SCA = "322.06e6/3"
-                SCn = "322.06e6/3"
-                VAn = "345000/np.sqrt(3)"
-                VBn = "345000/np.sqrt(3)"
-                VCn = "345000/np.sqrt(3)"
-            }
-            [
-                position = 10372, 5864
-                rotation = down
-                size = 184, 152
-            ]
-
-            // Bus 21 load: 274.0 MW, 115.0 Mvar -> S = 297.19 MVA (lagging)
-            component "core/Constant Impedance Load" "Constant Impedance Load14" {
-                pf_mode_3ph = "Lagging"
-                pf_3ph = "0.9220"
-                pf_modeA = "Lagging"
-                pfA = "0.9220"
-                pf_modeB = "Lagging"
-                pfB = "0.9220"
-                pf_modeC = "Lagging"
-                pfC = "0.9220"
-                SAB = "297.19e6/3"
-                SAn = "297.19e6/3"
-                SBC = "297.19e6/3"
-                SBn = "297.19e6/3"
-                SCA = "297.19e6/3"
-                SCn = "297.19e6/3"
-                VAn = "345000/np.sqrt(3)"
-                VBn = "345000/np.sqrt(3)"
-                VCn = "345000/np.sqrt(3)"
-            }
-            [
-                position = 11408, 4856
-                rotation = down
-                size = 184, 152
-            ]
-
-            // Bus 16 load: 329.0 MW, 32.3 Mvar -> S = 330.58 MVA (lagging)
-            component "core/Constant Impedance Load" CIL16 {
-                pf_mode_3ph = "Lagging"
-                pf_3ph = "0.9952"
-                pf_modeA = "Lagging"
-                pfA = "0.9952"
-                pf_modeB = "Lagging"
-                pfB = "0.9952"
-                pf_modeC = "Lagging"
-                pfC = "0.9952"
-                SAB = "330.58e6/3"
-                SAn = "330.58e6/3"
-                SBC = "330.58e6/3"
-                SBn = "330.58e6/3"
-                SCA = "330.58e6/3"
-                SCn = "330.58e6/3"
-                VAn = "345000/np.sqrt(3)"
-                VBn = "345000/np.sqrt(3)"
-                VCn = "345000/np.sqrt(3)"
-            }
-            [
-                position = 10768, 4316
-                rotation = down
-                size = 184, 152
-            ]
-
-            // Bus 17 load: 0 MW, 0 Mvar
-            component "core/Constant Impedance Load" "Constant Impedance Load16" {
-                SAB = "1.0"
-                SAn = "1.0"
-                SBC = "1.0"
-                SBn = "1.0"
-                SCA = "1.0"
-                SCn = "1.0"
-                VAn = "345000/np.sqrt(3)"
-                VBn = "345000/np.sqrt(3)"
-                VCn = "345000/np.sqrt(3)"
-            }
-            [
-                position = 9540, 3832
-                rotation = down
-                size = 184, 152
-            ]
-
-// ================= BUSES 28, 26, 29, 27 =================
-            component "core/Three-phase Meter" "Bus 28" {
-                Ts = "replaced_by_execution_rate"
-            }
-            [
-                position = 8352, 1888
-                rotation = right
-                size = 56, 240
-            ]
-
-            // Bus 28 load: 206.0 MW, 27.6 Mvar -> S = 207.84 MVA (lagging)
-            component "core/Constant Impedance Load" "Constant Impedance Load17" {
-                pf_mode_3ph = "Lagging"
-                pf_3ph = "0.9911"
-                pf_modeA = "Lagging"
-                pfA = "0.9911"
-                pf_modeB = "Lagging"
-                pfB = "0.9911"
-                pf_modeC = "Lagging"
-                pfC = "0.9911"
-                SAB = "207.84e6/3"
-                SAn = "207.84e6/3"
-                SBC = "207.84e6/3"
-                SBn = "207.84e6/3"
-                SCA = "207.84e6/3"
-                SCn = "207.84e6/3"
-                VAn = "345000/np.sqrt(3)"
-                VBn = "345000/np.sqrt(3)"
-                VCn = "345000/np.sqrt(3)"
-            }
-            [
-                position = 8344, 1660
-                rotation = down
-                size = 184, 152
-            ]
-
-            component "core/Three-phase Meter" "Bus 26" {
-                Ts = "replaced_by_execution_rate"
-            }
-            [
-                position = 7640, 1888
-                rotation = right
-                size = 56, 240
-            ]
-
-            // Bus 26 load: 139.0 MW, 17.0 Mvar -> S = 140.04 MVA (lagging)
-            component "core/Constant Impedance Load" "Constant Impedance Load18" {
-                pf_mode_3ph = "Lagging"
-                pf_3ph = "0.9926"
-                pf_modeA = "Lagging"
-                pfA = "0.9926"
-                pf_modeB = "Lagging"
-                pfB = "0.9926"
-                pf_modeC = "Lagging"
-                pfC = "0.9926"
-                SAB = "140.04e6/3"
-                SAn = "140.04e6/3"
-                SBC = "140.04e6/3"
-                SBn = "140.04e6/3"
-                SCA = "140.04e6/3"
-                SCn = "140.04e6/3"
-                VAn = "345000/np.sqrt(3)"
-                VBn = "345000/np.sqrt(3)"
-                VCn = "345000/np.sqrt(3)"
-            }
-            [
-                position = 7632, 1660
-                rotation = down
-                size = 184, 152
-            ]
-
-            component "core/Three-phase Meter" "Bus 29" {
-                Ts = "replaced_by_execution_rate"
-            }
-            [
-                position = 9128, 1892
-                rotation = right
-                size = 56, 240
-            ]
-
-            // Bus 29 load: 283.5 MW, 26.9 Mvar -> S = 284.77 MVA (lagging)
-            component "core/Constant Impedance Load" "Constant Impedance Load19" {
-                pf_mode_3ph = "Lagging"
-                pf_3ph = "0.9955"
-                pf_modeA = "Lagging"
-                pfA = "0.9955"
-                pf_modeB = "Lagging"
-                pfB = "0.9955"
-                pf_modeC = "Lagging"
-                pfC = "0.9955"
-                SAB = "284.77e6/3"
-                SAn = "284.77e6/3"
-                SBC = "284.77e6/3"
-                SBn = "284.77e6/3"
-                SCA = "284.77e6/3"
-                SCn = "284.77e6/3"
-                VAn = "345000/np.sqrt(3)"
-                VBn = "345000/np.sqrt(3)"
-                VCn = "345000/np.sqrt(3)"
-            }
-            [
-                position = 9120, 1664
-                rotation = down
-                size = 184, 152
-            ]
-
-            component "core/Three-phase Meter" "Bus 27" {
-                Ts = "replaced_by_execution_rate"
-            }
-            [
-                position = 10020, 3484
-                rotation = right
-                size = 56, 240
-            ]
-
-            // Bus 27 load: 281.0 MW, 75.5 Mvar -> S = 290.97 MVA (lagging)
-            component "core/Constant Impedance Load" "Constant Impedance Load20" {
-                pf_mode_3ph = "Lagging"
-                pf_3ph = "0.9657"
-                pf_modeA = "Lagging"
-                pfA = "0.9657"
-                pf_modeB = "Lagging"
-                pfB = "0.9657"
-                pf_modeC = "Lagging"
-                pfC = "0.9657"
-                SAB = "290.97e6/3"
-                SAn = "290.97e6/3"
-                SBC = "290.97e6/3"
-                SBn = "290.97e6/3"
-                SCA = "290.97e6/3"
-                SCn = "290.97e6/3"
-                VAn = "345000/np.sqrt(3)"
-                VBn = "345000/np.sqrt(3)"
-                VCn = "345000/np.sqrt(3)"
-            }
-            [
-                position = 10028, 3308
-                rotation = down
-                size = 184, 152
-            ]
-
-            // Line 26-27: R=0.0014 pu, X=0.0147 pu, B=0.2396 pu
-            component "core/Transmission Line" "Transmission Line25" {
-                model_def = "RLC"
-                Length_metric = "1.0"
-                Frequency = "60.0"
-                R_sequence_metric = "[[4.166, 0, 0],[0, 1.666, 0], [0, 0, 1.666]]"
-                L_sequence_metric = "[[0.1160, 0, 0],[0, 0.0464, 0], [0, 0, 0.0464]]"
-                C_sequence_metric = "[[2.67e-7, 0, 0],[0, 5.34e-7, 0], [0, 0, 5.34e-7]]"
-            }
-            [
-                position = 10044, 3060
-                rotation = right
-            ]
-
-            // Line 26-28: R=0.0043 pu, X=0.0474 pu, B=0.7802 pu
-            component "core/Transmission Line" TL-28-26 {
-                model_def = "RLC"
-                Length_metric = "1.0"
-                Frequency = "60.0"
-                R_sequence_metric = "[[12.795, 0, 0],[0, 5.118, 0], [0, 0, 5.118]]"
-                L_sequence_metric = "[[0.3740, 0, 0],[0, 0.1496, 0], [0, 0, 0.1496]]"
-                C_sequence_metric = "[[8.69e-7, 0, 0],[0, 1.739e-6, 0], [0, 0, 1.739e-6]]"
-            }
-            [
-                position = 8016, 1976
-            ]
-
-            // Line 28-29: R=0.0014 pu, X=0.0151 pu, B=0.2490 pu
-            component "core/Transmission Line" "Transmission Line27" {
-                model_def = "RLC"
-                Length_metric = "1.0"
-                Frequency = "60.0"
-                R_sequence_metric = "[[4.166, 0, 0],[0, 1.666, 0], [0, 0, 1.666]]"
-                L_sequence_metric = "[[0.1191, 0, 0],[0, 0.0477, 0], [0, 0, 0.0477]]"
-                C_sequence_metric = "[[2.77e-7, 0, 0],[0, 5.55e-7, 0], [0, 0, 5.55e-7]]"
-            }
-            [
-                position = 8780, 1988
-            ]
-
-            // ================= BUSES 1, 2, 25 =================
-            component "core/Three-phase Meter" "Bus 1" {
-                Ts = "replaced_by_execution_rate"
-            }
-            [
-                position = 2300, 3612
-                rotation = right
-                size = 56, 240
-            ]
-
-            // Bus 1 load: 0 MW, 0 Mvar
-            component "core/Constant Impedance Load" "Constant Impedance Load21" {
-                SAB = "1.0"
-                SAn = "1.0"
-                SBC = "1.0"
-                SBn = "1.0"
-                SCA = "1.0"
-                SCn = "1.0"
-                VAn = "345000/np.sqrt(3)"
-                VBn = "345000/np.sqrt(3)"
-                VCn = "345000/np.sqrt(3)"
-            }
-            [
-                position = 2292, 3384
-                rotation = down
-                size = 184, 152
-            ]
-
-            // Line 1-2: R=0.0035 pu, X=0.0411 pu, B=0.6987 pu
-            component "core/Transmission Line" "Transmission Line28" {
-                model_def = "RLC"
-                Length_metric = "1.0"
-                Frequency = "60.0"
-                R_sequence_metric = "[[10.415, 0, 0],[0, 4.166, 0], [0, 0, 4.166]]"
-                L_sequence_metric = "[[0.3243, 0, 0],[0, 0.1297, 0], [0, 0, 0.1297]]"
-                C_sequence_metric = "[[7.78e-7, 0, 0],[0, 1.557e-6, 0], [0, 0, 1.557e-6]]"
-            }
-            [
-                position = 2828, 3380
-                rotation = right
-            ]
-
-            component "core/Three-phase Meter" "Bus 2" {
-                Ts = "replaced_by_execution_rate"
-            }
-            [
-                position = 3324, 3120
-                rotation = right
-                size = 56, 240
-            ]
-
-            // Bus 2 load: 0 MW, 0 Mvar
-            component "core/Constant Impedance Load" CIL2 {
-                SAB = "1.0"
-                SAn = "1.0"
-                SBC = "1.0"
-                SBn = "1.0"
-                SCA = "1.0"
-                SCn = "1.0"
-                VAn = "345000/np.sqrt(3)"
-                VBn = "345000/np.sqrt(3)"
-                VCn = "345000/np.sqrt(3)"
-            }
-            [
-                position = 3320, 2936
-                rotation = down
-                size = 184, 152
-            ]
-
-            // Line 2-25: R=0.0070 pu, X=0.0086 pu, B=0.1460 pu
-            component "core/Transmission Line" TL-2-25 {
-                model_def = "RLC"
-                Length_metric = "1.0"
-                Frequency = "60.0"
-                R_sequence_metric = "[[20.829, 0, 0],[0, 8.332, 0], [0, 0, 8.332]]"
-                L_sequence_metric = "[[0.0679, 0, 0],[0, 0.0271, 0], [0, 0, 0.0271]]"
-                C_sequence_metric = "[[1.63e-7, 0, 0],[0, 3.25e-7, 0], [0, 0, 3.25e-7]]"
-            }
-            [
-                position = 3772, 2952
-                rotation = right
-            ]
-
-            component "core/Three-phase Meter" "Bus 25" {
-                Ts = "replaced_by_execution_rate"
-            }
-            [
-                position = 5356, 2492
-                rotation = right
-                size = 56, 240
-            ]
-
-            // Bus 25 load: 224.0 MW, 47.2 Mvar -> S = 228.92 MVA (lagging)
-            component "core/Constant Impedance Load" "Constant Impedance Load23" {
-                pf_mode_3ph = "Lagging"
-                pf_3ph = "0.9785"
-                pf_modeA = "Lagging"
-                pfA = "0.9785"
-                pf_modeB = "Lagging"
-                pfB = "0.9785"
-                pf_modeC = "Lagging"
-                pfC = "0.9785"
-                SAB = "228.92e6/3"
-                SAn = "228.92e6/3"
-                SBC = "228.92e6/3"
-                SBn = "228.92e6/3"
-                SCA = "228.92e6/3"
-                SCn = "228.92e6/3"
-                VAn = "345000/np.sqrt(3)"
-                VBn = "345000/np.sqrt(3)"
-                VCn = "345000/np.sqrt(3)"
-            }
-            [
-                position = 5352, 2308
-                rotation = down
-                size = 184, 152
-            ]
-
-            component "core/Transmission Line" "Transmission Line30" {
-                model_def = "RLC"
-                Length_metric = "1.0"
-                Frequency = "60.0"
-                R_sequence_metric = "[[0.05, 0, 0],[0, 0.01, 0], [0, 0, 0.01]]"
-                L_sequence_metric = "[[5e-5, 0, 0],[0, 1e-5, 0], [0, 0, 1e-5]]"
-                C_sequence_metric = "[[1e-9, 0, 0],[0, 1e-9, 0], [0, 0, 1e-9]]"
-            }
-            [
-                position = 4676, 2088
-                rotation = right
-            ]
-
-            component "core/Transmission Line" "Transmission Line31" {
-                model_def = "RLC"
-                Length_metric = "1.0"
-                Frequency = "60.0"
-                R_sequence_metric = "[[0.05, 0, 0],[0, 0.01, 0], [0, 0, 0.01]]"
-                L_sequence_metric = "[[5e-5, 0, 0],[0, 1e-5, 0], [0, 0, 1e-5]]"
-                C_sequence_metric = "[[1e-9, 0, 0],[0, 1e-9, 0], [0, 0, 1e-9]]"
-            }
-            [
-                position = 6104, 1856
-                rotation = left
-            ]
-
-            // Line 25-26: R=0.0032 pu, X=0.0323 pu, B=0.5130 pu
-            component "core/Transmission Line" "Transmission Line32" {
-                model_def = "RLC"
-                Length_metric = "1.0"
-                Frequency = "60.0"
-                R_sequence
+        component "core/Transmission Line" "Transmission Line4" {
+        }
+        [
+            position = 9960, 9904
+            rotation = right
+        ]
+
+        component "core/Three-phase Meter" "Bus 32" {
+            Ts = "replaced_by_execution_rate"
+        }
+        [
+            position = 9980, 10364
+            rotation = right
+            size = 56, 240
+        ]
+
+        component "core/Three Phase Two Winding Transformer" Tr_32_10 {
+            Psc1 = "1"
+            Sn = "750e6"
+            V1 = "18000"
+            V2 = "345000"
+            f = "60"
+            usc1 = "2"
+        }
+        [
+            position = 9968, 9664
+            rotation = left
+        ]
+
+        component "core/Transmission Line" "Transmission Line5" {
+        }
+        [
+            position = 10692, 9892
+            rotation = right
+        ]
+
+        component "core/Three-phase Meter" "Bus 34" {
+            Ts = "replaced_by_execution_rate"
+        }
+        [
+            position = 10712, 10352
+            rotation = right
+            size = 56, 240
+        ]
+
+        component "core/Three Phase Two Winding Transformer" Tr_20_34 {
+            Psc1 = "1"
+            Sn = "750e6"
+            V1 = "18000"
+            V2 = "345000"
+            f = "60"
+            usc1 = "1.8"
+        }
+        [
+            position = 10700, 9648
+            rotation = left
+        ]
+
+        component "core/Transmission Line" "Transmission Line6" {
+        }
+        [
+            position = 11392, 9892
+            rotation = right
+        ]
+
+        component "core/Three-phase Meter" "Bus 33" {
+            Ts = "replaced_by_execution_rate"
+        }
+        [
+            position = 11412, 10352
+            rotation = right
+            size = 56, 240
+        ]
+
+        component "core/Three Phase Two Winding Transformer" Tr_19_33 {
+            Psc1 = "1"
+            Sn = "750e6"
+            V1 = "18000"
+            V2 = "345000"
+            f = "60"
+            usc1 = "1"
+        }
+        [
+            position = 11400, 9648
+            rotation = left
+        ]
+
+        component "core/Transmission Line" "Transmission Line7" {
+        }
+        [
+            position = 12144, 9900
+            rotation = right
+        ]
+
+        component "core/Three-phase Meter" "Bus 36" {
+            Ts = "replaced_by_execution_rate"
+        }
+        [
+            position = 12180, 10388
+            rotation = right
+            size = 56, 240
+        ]
+
+        component "core/Three Phase Two Winding Transformer" Tr_23_36 {
+            Psc1 = "1"
+            Sn = "750e6"
+            V1 = "18000"
+            V2 = "345000"
+            f = "60"
+            usc1 = "1"
+        }
+        [
+            position = 12152, 9656
+            rotation = left
+        ]
+
+        component "core/Three-phase Meter" "Bus 31" {
+            Ts = "replaced_by_execution_rate"
+        }
+        [
+            position = 7276, 11232
+            rotation = right
+            size = 56, 240
+        ]
+
+        component "core/Constant Impedance Load" CL_31 {
+            SAB = "1000000.0/3"
+            SAn = "1000000.0/3"
+            SBC = "1000000.0/3"
+            SBn = "1000000.0/3"
+            SCA = "1000000.0/3"
+            SCn = "1000000.0/3"
+            VAn = "480/np.sqrt(3)"
+            VBn = "480/np.sqrt(3)"
+            VCn = "480/np.sqrt(3)"
+        }
+        [
+            position = 7536, 10996
+            rotation = down
+            size = 184, 152
+        ]
+
+        component "core/Three-phase Meter" "Bus 35" {
+            Ts = "replaced_by_execution_rate"
+        }
+        [
+            position = 13696, 7748
+            size = 56, 240
+        ]
+
+        component "core/Three Phase Two Winding Transformer" Tr6 {
+            Psc1 = "1"
+            Sn = "750e6"
+            V1 = "18000"
+            V2 = "345000"
+            f = "60"
+            usc1 = "1"
+        }
+        [
+            position = 12980, 7760
+            rotation = down
+        ]
+
+        component "core/Three-phase Meter" "BUS 38" {
+            Ts = "replaced_by_execution_rate"
+        }
+        [
+            position = 13992, 4928
+            rotation = right
+            size = 56, 240
+        ]
+
+        component "core/Three Phase Two Winding Transformer" Tr_29_38 {
+            Psc1 = "1"
+            Sn = "750e6"
+            V1 = "18000"
+            V2 = "345000"
+            f = "60"
+            usc1 = "1"
+        }
+        [
+            position = 13504, 3908
+            rotation = left
+        ]
+
+        component "core/Three-phase Meter" "Bus 37" {
+            Ts = "replaced_by_execution_rate"
+        }
+        [
+            position = 7384, 3240
+            rotation = left
+            size = 56, 240
+        ]
+
+        component "core/Three-phase Meter" "Bus 30" {
+            Ts = "replaced_by_execution_rate"
+        }
+        [
+            position = 5972, 3224
+            rotation = left
+            size = 56, 240
+        ]
+
+        component "core/Three Phase Two Winding Transformer" Tr_2_30 {
+            Psc1 = "1"
+            Sn = "750e6"
+            V1 = "16500"
+            V2 = "345000"
+            f = "60"
+            usc1 = "1"
+        }
+        [
+            position = 4640, 5088
+            rotation = right
+        ]
+
+        component "core/Transmission Line" "Transmission Line13" {
+        }
+        [
+            position = 2984, 6296
+            rotation = right
+        ]
+
+        component "core/Three-phase Meter" "Bus 39" {
+            Ts = "replaced_by_execution_rate"
+        }
+        [
+            position = 3188, 7200
+            rotation = right
+            size = 56, 240
+        ]
+
+        component "core/Three-phase Meter" "Bus 23" {
+            Ts = "replaced_by_execution_rate"
+        }
+        [
+            position = 12140, 9244
+            rotation = right
+            size = 56, 240
+        ]
+
+        component "core/Three-phase Meter" "Bus 20" {
+            Ts = "replaced_by_execution_rate"
+        }
+        [
+            position = 10668, 9168
+            rotation = right
+            size = 56, 240
+        ]
+
+        component "core/Three Phase Two Winding Transformer" Tr10 {
+            Sn = "750e6"
+            V1 = "345000"
+            V2 = "3450000"
+            f = "60"
+        }
+        [
+            position = 10680, 9016
+            rotation = left
+        ]
+
+        component "core/Three-phase Meter" "BUS 19 (Three-phase Meter4)6" {
+            Ts = "replaced_by_execution_rate"
+        }
+        [
+            position = 10984, 8836
+            rotation = right
+            size = 56, 240
+        ]
+
+        component "core/Transmission Line" "Transmission Line14" {
+        }
+        [
+            position = 12144, 9444
+            rotation = right
+        ]
+
+        component "core/Transmission Line" "Transmission Line15" {
+        }
+        [
+            position = 11400, 9396
+            rotation = right
+        ]
+
+        component "core/Transmission Line" "Transmission Line16" {
+        }
+        [
+            position = 10692, 9428
+            rotation = right
+        ]
+
+        component "core/Transmission Line" "Transmission Line17" {
+        }
+        [
+            position = 11880, 8664
+            rotation = right
+        ]
+
+        component "core/Three-phase Meter" "Bus 22" {
+            Ts = "replaced_by_execution_rate"
+        }
+        [
+            position = 12504, 8020
+            rotation = right
+            size = 56, 240
+        ]
+
+        component "core/Transmission Line" "Transmission Line 22-23" {
+        }
+        [
+            position = 12524, 8296
+            rotation = right
+        ]
+
+        component "core/Three-phase Meter" "Bus 21" {
+            Ts = "replaced_by_execution_rate"
+        }
+        [
+            position = 12452, 7364
+            rotation = right
+            size = 56, 240
+        ]
+
+        component "core/Three-phase Meter" "Bus 16" {
+            Ts = "replaced_by_execution_rate"
+        }
+        [
+            position = 11812, 6864
+            rotation = right
+            size = 56, 240
+        ]
+
+        component "core/Transmission Line" "Transmission Line19" {
+        }
+        [
+            position = 12444, 7116
+            rotation = right
+        ]
+
+        component "core/Transmission Line" "Transmission Line20" {
+        }
+        [
+            position = 12460, 7628
+            rotation = right
+        ]
+
+        component "core/Transmission Line" "Transmission Line21" {
+        }
+        [
+            position = 11612, 7960
+            rotation = right
+        ]
+
+        component "core/Transmission Line" TL_16_19 {
+            C_metric = "[[7.404821349852491e-06, 0.0, 0.0], [0.0, 7.404821349852491e-06, 0.0], [0.0, 0.0, 7.404821349852491e-06]]"
+            L_metric = "[[3.5205570771124414e-06, 0.0, 0.0], [0.0, 3.5205570771124414e-06, 0.0], [0.0, 0.0, 3.5205570771124414e-06]]"
+            Length_metric = "40.0"
+            R_metric = "[[0.00010890000000000002, 0.0, 0.0], [0.0, 0.00010890000000000002, 0.0], [0.0, 0.0, 0.00010890000000000002]]"
+            model = "PI"
+            model_def = "RLC"
+            unit_sys = "metric"
+        }
+        [
+            position = 10924, 7376
+            rotation = right
+        ]
+
+        component "core/Three-phase Meter" "Bus 17" {
+            Ts = "replaced_by_execution_rate"
+        }
+        [
+            position = 11000, 6420
+            size = 56, 240
+        ]
+
+        component "core/Transmission Line" TL_16_17 {
+            C_metric = "[[3.2688388985204096e-06, 0.0, 0.0], [0.0, 3.2688388985204096e-06, 0.0], [0.0, 0.0, 3.2688388985204096e-06]]"
+            L_metric = "[[1.6068183582718323e-06, 0.0, 0.0], [0.0, 1.6068183582718323e-06, 0.0], [0.0, 0.0, 1.6068183582718323e-06]]"
+            Length_metric = "40.0"
+            R_metric = "[[4.764375e-05, 0.0, 0.0], [0.0, 4.764375e-05, 0.0], [0.0, 0.0, 4.764375e-05]]"
+            model = "PI"
+            model_def = "RLC"
+            unit_sys = "metric"
+        }
+        [
+            position = 11780, 6576
+            rotation = right
+        ]
+
+        component "core/Transmission Line" TL_17_27 {
+            C_metric = "[[7.833521533265004e-06, 0.0, 0.0], [0.0, 7.833521533265004e-06, 0.0], [0.0, 0.0, 7.833521533265004e-06]]"
+            L_metric = "[[3.1233660222587303e-06, 0.0, 0.0], [0.0, 3.1233660222587303e-06, 0.0], [0.0, 0.0, 3.1233660222587303e-06]]"
+            Length_metric = "40.0"
+            R_metric = "[[8.848125e-05, 0.0, 0.0], [0.0, 8.848125e-05, 0.0], [0.0, 0.0, 8.848125e-05]]"
+            model = "PI"
+            model_def = "RLC"
+            unit_sys = "metric"
+        }
+        [
+            position = 11332, 6096
+            rotation = right
+        ]
+
+        component "core/Three-phase Meter" "Bus 24" {
+            Ts = "replaced_by_execution_rate"
+        }
+        [
+            position = 11856, 8460
+            rotation = right
+            size = 56, 240
+        ]
+
+        component "core/Constant Impedance Load" CL_24 {
+            SAB = "1000000.0/3"
+            SAn = "1000000.0/3"
+            SBC = "1000000.0/3"
+            SBn = "1000000.0/3"
+            SCA = "1000000.0/3"
+            SCn = "1000000.0/3"
+            VAn = "480/np.sqrt(3)"
+            VBn = "480/np.sqrt(3)"
+            VCn = "480/np.sqrt(3)"
+        }
+        [
+            position = 11652, 8220
+            rotation = down
+            size = 184, 152
+        ]
+
+        component "core/Constant Impedance Load" CL_21 {
+            SAB = "1000000.0/3"
+            SAn = "1000000.0/3"
+            SBC = "1000000.0/3"
+            SBn = "1000000.0/3"
+            SCA = "1000000.0/3"
+            SCn = "1000000.0/3"
+            VAn = "480/np.sqrt(3)"
+            VBn = "480/np.sqrt(3)"
+            VCn = "480/np.sqrt(3)"
+        }
+        [
+            position = 12688, 7212
+            rotation = down
+            size = 184, 152
+        ]
+
+        component "core/Constant Impedance Load" CL_16 {
+            SAB = "1000000.0/3"
+            SAn = "1000000.0/3"
+            SBC = "1000000.0/3"
+            SBn = "1000000.0/3"
+            SCA = "1000000.0/3"
+            SCn = "1000000.0/3"
+            VAn = "480/np.sqrt(3)"
+            VBn = "480/np.sqrt(3)"
+            VCn = "480/np.sqrt(3)"
+        }
+        [
+            position = 12048, 6672
+            rotation = down
+            size = 184, 152
+        ]
+
+        component "core/Three-phase Meter" "Bus 28" {
+            Ts = "replaced_by_execution_rate"
+        }
+        [
+            position = 9632, 4244
+            rotation = right
+            size = 56, 240
+        ]
+
+        component "core/Constant Impedance Load" CL_28 {
+            SAB = "1000000.0/3"
+            SAn = "1000000.0/3"
+            SBC = "1000000.0/3"
+            SBn = "1000000.0/3"
+            SCA = "1000000.0/3"
+            SCn = "1000000.0/3"
+            VAn = "480/np.sqrt(3)"
+            VBn = "480/np.sqrt(3)"
+            VCn = "480/np.sqrt(3)"
+        }
+        [
+            position = 9624, 4016
+            rotation = down
+            size = 184, 152
+        ]
+
+        component "core/Three-phase Meter" "Bus 26" {
+            Ts = "replaced_by_execution_rate"
+        }
+        [
+            position = 8920, 4244
+            rotation = right
+            size = 56, 240
+        ]
+
+        component "core/Constant Impedance Load" CL_26 {
+            SAB = "1000000.0/3"
+            SAn = "1000000.0/3"
+            SBC = "1000000.0/3"
+            SBn = "1000000.0/3"
+            SCA = "1000000.0/3"
+            SCn = "1000000.0/3"
+            VAn = "480/np.sqrt(3)"
+            VBn = "480/np.sqrt(3)"
+            VCn = "480/np.sqrt(3)"
+        }
+        [
+            position = 8912, 4016
+            rotation = down
+            size = 184, 152
+        ]
+
+        component "core/Three-phase Meter" "Bus 29" {
+            Ts = "replaced_by_execution_rate"
+        }
+        [
+            position = 10408, 4248
+            rotation = right
+            size = 56, 240
+        ]
+
+        component "core/Constant Impedance Load" CL_29 {
+            SAB = "1000000.0/3"
+            SAn = "1000000.0/3"
+            SBC = "1000000.0/3"
+            SBn = "1000000.0/3"
+            SCA = "1000000.0/3"
+            SCn = "1000000.0/3"
+            VAn = "480/np.sqrt(3)"
+            VBn = "480/np.sqrt(3)"
+            VCn = "480/np.sqrt(3)"
+        }
+        [
+            position = 10400, 4020
+            rotation = down
+            size = 184, 152
+        ]
+
+        component "core/Three-phase Meter" "Bus 27" {
+            Ts = "replaced_by_execution_rate"
+        }
+        [
+            position = 11300, 5840
+            rotation = right
+            size = 56, 240
+        ]
+
+        component "core/Constant Impedance Load" CL_27 {
+            SAB = "1000000.0/3"
+            SAn = "1000000.0/3"
+            SBC = "1000000.0/3"
+            SBn = "1000000.0/3"
+            SCA = "1000000.0/3"
+            SCn = "1000000.0/3"
+            VAn = "480/np.sqrt(3)"
+            VBn = "480/np.sqrt(3)"
+            VCn = "480/np.sqrt(3)"
+        }
+        [
+            position = 11308, 5664
+            rotation = down
+            size = 184, 152
+        ]
+
+        component "core/Transmission Line" TL_26_27 {
+            C_metric = "[[5.836168406002162e-06, 0.0, 0.0], [0.0, 5.836168406002162e-06, 0.0], [0.0, 0.0, 5.836168406002162e-06]]"
+            L_metric = "[[2.653958411977071e-06, 0.0, 0.0], [0.0, 2.653958411977071e-06, 0.0], [0.0, 0.0, 2.653958411977071e-06]]"
+            Length_metric = "40.0"
+            R_metric = "[[9.52875e-05, 0.0, 0.0], [0.0, 9.52875e-05, 0.0], [0.0, 0.0, 9.52875e-05]]"
+            model = "PI"
+            model_def = "RLC"
+            unit_sys = "metric"
+        }
+        [
+            position = 11324, 5416
+            rotation = right
+        ]
+
+        component "core/Transmission Line" TL_26_28 {
+            C_metric = "[[1.9004084266956954e-05, 0.0, 0.0], [0.0, 1.9004084266956954e-05, 0.0], [0.0, 0.0, 1.9004084266956954e-05]]"
+            L_metric = "[[8.557661818211782e-06, 0.0, 0.0], [0.0, 8.557661818211782e-06, 0.0], [0.0, 0.0, 8.557661818211782e-06]]"
+            Length_metric = "40.0"
+            R_metric = "[[0.00029266875, 0.0, 0.0], [0.0, 0.00029266875, 0.0], [0.0, 0.0, 0.00029266875]]"
+            model = "PI"
+            model_def = "RLC"
+            unit_sys = "metric"
+        }
+        [
+            position = 9296, 4332
+        ]
+
+        component "core/Transmission Line" TL_28_29 {
+            C_metric = "[[6.06513327668839e-06, 0.0, 0.0], [0.0, 6.06513327668839e-06, 0.0], [0.0, 0.0, 6.06513327668839e-06]]"
+            L_metric = "[[2.7261749674050187e-06, 0.0, 0.0], [0.0, 2.7261749674050187e-06, 0.0], [0.0, 0.0, 2.7261749674050187e-06]]"
+            Length_metric = "40.0"
+            R_metric = "[[9.52875e-05, 0.0, 0.0], [0.0, 9.52875e-05, 0.0], [0.0, 0.0, 9.52875e-05]]"
+            model = "PI"
+            model_def = "RLC"
+            unit_sys = "metric"
+        }
+        [
+            position = 10060, 4344
+        ]
+
+        component "core/Three-phase Meter" "Bus 1" {
+            Ts = "replaced_by_execution_rate"
+        }
+        [
+            position = 3580, 5968
+            rotation = right
+            size = 56, 240
+        ]
+
+        component "core/Transmission Line" "Transmission Line28" {
+        }
+        [
+            position = 4108, 5736
+            rotation = right
+        ]
+
+        component "core/Three-phase Meter" "Bus 2" {
+            Ts = "replaced_by_execution_rate"
+        }
+        [
+            position = 4604, 5476
+            rotation = right
+            size = 56, 240
+        ]
+
+        component "core/Transmission Line" TL_2_25 {
+            C_metric = "[[3.5562628851265252e-06, 0.0, 0.0], [0.0, 3.5562628851265252e-06, 0.0], [0.0, 0.0, 3.5562628851265252e-06]]"
+            L_metric = "[[1.5526559417008716e-06, 0.0, 0.0], [0.0, 1.5526559417008716e-06, 0.0], [0.0, 0.0, 1.5526559417008716e-06]]"
+            Length_metric = "40.0"
+            R_metric = "[[0.00047643750000000003, 0.0, 0.0], [0.0, 0.00047643750000000003, 0.0], [0.0, 0.0, 0.00047643750000000003]]"
+            model = "PI"
+            model_def = "RLC"
+            unit_sys = "metric"
+        }
+        [
+            position = 5052, 5308
+            rotation = right
+        ]
+
+        component "core/Three-phase Meter" "Bus 25" {
+            Ts = "replaced_by_execution_rate"
+        }
+        [
+            position = 6636, 4848
+            rotation = right
+            size = 56, 240
+        ]
+
+        component "core/Constant Impedance Load" CL_25 {
+            SAB = "1000000.0/3"
+            SAn = "1000000.0/3"
+            SBC = "1000000.0/3"
+            SBn = "1000000.0/3"
+            SCA = "1000000.0/3"
+            SCn = "1000000.0/3"
+            VAn = "480/np.sqrt(3)"
+            VBn = "480/np.sqrt(3)"
+            VCn = "480/np.sqrt(3)"
+        }
+        [
+            position = 6632, 4664
+            rotation = down
+            size = 184, 152
+        ]
+
+        component "core/Transmission Line" TL_25_26 {
+            C_metric = "[[1.2495636027876081e-05, 0.0, 0.0], [0.0, 1.2495636027876081e-05, 0.0], [0.0, 0.0, 1.2495636027876081e-05]]"
+            L_metric = "[[5.831486850806762e-06, 0.0, 0.0], [0.0, 5.831486850806762e-06, 0.0], [0.0, 0.0, 5.831486850806762e-06]]"
+            Length_metric = "40.0"
+            R_metric = "[[0.00021780000000000004, 0.0, 0.0], [0.0, 0.00021780000000000004, 0.0], [0.0, 0.0, 0.00021780000000000004]]"
+            model = "PI"
+            model_def = "RLC"
+            unit_sys = "metric"
+        }
+        [
+            position = 8204, 4348
+        ]
+
+        component "core/Transmission Line" "Transmission Line33" {
+        }
+        [
+            position = 9968, 9368
+            rotation = right
+        ]
+
+        component "core/Three-phase Meter" "Bus 10" {
+            Ts = "replaced_by_execution_rate"
+        }
+        [
+            position = 9972, 9116
+            rotation = right
+            size = 56, 240
+        ]
+
+        component "core/Transmission Line" TL_10_13 {
+            C_metric = "[[1.775695646066601e-06, 0.0, 0.0], [0.0, 1.775695646066601e-06, 0.0], [0.0, 0.0, 1.775695646066601e-06]]"
+            L_metric = "[[7.763279708504358e-07, 0.0, 0.0], [0.0, 7.763279708504358e-07, 0.0], [0.0, 0.0, 7.763279708504358e-07]]"
+            Length_metric = "40.0"
+            R_metric = "[[2.7225000000000004e-05, 0.0, 0.0], [0.0, 2.7225000000000004e-05, 0.0], [0.0, 0.0, 2.7225000000000004e-05]]"
+            model = "PI"
+            model_def = "RLC"
+            unit_sys = "metric"
+        }
+        [
+            position = 10152, 8392
+            rotation = right
+        ]
+
+        component "core/Three-phase Meter" "Bus 13" {
+            Ts = "replaced_by_execution_rate"
+        }
+        [
+            position = 10240, 8016
+            rotation = down
+            size = 56, 240
+        ]
+
+        component "core/Three Phase Two Winding Transformer" Tr12-13 {
+            Sn = "750e6"
+            V1 = "345000"
+            V2 = "345000"
+            f = "60"
+        }
+        [
+            position = 9664, 8044
+        ]
+
+        component "core/Three-phase Meter" "Bus 12" {
+            Ts = "replaced_by_execution_rate"
+        }
+        [
+            position = 9164, 8076
+            rotation = right
+            size = 56, 240
+        ]
+
+        component "core/Transmission Line" TL_10_11 {
+            C_metric = "[[1.775695646066601e-06, 0.0, 0.0], [0.0, 1.775695646066601e-06, 0.0], [0.0, 0.0, 1.775695646066601e-06]]"
+            L_metric = "[[7.763279708504358e-07, 0.0, 0.0], [0.0, 7.763279708504358e-07, 0.0], [0.0, 0.0, 7.763279708504358e-07]]"
+            Length_metric = "40.0"
+            R_metric = "[[2.7225000000000004e-05, 0.0, 0.0], [0.0, 2.7225000000000004e-05, 0.0], [0.0, 0.0, 2.7225000000000004e-05]]"
+            model = "PI"
+            model_def = "RLC"
+            unit_sys = "metric"
+        }
+        [
+            position = 9312, 8868
+        ]
+
+        component "core/Three-phase Meter" "Bus 11" {
+            Ts = "replaced_by_execution_rate"
+        }
+        [
+            position = 9064, 8864
+            size = 56, 240
+        ]
+
+        component "core/Three Phase Two Winding Transformer" Tr12-11 {
+            Poc1 = "1"
+            Psc1 = "1"
+            Sn = "750e6"
+            V1 = "345000"
+            V2 = "345000"
+            f = "60.0"
+        }
+        [
+            position = 9172, 8288
+            rotation = left
+        ]
+
+        component "core/Constant Impedance Load" "Constant Impedance Load25" {
+            SAB = "1000000.0/3"
+            SAn = "1000000.0/3"
+            SBC = "1000000.0/3"
+            SBn = "1000000.0/3"
+            SCA = "1000000.0/3"
+            SCn = "1000000.0/3"
+            VAn = "480/np.sqrt(3)"
+            VBn = "480/np.sqrt(3)"
+            VCn = "480/np.sqrt(3)"
+        }
+        [
+            position = 8904, 8876
+            rotation = right
+            size = 184, 152
+        ]
+
+        component "core/Constant Impedance Load" CL_12 {
+            SAB = "1000000.0/3"
+            SAn = "1000000.0/3"
+            SBC = "1000000.0/3"
+            SBn = "1000000.0/3"
+            SCA = "1000000.0/3"
+            SCn = "1000000.0/3"
+            VAn = "480/np.sqrt(3)"
+            VBn = "480/np.sqrt(3)"
+            VCn = "480/np.sqrt(3)"
+        }
+        [
+            position = 9152, 7888
+            rotation = down
+            size = 184, 152
+        ]
+
+        component "core/Three-phase Meter" "Bus 14" {
+            Ts = "replaced_by_execution_rate"
+        }
+        [
+            position = 9992, 7460
+            rotation = right
+            size = 56, 240
+        ]
+
+        component "core/Transmission Line" TL_13_14 {
+            C_metric = "[[4.196877363748633e-06, 0.0, 0.0], [0.0, 4.196877363748633e-06, 0.0], [0.0, 0.0, 4.196877363748633e-06]]"
+            L_metric = "[[1.8234680245556748e-06, 0.0, 0.0], [0.0, 1.8234680245556748e-06, 0.0], [0.0, 0.0, 1.8234680245556748e-06]]"
+            Length_metric = "40.0"
+            R_metric = "[[6.125625e-05, 0.0, 0.0], [0.0, 6.125625e-05, 0.0], [0.0, 0.0, 6.125625e-05]]"
+            model = "PI"
+            model_def = "RLC"
+            unit_sys = "metric"
+        }
+        [
+            position = 9964, 7764
+            rotation = left
+        ]
+
+        component "core/Three-phase Meter" "Bus 15" {
+            Ts = "replaced_by_execution_rate"
+        }
+        [
+            position = 10492, 7020
+            rotation = right
+            size = 56, 240
+        ]
+
+        component "core/Constant Impedance Load" CL_15 {
+            SAB = "1000000.0/3"
+            SAn = "1000000.0/3"
+            SBC = "1000000.0/3"
+            SBn = "1000000.0/3"
+            SCA = "1000000.0/3"
+            SCn = "1000000.0/3"
+            VAn = "480/np.sqrt(3)"
+            VBn = "480/np.sqrt(3)"
+            VCn = "480/np.sqrt(3)"
+        }
+        [
+            position = 10484, 6848
+            rotation = down
+            size = 184, 152
+        ]
+
+        component "core/Transmission Line" TL_14_15 {
+            C_metric = "[[8.915015177782935e-06, 0.0, 0.0], [0.0, 8.915015177782935e-06, 0.0], [0.0, 0.0, 8.915015177782935e-06]]"
+            L_metric = "[[3.917748131966153e-06, 0.0, 0.0], [0.0, 3.917748131966153e-06, 0.0], [0.0, 0.0, 3.917748131966153e-06]]"
+            Length_metric = "40.0"
+            R_metric = "[[0.0001225125, 0.0, 0.0], [0.0, 0.0001225125, 0.0], [0.0, 0.0, 0.0001225125]]"
+            model = "PI"
+            model_def = "RLC"
+            unit_sys = "metric"
+        }
+        [
+            position = 10460, 7320
+            rotation = left
+        ]
+
+        component "core/Transmission Line" TL_15_16 {
+            C_metric = "[[4.1652120092920275e-06, 0.0, 0.0], [0.0, 4.1652120092920275e-06, 0.0], [0.0, 0.0, 4.1652120092920275e-06]]"
+            L_metric = "[[1.6970890525567667e-06, 0.0, 0.0], [0.0, 1.6970890525567667e-06, 0.0], [0.0, 0.0, 1.6970890525567667e-06]]"
+            Length_metric = "40.0"
+            R_metric = "[[6.125625e-05, 0.0, 0.0], [0.0, 6.125625e-05, 0.0], [0.0, 0.0, 6.125625e-05]]"
+            model = "PI"
+            model_def = "RLC"
+            unit_sys = "metric"
+        }
+        [
+            position = 10892, 7160
+        ]
+
+        component "core/Three-phase Meter" "Bus 4" {
+            Ts = "replaced_by_execution_rate"
+        }
+        [
+            position = 8064, 7248
+            rotation = right
+            size = 56, 240
+        ]
+
+        component "core/Constant Impedance Load" CL_4 {
+            SAB = "1000000.0/3"
+            SAn = "1000000.0/3"
+            SBC = "1000000.0/3"
+            SBn = "1000000.0/3"
+            SCA = "1000000.0/3"
+            SCn = "1000000.0/3"
+            VAn = "480/np.sqrt(3)"
+            VBn = "480/np.sqrt(3)"
+            VCn = "480/np.sqrt(3)"
+        }
+        [
+            position = 8060, 7076
+            rotation = down
+            size = 184, 152
+        ]
+
+        component "core/Transmission Line" TL_4_14 {
+            C_metric = "[[3.366270758386889e-06, 0.0, 0.0], [0.0, 3.366270758386889e-06, 0.0], [0.0, 0.0, 3.366270758386889e-06]]"
+            L_metric = "[[2.3289839125513072e-06, 0.0, 0.0], [0.0, 2.3289839125513072e-06, 0.0], [0.0, 0.0, 2.3289839125513072e-06]]"
+            Length_metric = "40.0"
+            R_metric = "[[5.445000000000001e-05, 0.0, 0.0], [0.0, 5.445000000000001e-05, 0.0], [0.0, 0.0, 5.445000000000001e-05]]"
+            model = "PI"
+            model_def = "RLC"
+            unit_sys = "metric"
+        }
+        [
+            position = 9040, 7328
+        ]
+
+        component "core/Three-phase Meter" "Bus 3" {
+            Ts = "replaced_by_execution_rate"
+        }
+        [
+            position = 7532, 6680
+            rotation = right
+            size = 56, 240
+        ]
+
+        component "core/Constant Impedance Load" CL_3 {
+            SAB = "1000000.0/3"
+            SAn = "1000000.0/3"
+            SBC = "1000000.0/3"
+            SBn = "1000000.0/3"
+            SCA = "1000000.0/3"
+            SCn = "1000000.0/3"
+            VAn = "480/np.sqrt(3)"
+            VBn = "480/np.sqrt(3)"
+            VCn = "480/np.sqrt(3)"
+        }
+        [
+            position = 7528, 6508
+            rotation = down
+            size = 184, 152
+        ]
+
+        component "core/Transmission Line" TL3-4 {
+        }
+        [
+            position = 7636, 6904
+        ]
+
+        component "core/Transmission Line" TL_2_3 {
+            C_metric = "[[6.264868589414674e-06, 0.0, 0.0], [0.0, 6.264868589414674e-06, 0.0], [0.0, 0.0, 6.264868589414674e-06]]"
+            L_metric = "[[2.7261749674050187e-06, 0.0, 0.0], [0.0, 2.7261749674050187e-06, 0.0], [0.0, 0.0, 2.7261749674050187e-06]]"
+            Length_metric = "40.0"
+            R_metric = "[[8.848125e-05, 0.0, 0.0], [0.0, 8.848125e-05, 0.0], [0.0, 0.0, 8.848125e-05]]"
+            model = "PI"
+            model_def = "RLC"
+            unit_sys = "metric"
+        }
+        [
+            position = 5656, 6128
+        ]
+
+        component "core/Three-phase Meter" "Bus 18" {
+            Ts = "replaced_by_execution_rate"
+        }
+        [
+            position = 9208, 6316
+            rotation = right
+            size = 56, 240
+        ]
+
+        component "core/Constant Impedance Load" CL_18 {
+            SAB = "1000000.0/3"
+            SAn = "1000000.0/3"
+            SBC = "1000000.0/3"
+            SBn = "1000000.0/3"
+            SCA = "1000000.0/3"
+            SCn = "1000000.0/3"
+            VAn = "480/np.sqrt(3)"
+            VBn = "480/np.sqrt(3)"
+            VCn = "480/np.sqrt(3)"
+        }
+        [
+            position = 9204, 6144
+            rotation = down
+            size = 184, 152
+        ]
+
+        component "core/Transmission Line" TL_17_18 {
+            C_metric = "[[3.212815579097183e-06, 0.0, 0.0], [0.0, 3.212815579097183e-06, 0.0], [0.0, 0.0, 3.212815579097183e-06]]"
+            L_metric = "[[1.4804393862729244e-06, 0.0, 0.0], [0.0, 1.4804393862729244e-06, 0.0], [0.0, 0.0, 1.4804393862729244e-06]]"
+            Length_metric = "40.0"
+            R_metric = "[[4.764375e-05, 0.0, 0.0], [0.0, 4.764375e-05, 0.0], [0.0, 0.0, 4.764375e-05]]"
+            model = "PI"
+            model_def = "RLC"
+            unit_sys = "metric"
+        }
+        [
+            position = 9420, 6460
+        ]
+
+        component "core/Transmission Line" TL3-6 {
+        }
+        [
+            position = 8440, 6368
+        ]
+
+        component "core/Transmission Line" TL7-8 {
+        }
+        [
+            position = 6996, 8876
+            rotation = right
+        ]
+
+        component "core/Three-phase Meter" Bus7 {
+            Ts = "replaced_by_execution_rate"
+        }
+        [
+            position = 7016, 9336
+            rotation = right
+            size = 56, 240
+        ]
+
+        component "core/Constant Impedance Load" CL_7 {
+            SAB = "1000000.0/3"
+            SAn = "1000000.0/3"
+            SBC = "1000000.0/3"
+            SBn = "1000000.0/3"
+            SCA = "1000000.0/3"
+            SCn = "1000000.0/3"
+            VAn = "480/np.sqrt(3)"
+            VBn = "480/np.sqrt(3)"
+            VCn = "480/np.sqrt(3)"
+        }
+        [
+            position = 7036, 9120
+            rotation = down
+            size = 184, 152
+        ]
+
+        component "core/Transmission Line" "Transmission Line39" {
+        }
+        [
+            position = 6668, 8108
+            rotation = right
+        ]
+
+        component "core/Three-phase Meter" "Bus 8" {
+            Ts = "replaced_by_execution_rate"
+        }
+        [
+            position = 6688, 8568
+            rotation = right
+            size = 56, 240
+        ]
+
+        component "core/Constant Impedance Load" CL_8 {
+            SAB = "1000000.0/3"
+            SAn = "1000000.0/3"
+            SBC = "1000000.0/3"
+            SBn = "1000000.0/3"
+            SCA = "1000000.0/3"
+            SCn = "1000000.0/3"
+            VAn = "480/np.sqrt(3)"
+            VBn = "480/np.sqrt(3)"
+            VCn = "480/np.sqrt(3)"
+        }
+        [
+            position = 6692, 8348
+            rotation = down
+            size = 184, 152
+        ]
+
+        component "core/Transmission Line" TL9-39 {
+        }
+        [
+            position = 4272, 7532
+        ]
+
+        component "core/Three-phase Meter" Bus9 {
+            Ts = "replaced_by_execution_rate"
+        }
+        [
+            position = 6172, 7768
+            rotation = right
+            size = 56, 240
+        ]
+
+        component "core/Transmission Line" TL5-4 {
+        }
+        [
+            position = 7668, 7652
+            rotation = right
+        ]
+
+        component "core/Three-phase Meter" "Bus 5" {
+            Ts = "replaced_by_execution_rate"
+        }
+        [
+            position = 7660, 8128
+            rotation = right
+            size = 56, 240
+        ]
+
+        component "core/Transmission Line" TL5-8 {
+        }
+        [
+            position = 7404, 8388
+        ]
+
+        component "core/Transmission Line" TL_6_7 {
+            C_metric = "[[2.7524500412280643e-06, 0.0, 0.0], [0.0, 2.7524500412280643e-06, 0.0], [0.0, 0.0, 2.7524500412280643e-06]]"
+            L_metric = "[[1.6609807748427927e-06, 0.0, 0.0], [0.0, 1.6609807748427927e-06, 0.0], [0.0, 0.0, 1.6609807748427927e-06]]"
+            Length_metric = "40.0"
+            R_metric = "[[4.0837499999999997e-05, 0.0, 0.0], [0.0, 4.0837499999999997e-05, 0.0], [0.0, 0.0, 4.0837499999999997e-05]]"
+            model = "PI"
+            model_def = "RLC"
+            unit_sys = "metric"
+        }
+        [
+            position = 7240, 9732
+            rotation = right
+        ]
+
+        component "core/Three-phase Meter" "Bus 6" {
+            Ts = "replaced_by_execution_rate"
+        }
+        [
+            position = 7260, 10192
+            rotation = right
+            size = 56, 240
+        ]
+
+        component "core/Transmission Line" TL_6_11 {
+            C_metric = "[[3.383321333863523e-06, 0.0, 0.0], [0.0, 3.383321333863523e-06, 0.0], [0.0, 0.0, 3.383321333863523e-06]]"
+            L_metric = "[[1.4804393862729244e-06, 0.0, 0.0], [0.0, 1.4804393862729244e-06, 0.0], [0.0, 0.0, 1.4804393862729244e-06]]"
+            Length_metric = "40.0"
+            R_metric = "[[4.764375e-05, 0.0, 0.0], [0.0, 4.764375e-05, 0.0], [0.0, 0.0, 4.764375e-05]]"
+            model = "PI"
+            model_def = "RLC"
+            unit_sys = "metric"
+        }
+        [
+            position = 8416, 9764
+        ]
+
+        component "core/Transmission Line" TL6-8 {
+        }
+        [
+            position = 7640, 8924
+            rotation = left
+        ]
+
+        component "core/Scope" Scope1 {
+            selected_signals = "[\'Bus 16.VBn\', \'Bus 16.IB\', \'Bus 16.VAn\', \'Bus 16.VCn\']"
+            signals_data = "{\"plot_settings\": {\"layout\": \"Vertical\", \"background_color\": \"white\", \"legend_visible\": true, \"signals_tooltips_enabled\": true}, \"signals\": {\"Bus 16.VBn\": {\"viewports\": [1], \"type\": \"analog\", \"color\": {\"1\": \"#FF0000\"}, \"display\": {\"1\": \"solid\"}, \"is_manual\": {\"1\": false}}, \"Bus 16.IB\": {\"viewports\": [2], \"type\": \"analog\", \"color\": {\"2\": \"#FF0000\"}, \"display\": {\"2\": \"solid\"}, \"is_manual\": {\"2\": false}}, \"Bus 16.VAn\": {\"viewports\": [3], \"type\": \"analog\", \"color\": {\"3\": \"#FF0000\"}, \"display\": {\"3\": \"solid\"}, \"is_manual\": {\"3\": false}}, \"Bus 16.VCn\": {\"viewports\": [4], \"type\": \"analog\", \"color\": {\"4\": \"#FF0000\"}, \"display\": {\"4\": \"solid\"}, \"is_manual\": {\"4\": false}}}, \"viewports\": {\"1\": {\"log_scale_x\": false, \"log_scale_y\": false, \"y_axis_db\": false}, \"2\": {\"log_scale_x\": false, \"log_scale_y\": false, \"y_axis_db\": false}, \"3\": {\"log_scale_x\": false, \"log_scale_y\": false, \"y_axis_db\": false}, \"4\": {\"log_scale_x\": false, \"log_scale_y\": false, \"y_axis_db\": false}, \"5\": {\"log_scale_x\": false, \"log_scale_y\": false, \"y_axis_db\": false}, \"6\": {\"log_scale_x\": false, \"log_scale_y\": false, \"y_axis_db\": false}}}"
+            user_range_data = "{\"1\": {\"user_x_range_mode\": \"Zoom to fit\", \"user_y_range_mode\": \"Zoom to fit\", \"user_x_range\": [0, 1], \"user_y_range\": [0, 1]}, \"2\": {\"user_x_range_mode\": \"Zoom to fit\", \"user_y_range_mode\": \"Zoom to fit\", \"user_x_range\": [0, 1], \"user_y_range\": [0, 1]}, \"3\": {\"user_x_range_mode\": \"Zoom to fit\", \"user_y_range_mode\": \"Zoom to fit\", \"user_x_range\": [0, 1], \"user_y_range\": [0, 1]}, \"4\": {\"user_x_range_mode\": \"Zoom to fit\", \"user_y_range_mode\": \"Zoom to fit\", \"user_x_range\": [0, 1], \"user_y_range\": [0, 1]}, \"5\": {\"user_x_range_mode\": \"Zoom to fit\", \"user_y_range_mode\": \"Zoom to fit\", \"user_x_range\": [0, 1], \"user_y_range\": [0, 1]}, \"6\": {\"user_x_range_mode\": \"Zoom to fit\", \"user_y_range_mode\": \"Zoom to fit\", \"user_x_range\": [0, 1], \"user_y_range\": [0, 1]}}"
+        }
+        [
+            position = 8204, 10340
+        ]
+
+        component "core/Three Phase Two Winding Transformer" Tr_25_37 {
+            Psc1 = "1"
+            Sn = "750e6"
+            V1 = "16500"
+            V2 = "345000"
+            f = "60"
+            usc1 = "1"
+        }
+        [
+            position = 7356, 3876
+            rotation = right
+        ]
+
+        component "core/Three Phase Two Winding Transformer" Tr_32_11 {
+            Psc1 = "1"
+            Sn = "750e6"
+            V1 = "18000"
+            V2 = "345000"
+            f = "60"
+            usc1 = "2"
+        }
+        [
+            position = 7276, 10492
+            rotation = left
+        ]
+
+        component "core/Diesel Genset" "Diesel Genset1" {
+            Sb = "750e6"
+            Ts = "100e-6"
+            Vn = "16500"
+            load = "2"
+            phaseOff = "0.0"
+        }
+        [
+            position = 7268, 11628
+            rotation = left
+            scale = -1, 1
+        ]
+
+        component "core/Bus Join" "Bus Join1" {
+            inputs = "9"
+        }
+        [
+            position = 7020, 11836
+            size = 48, 160
+        ]
+
+        component "core/Constant" Constant0 {
+        }
+        [
+            position = 6892, 11684
+        ]
+
+        component "core/Constant" Constant11 {
+        }
+        [
+            position = 6820, 11712
+        ]
+
+        component "core/Constant" Constant12 {
+        }
+        [
+            position = 6888, 11752
+        ]
+
+        component "core/Constant" Constant13 {
+            value = ".9"
+        }
+        [
+            position = 6812, 11788
+        ]
+
+        component "core/Constant" Constant14 {
+            value = ".9"
+        }
+        [
+            position = 6888, 11820
+        ]
+
+        component "core/Constant" Constant15 {
+            value = "2"
+        }
+        [
+            position = 6812, 11860
+        ]
+
+        component "core/Constant" Constant16 {
+            value = "0"
+        }
+        [
+            position = 6884, 11884
+        ]
+
+        component "core/Constant" Constant17 {
+        }
+        [
+            position = 6820, 11928
+        ]
+
+        component "core/Constant" Constant18 {
+        }
+        [
+            position = 6912, 11940
+        ]
+
+        component "core/Diesel Genset" "Diesel Genset2" {
+            Sb = "750e6"
+            Ts = "100e-6"
+            Vn = "16500"
+            load = "2"
+            phaseOff = "0.0"
+        }
+        [
+            position = 9972, 10636
+            rotation = left
+            scale = -1, 1
+        ]
+
+        component "core/Bus Join" "Bus Join2" {
+            inputs = "9"
+        }
+        [
+            position = 9724, 10844
+            size = 48, 160
+        ]
+
+        component "core/Constant" Constant19 {
+        }
+        [
+            position = 9596, 10692
+        ]
+
+        component "core/Constant" Constant20 {
+        }
+        [
+            position = 9524, 10720
+        ]
+
+        component "core/Constant" Constant21 {
+        }
+        [
+            position = 9592, 10760
+        ]
+
+        component "core/Constant" Constant22 {
+            value = ".9"
+        }
+        [
+            position = 9516, 10796
+        ]
+
+        component "core/Constant" Constant23 {
+            value = ".9"
+        }
+        [
+            position = 9592, 10828
+        ]
+
+        component "core/Constant" Constant24 {
+            value = "2"
+        }
+        [
+            position = 9516, 10868
+        ]
+
+        component "core/Constant" Constant25 {
+            value = "0"
+        }
+        [
+            position = 9588, 10892
+        ]
+
+        component "core/Constant" Constant26 {
+        }
+        [
+            position = 9524, 10936
+        ]
+
+        component "core/Constant" Constant27 {
+        }
+        [
+            position = 9616, 10948
+        ]
+
+        component "core/Diesel Genset" "Diesel Genset3" {
+            Sb = "750e6"
+            Ts = "100e-6"
+            Vn = "16500"
+            load = "2"
+            phaseOff = "0.0"
+        }
+        [
+            position = 10656, 10740
+            rotation = left
+            scale = -1, 1
+        ]
+
+        component "core/Bus Join" "Bus Join3" {
+            inputs = "9"
+        }
+        [
+            position = 10408, 10948
+            size = 48, 160
+        ]
+
+        component "core/Constant" Constant28 {
+        }
+        [
+            position = 10280, 10796
+        ]
+
+        component "core/Constant" Constant29 {
+        }
+        [
+            position = 10208, 10824
+        ]
+
+        component "core/Constant" Constant30 {
+        }
+        [
+            position = 10276, 10864
+        ]
+
+        component "core/Constant" Constant31 {
+            value = ".9"
+        }
+        [
+            position = 10200, 10900
+        ]
+
+        component "core/Constant" Constant32 {
+            value = ".9"
+        }
+        [
+            position = 10276, 10932
+        ]
+
+        component "core/Constant" Constant33 {
+            value = "2"
+        }
+        [
+            position = 10200, 10972
+        ]
+
+        component "core/Constant" Constant34 {
+            value = "0"
+        }
+        [
+            position = 10272, 10996
+        ]
+
+        component "core/Constant" Constant35 {
+        }
+        [
+            position = 10208, 11040
+        ]
+
+        component "core/Constant" Constant36 {
+        }
+        [
+            position = 10300, 11052
+        ]
+
+        component "core/Diesel Genset" "Diesel Genset4" {
+            Sb = "750e6"
+            Ts = "100e-6"
+            Vn = "16500"
+            load = "2"
+            phaseOff = "0.0"
+        }
+        [
+            position = 11404, 10656
+            rotation = left
+            scale = -1, 1
+        ]
+
+        component "core/Bus Join" "Bus Join4" {
+            inputs = "9"
+        }
+        [
+            position = 11156, 10864
+            size = 48, 160
+        ]
+
+        component "core/Constant" Constant37 {
+        }
+        [
+            position = 11028, 10712
+        ]
+
+        component "core/Constant" Constant38 {
+        }
+        [
+            position = 10956, 10740
+        ]
+
+        component "core/Constant" Constant39 {
+        }
+        [
+            position = 11024, 10780
+        ]
+
+        component "core/Constant" Constant40 {
+            value = ".9"
+        }
+        [
+            position = 10948, 10816
+        ]
+
+        component "core/Constant" Constant41 {
+            value = ".9"
+        }
+        [
+            position = 11024, 10848
+        ]
+
+        component "core/Constant" Constant42 {
+            value = "2"
+        }
+        [
+            position = 10948, 10888
+        ]
+
+        component "core/Constant" Constant43 {
+            value = "0"
+        }
+        [
+            position = 11020, 10912
+        ]
+
+        component "core/Constant" Constant44 {
+        }
+        [
+            position = 10956, 10956
+        ]
+
+        component "core/Constant" Constant45 {
+        }
+        [
+            position = 11048, 10968
+        ]
+
+        component "core/Diesel Genset" "Diesel Genset5" {
+            Sb = "750e6"
+            Ts = "100e-6"
+            Vn = "16500"
+            load = "2"
+            phaseOff = "0.0"
+        }
+        [
+            position = 12136, 10724
+            rotation = left
+            scale = -1, 1
+        ]
+
+        component "core/Bus Join" "Bus Join5" {
+            inputs = "9"
+        }
+        [
+            position = 11888, 10932
+            size = 48, 160
+        ]
+
+        component "core/Constant" Constant46 {
+        }
+        [
+            position = 11760, 10780
+        ]
+
+        component "core/Constant" Constant47 {
+        }
+        [
+            position = 11688, 10808
+        ]
+
+        component "core/Constant" Constant48 {
+        }
+        [
+            position = 11756, 10848
+        ]
+
+        component "core/Constant" Constant49 {
+            value = ".9"
+        }
+        [
+            position = 11680, 10884
+        ]
+
+        component "core/Constant" Constant50 {
+            value = ".9"
+        }
+        [
+            position = 11756, 10916
+        ]
+
+        component "core/Constant" Constant51 {
+            value = "2"
+        }
+        [
+            position = 11680, 10956
+        ]
+
+        component "core/Constant" Constant52 {
+            value = "0"
+        }
+        [
+            position = 11752, 10980
+        ]
+
+        component "core/Constant" Constant53 {
+        }
+        [
+            position = 11688, 11024
+        ]
+
+        component "core/Constant" Constant54 {
+        }
+        [
+            position = 11780, 11036
+        ]
+
+        component "core/Diesel Genset" "Diesel Genset6" {
+            Sb = "750e6"
+            Ts = "100e-6"
+            Vn = "16500"
+            load = "2"
+            phaseOff = "0.0"
+        }
+        [
+            position = 14100, 7744
+            scale = -1, 1
+        ]
+
+        component "core/Bus Join" "Bus Join6" {
+            inputs = "9"
+        }
+        [
+            position = 14308, 7992
+            rotation = left
+            size = 48, 160
+        ]
+
+        component "core/Constant" Constant55 {
+        }
+        [
+            position = 14156, 8120
+            rotation = left
+        ]
+
+        component "core/Constant" Constant56 {
+        }
+        [
+            position = 14184, 8192
+            rotation = left
+        ]
+
+        component "core/Constant" Constant57 {
+        }
+        [
+            position = 14224, 8124
+            rotation = left
+        ]
+
+        component "core/Constant" Constant58 {
+            value = ".9"
+        }
+        [
+            position = 14260, 8200
+            rotation = left
+        ]
+
+        component "core/Constant" Constant59 {
+            value = ".9"
+        }
+        [
+            position = 14292, 8124
+            rotation = left
+        ]
+
+        component "core/Constant" Constant60 {
+            value = "2"
+        }
+        [
+            position = 14332, 8200
+            rotation = left
+        ]
+
+        component "core/Constant" Constant61 {
+            value = "0"
+        }
+        [
+            position = 14356, 8128
+            rotation = left
+        ]
+
+        component "core/Constant" Constant62 {
+        }
+        [
+            position = 14400, 8192
+            rotation = left
+        ]
+
+        component "core/Constant" Constant63 {
+        }
+        [
+            position = 14412, 8100
+            rotation = left
+        ]
+
+        component "core/Diesel Genset" "Diesel Genset7" {
+            Sb = "750e6"
+            Ts = "100e-6"
+            Vn = "16500"
+            load = "2"
+            phaseOff = "0.0"
+        }
+        [
+            position = 13984, 5256
+            rotation = left
+            scale = -1, 1
+        ]
+
+        component "core/Bus Join" "Bus Join7" {
+            inputs = "9"
+        }
+        [
+            position = 14320, 5692
+            size = 48, 160
+        ]
+
+        component "core/Constant" Constant64 {
+        }
+        [
+            position = 14192, 5540
+        ]
+
+        component "core/Constant" Constant65 {
+        }
+        [
+            position = 14120, 5568
+        ]
+
+        component "core/Constant" Constant66 {
+        }
+        [
+            position = 14188, 5608
+        ]
+
+        component "core/Constant" Constant67 {
+            value = ".9"
+        }
+        [
+            position = 14112, 5644
+        ]
+
+        component "core/Constant" Constant68 {
+            value = ".9"
+        }
+        [
+            position = 14188, 5676
+        ]
+
+        component "core/Constant" Constant69 {
+            value = "2"
+        }
+        [
+            position = 14112, 5716
+        ]
+
+        component "core/Constant" Constant70 {
+            value = "0"
+        }
+        [
+            position = 14184, 5740
+        ]
+
+        component "core/Constant" Constant71 {
+        }
+        [
+            position = 14120, 5784
+        ]
+
+        component "core/Constant" Constant72 {
+        }
+        [
+            position = 14212, 5796
+        ]
+
+        component "core/Diesel Genset" "Diesel Genset8" {
+            Sb = "750e6"
+            Ts = "100e-6"
+            Vn = "16500"
+            load = "2"
+            phaseOff = "0.0"
+        }
+        [
+            position = 7364, 2896
+            rotation = right
+            scale = -1, 1
+        ]
+
+        component "core/Bus Join" "Bus Join8" {
+            inputs = "9"
+        }
+        [
+            position = 7612, 2688
+            rotation = down
+            size = 48, 160
+        ]
+
+        component "core/Constant" Constant73 {
+        }
+        [
+            position = 7740, 2840
+            rotation = down
+        ]
+
+        component "core/Constant" Constant74 {
+        }
+        [
+            position = 7812, 2812
+            rotation = down
+        ]
+
+        component "core/Constant" Constant75 {
+        }
+        [
+            position = 7744, 2772
+            rotation = down
+        ]
+
+        component "core/Constant" Constant76 {
+            value = ".9"
+        }
+        [
+            position = 7820, 2736
+            rotation = down
+        ]
+
+        component "core/Constant" Constant77 {
+            value = ".9"
+        }
+        [
+            position = 7744, 2704
+            rotation = down
+        ]
+
+        component "core/Constant" Constant78 {
+            value = "2"
+        }
+        [
+            position = 7820, 2664
+            rotation = down
+        ]
+
+        component "core/Constant" Constant79 {
+            value = "0"
+        }
+        [
+            position = 7748, 2640
+            rotation = down
+        ]
+
+        component "core/Constant" Constant80 {
+        }
+        [
+            position = 7812, 2596
+            rotation = down
+        ]
+
+        component "core/Constant" Constant81 {
+        }
+        [
+            position = 7720, 2584
+            rotation = down
+        ]
+
+        component "core/Diesel Genset" "Diesel Genset9" {
+            Sb = "750e6"
+            Ts = "100e-6"
+            Vn = "16500"
+            load = "2"
+            phaseOff = "0.0"
+        }
+        [
+            position = 5996, 2896
+            rotation = right
+            scale = -1, 1
+        ]
+
+        component "core/Bus Join" "Bus Join9" {
+            inputs = "9"
+        }
+        [
+            position = 6244, 2688
+            rotation = down
+            size = 48, 160
+        ]
+
+        component "core/Constant" Constant82 {
+        }
+        [
+            position = 6372, 2840
+            rotation = down
+        ]
+
+        component "core/Constant" Constant83 {
+        }
+        [
+            position = 6444, 2812
+            rotation = down
+        ]
+
+        component "core/Constant" Constant84 {
+        }
+        [
+            position = 6376, 2772
+            rotation = down
+        ]
+
+        component "core/Constant" Constant85 {
+            value = ".9"
+        }
+        [
+            position = 6452, 2736
+            rotation = down
+        ]
+
+        component "core/Constant" Constant86 {
+            value = ".9"
+        }
+        [
+            position = 6376, 2704
+            rotation = down
+        ]
+
+        component "core/Constant" Constant87 {
+            value = "2"
+        }
+        [
+            position = 6452, 2664
+            rotation = down
+        ]
+
+        component "core/Constant" Constant88 {
+            value = "0"
+        }
+        [
+            position = 6380, 2640
+            rotation = down
+        ]
+
+        component "core/Constant" Constant89 {
+        }
+        [
+            position = 6444, 2596
+            rotation = down
+        ]
+
+        component "core/Constant" Constant90 {
+        }
+        [
+            position = 6352, 2584
+            rotation = down
+        ]
+
+        component "core/Constant Impedance Load" CL_39 {
+            SAB = "1000000.0/3"
+            SAn = "1000000.0/3"
+            SBC = "1000000.0/3"
+            SBn = "1000000.0/3"
+            SCA = "1000000.0/3"
+            SCn = "1000000.0/3"
+            VAn = "480/np.sqrt(3)"
+            VBn = "480/np.sqrt(3)"
+            VCn = "480/np.sqrt(3)"
+        }
+        [
+            position = 3184, 7388
+            scale = -1, 1
+            size = 184, 152
+        ]
+
+        component "core/Scope" Scope2 {
+            selected_signals = "[\'Bus 32.VAn\', \'Bus 32.VBn\', \'Bus 32.IA\', \'Tr_32_10.tr1.L1\']"
+            signals_data = "{\"plot_settings\": {\"layout\": \"Vertical\", \"background_color\": \"white\", \"legend_visible\": true, \"signals_tooltips_enabled\": true}, \"signals\": {\"Bus 32.VAn\": {\"viewports\": [1], \"type\": \"analog\", \"color\": {\"1\": \"#FF0000\"}, \"display\": {\"1\": \"solid\"}, \"is_manual\": {\"1\": false}}, \"Bus 32.VBn\": {\"viewports\": [2], \"type\": \"analog\", \"color\": {\"2\": \"#FF0000\"}, \"display\": {\"2\": \"solid\"}, \"is_manual\": {\"2\": false}}, \"Bus 32.IA\": {\"viewports\": [3], \"type\": \"analog\", \"color\": {\"3\": \"#FF0000\"}, \"display\": {\"3\": \"solid\"}, \"is_manual\": {\"3\": false}}, \"Tr_32_10.tr1.L1\": {\"viewports\": [4], \"type\": \"analog\", \"color\": {\"4\": \"#FF0000\"}, \"display\": {\"4\": \"solid\"}, \"is_manual\": {\"4\": false}}}, \"viewports\": {\"1\": {\"log_scale_x\": false, \"log_scale_y\": false, \"y_axis_db\": false}, \"2\": {\"log_scale_x\": false, \"log_scale_y\": false, \"y_axis_db\": false}, \"3\": {\"log_scale_x\": false, \"log_scale_y\": false, \"y_axis_db\": false}, \"4\": {\"log_scale_x\": false, \"log_scale_y\": false, \"y_axis_db\": false}, \"5\": {\"log_scale_x\": false, \"log_scale_y\": false, \"y_axis_db\": false}, \"6\": {\"log_scale_x\": false, \"log_scale_y\": false, \"y_axis_db\": false}}}"
+            user_range_data = "{\"1\": {\"user_x_range_mode\": \"Zoom to fit\", \"user_y_range_mode\": \"Zoom to fit\", \"user_x_range\": [0, 1], \"user_y_range\": [0, 1]}, \"2\": {\"user_x_range_mode\": \"Zoom to fit\", \"user_y_range_mode\": \"Zoom to fit\", \"user_x_range\": [0, 1], \"user_y_range\": [0, 1]}, \"3\": {\"user_x_range_mode\": \"Zoom to fit\", \"user_y_range_mode\": \"Zoom to fit\", \"user_x_range\": [0, 1], \"user_y_range\": [0, 1]}, \"4\": {\"user_x_range_mode\": \"Zoom to fit\", \"user_y_range_mode\": \"Zoom to fit\", \"user_x_range\": [0, 1], \"user_y_range\": [0, 1]}, \"5\": {\"user_x_range_mode\": \"Zoom to fit\", \"user_y_range_mode\": \"Zoom to fit\", \"user_x_range\": [0, 1], \"user_y_range\": [0, 1]}, \"6\": {\"user_x_range_mode\": \"Zoom to fit\", \"user_y_range_mode\": \"Zoom to fit\", \"user_x_range\": [0, 1], \"user_y_range\": [0, 1]}}"
+        }
+        [
+            position = 8736, 10340
+        ]
+
+        component "core/Constant Impedance Load" CL_40 {
+            SAB = "1000000.0/3"
+            SAn = "1000000.0/3"
+            SBC = "1000000.0/3"
+            SBn = "1000000.0/3"
+            SCA = "1000000.0/3"
+            SCn = "1000000.0/3"
+            VAn = "480/np.sqrt(3)"
+            VBn = "480/np.sqrt(3)"
+            VCn = "480/np.sqrt(3)"
+        }
+        [
+            position = 10644, 8664
+            rotation = down
+            size = 184, 152
+        ]
+
+        component "core/Constant Impedance Load" CL_41 {
+            SAB = "1000000.0/3"
+            SAn = "1000000.0/3"
+            SBC = "1000000.0/3"
+            SBn = "1000000.0/3"
+            SCA = "1000000.0/3"
+            SCn = "1000000.0/3"
+            VAn = "480/np.sqrt(3)"
+            VBn = "480/np.sqrt(3)"
+            VCn = "480/np.sqrt(3)"
+        }
+        [
+            position = 12188, 8768
+            rotation = down
+            size = 184, 152
+        ]
+
+        junction Junction31 pe
+        [
+            position = 12000, 9208
+        ]
+
+        junction Junction32 pe
+        [
+            position = 12140, 9020
+        ]
+
+        junction Junction33 pe
+        [
+            position = 12236, 8936
+        ]
+
+        junction Junction37 pe
+        [
+            position = 11716, 6920
+        ]
+
+        junction Junction38 pe
+        [
+            position = 11808, 6928
+        ]
+
+        junction Junction39 pe
+        [
+            position = 11924, 6904
+        ]
+
+        junction Junction40 pe
+        [
+            position = 11080, 8924
+        ]
+
+        junction Junction41 pe
+        [
+            position = 10984, 8896
+        ]
+
+        junction Junction42 pe
+        [
+            position = 10888, 8876
+        ]
+
+        junction Junction43 pe
+        [
+            position = 11912, 6908
+        ]
+
+        junction Junction44 pe
+        [
+            position = 11812, 6904
+        ]
+
+        junction Junction45 pe
+        [
+            position = 11716, 6904
+        ]
+
+        junction Junction46 pe
+        [
+            position = 11580, 8324
+        ]
+
+        junction Junction47 pe
+        [
+            position = 11652, 8344
+        ]
+
+        junction Junction48 pe
+        [
+            position = 11724, 8336
+        ]
+
+        junction Junction49 pe
+        [
+            position = 11716, 6796
+        ]
+
+        junction Junction50 pe
+        [
+            position = 11812, 6776
+        ]
+
+        junction Junction51 pe
+        [
+            position = 11908, 6756
+        ]
+
+        junction Junction52 pe
+        [
+            position = 12356, 7308
+        ]
+
+        junction Junction53 pe
+        [
+            position = 12452, 7296
+        ]
+
+        junction Junction54 pe
+        [
+            position = 12548, 7320
+        ]
+
+        junction Junction58 pe
+        [
+            position = 11048, 6516
+        ]
+
+        junction Junction59 pe
+        [
+            position = 11184, 6380
+        ]
+
+        junction Junction60 pe
+        [
+            position = 11348, 6320
+        ]
+
+        junction Junction61 pe
+        [
+            position = 11204, 5796
+        ]
+
+        junction Junction62 pe
+        [
+            position = 11308, 5756
+        ]
+
+        junction Junction63 pe
+        [
+            position = 11380, 5756
+        ]
+
+        junction Junction64 pe
+        [
+            position = 8824, 4328
+        ]
+
+        junction Junction65 pe
+        [
+            position = 8920, 4320
+        ]
+
+        junction Junction66 pe
+        [
+            position = 9016, 4308
+        ]
+
+        junction Junction67 pe
+        [
+            position = 9536, 4348
+        ]
+
+        junction Junction68 pe
+        [
+            position = 9636, 4332
+        ]
+
+        junction Junction69 pe
+        [
+            position = 9728, 4292
+        ]
+
+        junction Junction91 pe
+        [
+            position = 9016, 4416
+        ]
+
+        junction Junction92 pe
+        [
+            position = 8920, 4336
+        ]
+
+        junction Junction93 pe
+        [
+            position = 6540, 4792
+        ]
+
+        junction Junction99 pe
+        [
+            position = 9928, 9156
+        ]
+
+        junction Junction100 pe
+        [
+            position = 9968, 9192
+        ]
+
+        junction Junction101 pe
+        [
+            position = 9984, 9192
+        ]
+
+        junction Junction108 pe
+        [
+            position = 9268, 8200
+        ]
+
+        junction Junction109 pe
+        [
+            position = 9172, 8172
+        ]
+
+        junction Junction110 pe
+        [
+            position = 9076, 8144
+        ]
+
+        junction Junction111 pe
+        [
+            position = 10168, 8140
+        ]
+
+        junction Junction112 pe
+        [
+            position = 10152, 8036
+        ]
+
+        junction Junction113 pe
+        [
+            position = 10136, 7940
+        ]
+
+        junction Junction114 pe
+        [
+            position = 10044, 7948
+        ]
+
+        junction Junction115 pe
+        [
+            position = 10092, 8044
+        ]
+
+        junction Junction116 pe
+        [
+            position = 10112, 8140
+        ]
+
+        junction Junction120 pe
+        [
+            position = 10396, 7056
+        ]
+
+        junction Junction121 pe
+        [
+            position = 10492, 7072
+        ]
+
+        junction Junction122 pe
+        [
+            position = 10588, 7100
+        ]
+
+        junction Junction123 pe
+        [
+            position = 11716, 6912
+        ]
+
+        junction Junction124 pe
+        [
+            position = 11808, 6916
+        ]
+
+        junction Junction125 pe
+        [
+            position = 11924, 6916
+        ]
+
+        junction Junction126 pe
+        [
+            position = 10092, 7536
+        ]
+
+        junction Junction127 pe
+        [
+            position = 9996, 7516
+        ]
+
+        junction Junction128 pe
+        [
+            position = 9900, 7508
+        ]
+
+        junction Junction129 pe
+        [
+            position = 8180, 7304
+        ]
+
+        junction Junction130 pe
+        [
+            position = 8064, 7336
+        ]
+
+        junction Junction131 pe
+        [
+            position = 7968, 7308
+        ]
+
+        junction Junction135 pe
+        [
+            position = 7628, 6752
+        ]
+
+        junction Junction136 pe
+        [
+            position = 7532, 6728
+        ]
+
+        junction Junction137 pe
+        [
+            position = 7436, 6748
+        ]
+
+        junction Junction141 pe
+        [
+            position = 7628, 6728
+        ]
+
+        junction Junction142 pe
+        [
+            position = 7460, 6756
+        ]
+
+        junction Junction143 pe
+        [
+            position = 7436, 6800
+        ]
+
+        junction Junction144 pe
+        [
+            position = 9276, 6396
+        ]
+
+        junction Junction145 pe
+        [
+            position = 9208, 6372
+        ]
+
+        junction Junction146 pe
+        [
+            position = 9112, 6356
+        ]
+
+        junction Junction147 pe
+        [
+            position = 6920, 9284
+        ]
+
+        junction Junction148 pe
+        [
+            position = 7016, 9268
+        ]
+
+        junction Junction149 pe
+        [
+            position = 7112, 9268
+        ]
+
+        junction Junction150 pe
+        [
+            position = 6592, 8516
+        ]
+
+        junction Junction151 pe
+        [
+            position = 6688, 8500
+        ]
+
+        junction Junction152 pe
+        [
+            position = 6784, 8500
+        ]
+
+        junction Junction156 pe
+        [
+            position = 3092, 7096
+        ]
+
+        junction Junction157 pe
+        [
+            position = 3188, 7000
+        ]
+
+        junction Junction158 pe
+        [
+            position = 3284, 7024
+        ]
+
+        junction Junction162 pe
+        [
+            position = 6828, 8656
+        ]
+
+        junction Junction163 pe
+        [
+            position = 6836, 8704
+        ]
+
+        junction Junction164 pe
+        [
+            position = 6796, 8740
+        ]
+
+        junction Junction165 pe
+        [
+            position = 8164, 7304
+        ]
+
+        junction Junction166 pe
+        [
+            position = 8064, 7308
+        ]
+
+        junction Junction167 pe
+        [
+            position = 7968, 7288
+        ]
+
+        junction Junction168 pe
+        [
+            position = 7164, 10140
+        ]
+
+        junction Junction169 pe
+        [
+            position = 7260, 10124
+        ]
+
+        junction Junction170 pe
+        [
+            position = 7356, 10124
+        ]
+
+        junction Junction171 pe
+        [
+            position = 7356, 10144
+        ]
+
+        junction Junction172 pe
+        [
+            position = 7280, 10104
+        ]
+
+        junction Junction173 pe
+        [
+            position = 7208, 10080
+        ]
+
+        junction Junction174 pe
+        [
+            position = 9008, 8960
+        ]
+
+        junction Junction175 pe
+        [
+            position = 9008, 8876
+        ]
+
+        junction Junction176 pe
+        [
+            position = 9000, 8768
+        ]
+
+        junction Junction177 pe
+        [
+            position = 7548, 8264
+        ]
+
+        junction Junction178 pe
+        [
+            position = 7660, 8284
+        ]
+
+        junction Junction179 pe
+        [
+            position = 7756, 8260
+        ]
+
+        junction Junction183 pe
+        [
+            position = 10472, 4168
+        ]
+
+        junction Junction184 pe
+        [
+            position = 10400, 4116
+        ]
+
+        junction Junction185 pe
+        [
+            position = 10328, 4176
+        ]
+
+        junction Junction193 pe
+        [
+            position = 4600, 5568
+        ]
+
+        junction Junction194 pe
+        [
+            position = 4736, 5528
+        ]
+
+        junction Junction195 pe
+        [
+            position = 4508, 5540
+        ]
+
+        junction Junction196 pe
+        [
+            position = 6732, 4808
+        ]
+
+        junction Junction197 pe
+        [
+            position = 6636, 4804
+        ]
+
+        junction Junction198 pe
+        [
+            position = 12592, 7968
+        ]
+
+        junction Junction199 pe
+        [
+            position = 12460, 7800
+        ]
+
+        junction Junction200 pe
+        [
+            position = 12444, 7856
+        ]
+
+        junction Junction201 pe
+        [
+            position = 6524, 4460
+        ]
+
+        junction Junction202 pe
+        [
+            position = 6636, 4780
+        ]
+
+        junction Junction203 pe
+        [
+            position = 6704, 4756
+        ]
+
+        junction Junction204 pe
+        [
+            position = 4508, 5412
+        ]
+
+        junction Junction205 pe
+        [
+            position = 4604, 5416
+        ]
+
+        junction Junction206 pe
+        [
+            position = 4700, 5408
+        ]
+
+        junction Junction207 pe
+        [
+            position = 10164, 7940
+        ]
+
+        junction Junction208 pe
+        [
+            position = 10188, 8112
+        ]
+
+        junction Junction209 pe
+        [
+            position = 10188, 8036
+        ]
+
+        junction Junction210 pe
+        [
+            position = 10628, 8880
+        ]
+
+        junction Junction211 pe
+        [
+            position = 10700, 8896
+        ]
+
+        junction Junction212 pe
+        [
+            position = 10764, 8924
+        ]
+
+        junction Junction213 pe
+        [
+            position = 12060, 9116
+        ]
+
+        junction Junction214 pe
+        [
+            position = 12140, 9160
+        ]
+
+        junction Junction215 pe
+        [
+            position = 12236, 9168
+        ]
+
+        junction Junction216 pe
+        [
+            position = 7372, 11188
+        ]
+
+        junction Junction217 pe
+        [
+            position = 7276, 11188
+        ]
+
+        junction Junction218 pe
+        [
+            position = 7204, 11180
+        ]
+
+        junction Junction219 pe
+        [
+            position = 9108, 8944
+        ]
+
+        junction Junction220 pe
+        [
+            position = 9140, 8864
+        ]
+
+        junction Junction221 pe
+        [
+            position = 9116, 8768
+        ]
+
+        connect "Transmission Line4.a_in" Tr_32_10.prm_3 as Connection38
+        connect "Transmission Line4.b_in" Tr_32_10.prm_2 as Connection39
+        connect "Transmission Line4.c_in" Tr_32_10.prm_1 as Connection40
+        connect "Transmission Line5.a_in" Tr_20_34.prm_3 as Connection53
+        connect "Transmission Line5.b_in" Tr_20_34.prm_2 as Connection54
+        connect "Transmission Line5.c_in" Tr_20_34.prm_1 as Connection55
+        connect "Transmission Line6.a_in" Tr_19_33.prm_3 as Connection68
+        connect "Transmission Line6.b_in" Tr_19_33.prm_2 as Connection69
+        connect "Transmission Line6.c_in" Tr_19_33.prm_1 as Connection70
+        connect "Transmission Line7.a_in" Tr_23_36.prm_3 as Connection83
+        connect "Transmission Line7.b_in" Tr_23_36.prm_2 as Connection84
+        connect "Transmission Line7.c_in" Tr_23_36.prm_1 as Connection85
+        connect "Transmission Line14.b_in" "Bus 23.B-" as Connection173
+        connect "Transmission Line14.c_in" "Bus 23.C-" as Connection174
+        connect "Transmission Line14.a_in" "Bus 23.A-" as Connection175
+        connect "Transmission Line17.c_out" Junction31 as Connection185
+        connect Junction31 "Bus 23.C+" as Connection186
+        connect Junction32 "Transmission Line17.b_out" as Connection189
+        connect "Transmission Line 22-23.b_out" Junction32 as Connection190
+        connect Junction33 "Transmission Line17.a_out" as Connection192
+        connect "Transmission Line 22-23.a_out" Junction33 as Connection193
+        connect "Transmission Line20.c_in" "Bus 21.C-" as Connection212
+        [
+            breakpoints = 12344, 7492
+        ]
+        connect "Transmission Line20.b_in" "Bus 21.B-" as Connection213
+        connect "Transmission Line20.a_in" "Bus 21.A-" as Connection214
+        [
+            breakpoints = 12552, 7496
+        ]
+        connect "Transmission Line19.c_in" Junction37 as Connection233
+        [
+            breakpoints = 11708, 6996
+        ]
+        connect "Transmission Line21.c_in" Junction37 as Connection235
+        connect "Transmission Line19.b_in" Junction38 as Connection236
+        [
+            breakpoints = 12420, 6936
+        ]
+        connect "Transmission Line21.b_in" Junction38 as Connection238
+        [
+            breakpoints = 11812, 6948
+        ]
+        connect "Transmission Line19.a_in" Junction39 as Connection239
+        [
+            breakpoints = 12456, 6904
+        ]
+        connect Tr_19_33.sec_1 "Transmission Line15.c_out" as Connection242
+        [
+            breakpoints = 11372, 9552
+        ]
+        connect Tr_19_33.sec_2 "Transmission Line15.b_out" as Connection243
+        connect Tr_19_33.sec_3 "Transmission Line15.a_out" as Connection244
+        [
+            breakpoints = 11496, 9556; 11424, 9552
+        ]
+        connect "Transmission Line16.c_out" Tr_20_34.sec_1 as Connection248
+        connect "Transmission Line16.b_out" Tr_20_34.sec_2 as Connection249
+        connect "Transmission Line16.a_out" Tr_20_34.sec_3 as Connection250
+        connect "Transmission Line16.c_in" "Bus 20.C-" as Connection251
+        [
+            breakpoints = 10568, 9280
+        ]
+        connect "Transmission Line16.b_in" "Bus 20.B-" as Connection252
+        [
+            breakpoints = 10664, 9248
+        ]
+        connect "Transmission Line16.a_in" "Bus 20.A-" as Connection253
+        [
+            breakpoints = 10764, 9240
+        ]
+        connect Tr10.prm_3 "Bus 20.A+" as Connection254
+        connect Tr10.prm_2 "Bus 20.B+" as Connection255
+        connect Tr10.prm_1 "Bus 20.C+" as Connection256
+        connect "Transmission Line15.a_in" Junction40 as Connection257
+        [
+            breakpoints = 11412, 9012; 11168, 9008
+        ]
+        connect Junction40 "BUS 19 (Three-phase Meter4)6.A-" as Connection258
+        connect "Transmission Line15.b_in" Junction41 as Connection260
+        [
+            breakpoints = 11384, 9040; 11068, 9040
+        ]
+        connect Junction41 "BUS 19 (Three-phase Meter4)6.B-" as Connection261
+        connect "Transmission Line15.c_in" Junction42 as Connection263
+        [
+            breakpoints = 11264, 9068; 10980, 9032
+        ]
+        connect Junction42 "BUS 19 (Three-phase Meter4)6.C-" as Connection264
+        connect TL_16_19.c_out "BUS 19 (Three-phase Meter4)6.C+" as Connection266
+        [
+            breakpoints = 10976, 8760; 10880, 8764
+        ]
+        connect TL_16_19.b_out "BUS 19 (Three-phase Meter4)6.B+" as Connection267
+        connect TL_16_19.a_out "BUS 19 (Three-phase Meter4)6.A+" as Connection268
+        [
+            breakpoints = 11012, 8772
+        ]
+        connect Junction39 Junction43 as Connection269
+        [
+            breakpoints = 11920, 6908
+        ]
+        connect Junction43 "Bus 16.A-" as Connection270
+        connect TL_16_19.a_in Junction43 as Connection271
+        [
+            breakpoints = 11924, 7084; 11880, 7024; 11880, 6900
+        ]
+        connect Junction44 "Bus 16.B-" as Connection273
+        connect TL_16_19.b_in Junction44 as Connection274
+        [
+            breakpoints = 10924, 7044; 11788, 7036
+        ]
+        connect Junction45 "Bus 16.C-" as Connection276
+        connect TL_16_19.c_in Junction45 as Connection277
+        [
+            breakpoints = 10964, 6904
+        ]
+        connect "Bus 28.C+" CL_28.C as Connection339
+        [
+            breakpoints = 9536, 4192
+        ]
+        connect "Bus 28.B+" CL_28.B as Connection340
+        [
+            breakpoints = 9632, 4176
+        ]
+        connect "Bus 28.A+" CL_28.A as Connection343
+        [
+            breakpoints = 9728, 4176
+        ]
+        connect CL_26.C "Bus 26.C+" as Connection360
+        [
+            breakpoints = 8824, 4192
+        ]
+        connect "Bus 26.B+" CL_26.B as Connection362
+        [
+            breakpoints = 8920, 4176
+        ]
+        connect "Bus 26.A+" CL_26.A as Connection363
+        [
+            breakpoints = 9016, 4176
+        ]
+        connect "Transmission Line17.c_in" "Bus 24.C-" as Connection365
+        [
+            breakpoints = 11864, 8520; 11748, 8516
+        ]
+        connect "Transmission Line17.b_in" "Bus 24.B-" as Connection366
+        [
+            breakpoints = 11856, 8508
+        ]
+        connect "Transmission Line17.a_in" "Bus 24.A-" as Connection367
+        [
+            breakpoints = 11952, 8532
+        ]
+        connect "Bus 24.C+" Junction46 as Connection368
+        [
+            breakpoints = 11572, 8416; 11580, 8416
+        ]
+        connect Junction46 CL_24.C as Connection369
+        [
+            breakpoints = 11580, 8304
+        ]
+        connect "Transmission Line21.c_out" Junction46 as Connection370
+        [
+            breakpoints = 11516, 8100; 11500, 8332; 11576, 8332; 11576, 8332; 11576, 8336; 11576, 8332
+        ]
+        connect "Bus 24.B+" Junction47 as Connection371
+        [
+            breakpoints = 11668, 8400
+        ]
+        connect Junction47 CL_24.B as Connection372
+        connect "Transmission Line21.b_out" Junction47 as Connection373
+        [
+            breakpoints = 11580, 8120; 11536, 8356
+        ]
+        connect CL_24.A Junction48 as Connection374
+        connect Junction48 "Bus 24.A+" as Connection375
+        [
+            breakpoints = 11764, 8400
+        ]
+        connect "Transmission Line21.a_out" Junction48 as Connection376
+        [
+            breakpoints = 11784, 8124; 11736, 8340
+        ]
+        connect "Bus 16.C+" Junction49 as Connection377
+        connect Junction49 TL_16_17.c_out as Connection378
+        connect CL_16.C Junction49 as Connection379
+        connect "Bus 16.B+" Junction50 as Connection380
+        connect Junction50 TL_16_17.b_out as Connection381
+        [
+            breakpoints = 11776, 6748
+        ]
+        connect CL_16.B Junction50 as Connection382
+        connect "Bus 16.A+" Junction51 as Connection383
+        connect Junction51 TL_16_17.a_out as Connection384
+        [
+            breakpoints = 11804, 6728
+        ]
+        connect CL_16.A Junction51 as Connection385
+        [
+            breakpoints = 12108, 6768; 11912, 6756
+        ]
+        connect "Bus 21.C+" Junction52 as Connection386
+        connect Junction52 "Transmission Line19.c_out" as Connection387
+        [
+            breakpoints = 12352, 7276; 12428, 7268
+        ]
+        connect CL_21.C Junction52 as Connection388
+        [
+            breakpoints = 12352, 7312
+        ]
+        connect "Bus 21.B+" Junction53 as Connection389
+        connect Junction53 "Transmission Line19.b_out" as Connection390
+        connect CL_21.B Junction53 as Connection391
+        connect "Bus 21.A+" Junction54 as Connection392
+        connect Junction54 "Transmission Line19.a_out" as Connection393
+        [
+            breakpoints = 12468, 7264
+        ]
+        connect CL_21.A Junction54 as Connection394
+        connect TL_16_17.c_in Junction58 as Connection410
+        [
+            breakpoints = 11452, 6516
+        ]
+        connect Junction58 "Bus 17.C-" as Connection411
+        connect TL_17_27.c_out Junction58 as Connection412
+        connect TL_16_17.b_in Junction59 as Connection413
+        [
+            breakpoints = 11752, 6380
+        ]
+        connect Junction59 "Bus 17.B-" as Connection414
+        [
+            breakpoints = 11096, 6420
+        ]
+        connect TL_17_27.b_out Junction59 as Connection415
+        connect TL_16_17.a_in Junction60 as Connection416
+        [
+            breakpoints = 11772, 6312; 11772, 6320
+        ]
+        connect Junction60 "Bus 17.A-" as Connection417
+        [
+            breakpoints = 11044, 6320
+        ]
+        connect TL_17_27.a_out Junction60 as Connection418
+        connect TL_17_27.c_in "Bus 27.C-" as Connection419
+        [
+            breakpoints = 11208, 5920
+        ]
+        connect TL_17_27.b_in "Bus 27.B-" as Connection420
+        [
+            breakpoints = 11300, 5900
+        ]
+        connect TL_17_27.a_in "Bus 27.A-" as Connection421
+        [
+            breakpoints = 11396, 5964
+        ]
+        connect "Bus 27.C+" Junction61 as Connection422
+        connect Junction61 CL_27.C as Connection423
+        [
+            breakpoints = 11204, 5788
+        ]
+        connect TL_26_27.c_out Junction61 as Connection424
+        [
+            breakpoints = 11184, 5564
+        ]
+        connect "Bus 27.B+" Junction62 as Connection425
+        [
+            breakpoints = 11300, 5772
+        ]
+        connect Junction62 CL_27.B as Connection426
+        connect TL_26_27.b_out Junction62 as Connection427
+        [
+            breakpoints = 11200, 5580; 11192, 5760
+        ]
+        connect "Bus 27.A+" Junction63 as Connection428
+        [
+            breakpoints = 11396, 5772
+        ]
+        connect Junction63 CL_27.A as Connection429
+        connect TL_26_27.a_out Junction63 as Connection430
+        [
+            breakpoints = 11460, 5588; 11412, 5760
+        ]
+        connect TL_26_27.c_in Junction64 as Connection434
+        [
+            breakpoints = 10980, 5180
+        ]
+        connect Junction64 "Bus 26.C-" as Connection435
+        connect TL_26_28.c_in Junction64 as Connection436
+        connect Junction65 "Bus 26.B-" as Connection438
+        connect TL_26_28.b_in Junction65 as Connection439
+        connect Junction66 "Bus 26.A-" as Connection441
+        connect TL_26_28.a_in Junction66 as Connection442
+        connect TL_26_28.c_out Junction67 as Connection446
+        connect Junction67 "Bus 28.C-" as Connection447
+        [
+            breakpoints = 9536, 4344
+        ]
+        connect TL_28_29.c_in Junction67 as Connection448
+        connect TL_26_28.b_out Junction68 as Connection449
+        connect Junction68 "Bus 28.B-" as Connection450
+        [
+            breakpoints = 9636, 4324
+        ]
+        connect TL_28_29.b_in Junction68 as Connection451
+        connect TL_26_28.a_out Junction69 as Connection452
+        [
+            breakpoints = 9728, 4308
+        ]
+        connect Junction69 "Bus 28.A-" as Connection453
+        connect TL_28_29.a_in Junction69 as Connection454
+        [
+            breakpoints = 9920, 4292
+        ]
+        connect "Transmission Line13.c_in" "Bus 1.C-" as Connection473
+        [
+            breakpoints = 3480, 6068
+        ]
+        connect "Transmission Line13.b_in" "Bus 1.B-" as Connection474
+        [
+            breakpoints = 2992, 6092; 3572, 6072
+        ]
+        connect "Transmission Line13.a_in" "Bus 1.A-" as Connection475
+        [
+            breakpoints = 3000, 6128; 3684, 6120
+        ]
+        connect TL_2_25.a_in "Bus 25.A-" as Connection500
+        [
+            breakpoints = 4864, 4944
+        ]
+        connect TL_2_25.b_in "Bus 25.B-" as Connection501
+        [
+            breakpoints = 4436, 4908; 4756, 4912
+        ]
+        connect TL_2_25.c_in "Bus 25.C-" as Connection502
+        [
+            breakpoints = 4412, 4896; 4656, 4904
+        ]
+        connect TL_26_27.a_in Junction91 as Connection537
+        [
+            breakpoints = 11340, 5124; 11216, 5108
+        ]
+        connect Junction91 Junction66 as Connection538
+        connect TL_25_26.c_out Junction91 as Connection539
+        connect TL_26_27.b_in Junction92 as Connection540
+        [
+            breakpoints = 11320, 5140; 11060, 5120
+        ]
+        connect Junction92 Junction65 as Connection541
+        connect TL_25_26.b_out Junction92 as Connection542
+        connect TL_25_26.a_out Junction64 as Connection543
+        connect "Bus 25.C+" Junction93 as Connection544
+        connect Tr_32_10.sec_1 "Transmission Line33.c_out" as Connection553
+        connect Tr_32_10.sec_2 "Transmission Line33.b_out" as Connection554
+        connect Tr_32_10.sec_3 "Transmission Line33.a_out" as Connection555
+        connect "Transmission Line33.c_in" Junction99 as Connection589
+        connect Junction99 "Bus 10.C-" as Connection590
+        connect TL_10_11.c_out Junction99 as Connection591
+        [
+            breakpoints = 9628, 9212
+        ]
+        connect "Transmission Line33.b_in" Junction100 as Connection592
+        connect Junction100 "Bus 10.B-" as Connection593
+        connect TL_10_11.b_out Junction100 as Connection594
+        [
+            breakpoints = 9652, 8876; 9676, 9200
+        ]
+        connect "Transmission Line33.a_in" Junction101 as Connection595
+        connect Junction101 "Bus 10.A-" as Connection596
+        connect TL_10_11.a_out Junction101 as Connection597
+        [
+            breakpoints = 9668, 8860; 9672, 9184
+        ]
+        connect "Bus 12.B+" CL_12.B as Connection628
+        connect "Bus 12.A+" CL_12.A as Connection629
+        [
+            breakpoints = 9252, 8008; 9228, 8008
+        ]
+        connect "Bus 12.C+" CL_12.C as Connection630
+        [
+            breakpoints = 9060, 8004; 9092, 8004
+        ]
+        connect Tr12-11.sec_3 Junction108 as Connection634
+        connect Junction108 "Bus 12.A-" as Connection635
+        connect Tr12-13.prm_3 Junction108 as Connection636
+        [
+            breakpoints = 9412, 8208
+        ]
+        connect Tr12-11.sec_2 Junction109 as Connection637
+        connect Junction109 "Bus 12.B-" as Connection638
+        connect Tr12-13.prm_2 Junction109 as Connection639
+        [
+            breakpoints = 9488, 8116; 9376, 8120; 9364, 8180
+        ]
+        connect Tr12-11.sec_1 Junction110 as Connection640
+        connect Junction110 "Bus 12.C-" as Connection641
+        connect Tr12-13.prm_1 Junction110 as Connection642
+        [
+            breakpoints = 9524, 8020; 9336, 8136; 9072, 8140
+        ]
+        connect TL_10_13.a_in Junction111 as Connection643
+        connect TL_10_13.b_in Junction112 as Connection646
+        connect TL_10_13.c_in Junction113 as Connection649
+        connect Tr12-13.sec_1 Junction114 as Connection658
+        connect Junction114 Junction113 as Connection659
+        connect TL_13_14.a_in Junction114 as Connection660
+        connect Tr12-13.sec_2 Junction115 as Connection661
+        connect Junction115 Junction112 as Connection662
+        connect TL_13_14.b_in Junction115 as Connection663
+        connect Tr12-13.sec_3 Junction116 as Connection664
+        connect Junction116 Junction111 as Connection665
+        connect TL_13_14.c_in Junction116 as Connection666
+        connect TL_14_15.a_out Junction120 as Connection682
+        [
+            breakpoints = 10412, 7124; 10396, 7080
+        ]
+        connect Junction120 "Bus 15.C-" as Connection683
+        connect TL_15_16.a_in Junction120 as Connection684
+        [
+            breakpoints = 10744, 7060
+        ]
+        connect TL_14_15.b_out Junction121 as Connection685
+        [
+            breakpoints = 10464, 7100; 10484, 7092
+        ]
+        connect Junction121 "Bus 15.B-" as Connection686
+        connect TL_15_16.b_in Junction121 as Connection687
+        [
+            breakpoints = 10736, 7156; 10728, 7080
+        ]
+        connect TL_14_15.c_out Junction122 as Connection688
+        [
+            breakpoints = 10492, 7136; 10608, 7132
+        ]
+        connect Junction122 "Bus 15.A-" as Connection689
+        connect TL_15_16.c_in Junction122 as Connection690
+        [
+            breakpoints = 10672, 7160; 10672, 7100
+        ]
+        connect Junction37 Junction123 as Connection691
+        connect Junction123 Junction45 as Connection692
+        connect TL_15_16.a_out Junction123 as Connection693
+        [
+            breakpoints = 11140, 6916
+        ]
+        connect Junction38 Junction124 as Connection694
+        [
+            breakpoints = 11808, 6932
+        ]
+        connect Junction124 Junction44 as Connection695
+        connect TL_15_16.b_out Junction124 as Connection696
+        [
+            breakpoints = 11752, 7132
+        ]
+        connect "Transmission Line21.a_in" Junction125 as Connection697
+        [
+            breakpoints = 11924, 6952
+        ]
+        connect Junction125 Junction39 as Connection698
+        [
+            breakpoints = 11924, 6908
+        ]
+        connect TL_15_16.c_out Junction125 as Connection699
+        [
+            breakpoints = 11912, 7128
+        ]
+        connect CL_4.C "Bus 4.C+" as Connection708
+        [
+            breakpoints = 7972, 7176
+        ]
+        connect CL_4.B "Bus 4.B+" as Connection707
+        [
+            breakpoints = 8068, 7184
+        ]
+        connect TL_13_14.c_out Junction126 as Connection709
+        [
+            breakpoints = 9996, 7576; 10112, 7572
+        ]
+        connect Junction126 "Bus 14.A-" as Connection710
+        connect TL_4_14.c_out Junction126 as Connection711
+        [
+            breakpoints = 9164, 7524; 9184, 7552; 10088, 7544; 10088, 7544
+        ]
+        connect TL_13_14.b_out Junction127 as Connection712
+        [
+            breakpoints = 9968, 7540; 9988, 7532
+        ]
+        connect Junction127 "Bus 14.B-" as Connection713
+        connect TL_4_14.b_out Junction127 as Connection714
+        [
+            breakpoints = 9212, 7328; 9216, 7524
+        ]
+        connect TL_13_14.a_out Junction128 as Connection715
+        [
+            breakpoints = 9916, 7564; 9900, 7520
+        ]
+        connect Junction128 "Bus 14.C-" as Connection716
+        connect TL_4_14.a_out Junction128 as Connection717
+        [
+            breakpoints = 9236, 7304; 9236, 7496
+        ]
+        connect CL_3.C "Bus 3.C+" as Connection721
+        [
+            breakpoints = 7440, 6608
+        ]
+        connect CL_3.B "Bus 3.B+" as Connection722
+        [
+            breakpoints = 7536, 6616
+        ]
+        connect "Bus 4.A+" CL_4.A as Connection723
+        [
+            breakpoints = 8140, 7180
+        ]
+        connect TL_4_14.c_in Junction129 as Connection724
+        [
+            breakpoints = 8408, 7360; 8360, 7264
+        ]
+        connect TL3-4.c_out Junction129 as Connection726
+        [
+            breakpoints = 7784, 6920; 7784, 7368; 8176, 7336
+        ]
+        connect TL_4_14.b_in Junction130 as Connection727
+        [
+            breakpoints = 8300, 7344; 8216, 7412; 8068, 7404
+        ]
+        connect TL3-4.b_out Junction130 as Connection729
+        [
+            breakpoints = 7800, 7028; 7812, 7336
+        ]
+        connect TL_4_14.a_in Junction131 as Connection730
+        [
+            breakpoints = 8316, 7428; 7948, 7412
+        ]
+        connect TL3-4.a_out Junction131 as Connection732
+        [
+            breakpoints = 7816, 7016; 7844, 7312
+        ]
+        connect "Bus 3.A+" CL_3.A as Connection736
+        connect TL3-4.c_in Junction135 as Connection746
+        [
+            breakpoints = 7524, 6804; 7628, 6796
+        ]
+        connect TL_2_3.a_out Junction135 as Connection748
+        [
+            breakpoints = 7732, 6324; 7708, 6760
+        ]
+        connect Junction136 "Bus 3.B-" as Connection750
+        connect TL_2_3.b_out Junction136 as Connection751
+        [
+            breakpoints = 7308, 6292; 7340, 6728; 7536, 6728
+        ]
+        connect Junction137 "Bus 3.C-" as Connection753
+        connect TL_2_3.c_out Junction137 as Connection754
+        [
+            breakpoints = 7256, 6364; 7308, 6772
+        ]
+        connect CL_18.C "Bus 18.C+" as Connection755
+        [
+            breakpoints = 9116, 6244
+        ]
+        connect CL_18.B "Bus 18.B+" as Connection756
+        [
+            breakpoints = 9212, 6252
+        ]
+        connect "Bus 18.A+" CL_18.A as Connection757
+        connect Junction135 Junction141 as Connection770
+        connect Junction141 "Bus 3.A-" as Connection771
+        connect TL3-6.c_in Junction141 as Connection772
+        [
+            breakpoints = 7912, 6736
+        ]
+        connect TL3-4.b_in Junction142 as Connection773
+        [
+            breakpoints = 7460, 7024
+        ]
+        connect Junction142 Junction136 as Connection774
+        [
+            breakpoints = 7460, 6756; 7532, 6752
+        ]
+        connect TL3-6.b_in Junction142 as Connection775
+        [
+            breakpoints = 7928, 6768
+        ]
+        connect TL3-4.a_in Junction143 as Connection776
+        connect Junction143 Junction137 as Connection777
+        [
+            breakpoints = 7436, 6800
+        ]
+        connect TL3-6.a_in Junction143 as Connection778
+        [
+            breakpoints = 8068, 6856; 7432, 6820; 7432, 6856; 7432, 6864; 7432, 6836; 7432, 6824; 7432, 6804
+        ]
+        connect TL_17_18.a_in Junction144 as Connection779
+        connect Junction144 "Bus 18.A-" as Connection780
+        connect TL3-6.c_out Junction144 as Connection781
+        connect TL_17_18.b_in Junction145 as Connection782
+        [
+            breakpoints = 9212, 6448
+        ]
+        connect Junction145 "Bus 18.B-" as Connection783
+        connect TL3-6.b_out Junction145 as Connection784
+        connect TL_17_18.c_in Junction146 as Connection785
+        [
+            breakpoints = 9092, 6452
+        ]
+        connect Junction146 "Bus 18.C-" as Connection786
+        connect TL3-6.a_out Junction146 as Connection787
+        [
+            breakpoints = 9116, 6360; 9108, 6352; 9108, 6408; 9108, 6404; 9108, 6404
+        ]
+        connect Bus7.C+ Junction147 as Connection797
+        connect Junction147 TL7-8.c_out as Connection798
+        connect CL_7.C Junction147 as Connection799
+        connect Bus7.B+ Junction148 as Connection800
+        connect Junction148 TL7-8.b_out as Connection801
+        connect CL_7.B Junction148 as Connection802
+        connect Bus7.A+ Junction149 as Connection803
+        connect Junction149 TL7-8.a_out as Connection804
+        connect CL_7.A Junction149 as Connection805
+        connect "Bus 8.C+" Junction150 as Connection812
+        connect Junction150 "Transmission Line39.c_out" as Connection813
+        connect CL_8.C Junction150 as Connection814
+        connect "Bus 8.B+" Junction151 as Connection815
+        connect Junction151 "Transmission Line39.b_out" as Connection816
+        connect CL_8.B Junction151 as Connection817
+        connect "Bus 8.A+" Junction152 as Connection818
+        connect Junction152 "Transmission Line39.a_out" as Connection819
+        connect CL_8.A Junction152 as Connection820
+        connect "Transmission Line39.c_in" Bus9.C- as Connection836
+        [
+            breakpoints = 6068, 7920
+        ]
+        connect "Transmission Line39.b_in" Bus9.B- as Connection837
+        [
+            breakpoints = 6580, 7888; 6164, 7868
+        ]
+        connect "Transmission Line39.a_in" Bus9.A- as Connection838
+        [
+            breakpoints = 6672, 7848; 6272, 7848
+        ]
+        connect "Bus 39.C+" Junction156 as Connection839
+        connect TL9-39.c_in Junction156 as Connection841
+        [
+            breakpoints = 2324, 7324; 2332, 7072; 2360, 7068
+        ]
+        connect "Bus 39.B+" Junction157 as Connection842
+        connect TL9-39.b_in Junction157 as Connection844
+        [
+            breakpoints = 2420, 7268; 2692, 7072
+        ]
+        connect "Bus 39.A+" Junction158 as Connection845
+        connect TL9-39.a_in Junction158 as Connection847
+        [
+            breakpoints = 2728, 7376; 2704, 7008
+        ]
+        connect TL7-8.a_in Junction162 as Connection857
+        [
+            breakpoints = 7008, 8656
+        ]
+        connect Junction162 "Bus 8.A-" as Connection858
+        [
+            breakpoints = 6772, 8652
+        ]
+        connect TL5-8.c_in Junction162 as Connection859
+        [
+            breakpoints = 6936, 8596
+        ]
+        connect TL7-8.b_in Junction163 as Connection860
+        [
+            breakpoints = 6988, 8704
+        ]
+        connect Junction163 "Bus 8.B-" as Connection861
+        [
+            breakpoints = 6692, 8692
+        ]
+        connect TL5-8.b_in Junction163 as Connection862
+        [
+            breakpoints = 7112, 8692
+        ]
+        connect TL7-8.c_in Junction164 as Connection863
+        connect Junction164 "Bus 8.C-" as Connection864
+        [
+            breakpoints = 6592, 8740
+        ]
+        connect TL5-8.a_in Junction164 as Connection865
+        [
+            breakpoints = 6860, 8424
+        ]
+        connect Junction129 Junction165 as Connection869
+        connect Junction165 "Bus 4.A-" as Connection870
+        [
+            breakpoints = 8168, 7304
+        ]
+        connect TL5-4.a_in Junction165 as Connection871
+        [
+            breakpoints = 8164, 7500
+        ]
+        connect Junction130 Junction166 as Connection872
+        connect Junction166 "Bus 4.B-" as Connection873
+        connect TL5-4.b_in Junction166 as Connection874
+        [
+            breakpoints = 7712, 7468; 8064, 7464
+        ]
+        connect Junction131 Junction167 as Connection875
+        connect Junction167 "Bus 4.C-" as Connection876
+        connect TL5-4.c_in Junction167 as Connection877
+        [
+            breakpoints = 7692, 7396; 7908, 7388; 7928, 7288; 7972, 7288; 7968, 7288
+        ]
+        connect "Bus 6.C+" Junction168 as Connection878
+        connect Junction168 TL_6_7.c_out as Connection879
+        connect "Bus 6.B+" Junction169 as Connection881
+        connect Junction169 TL_6_7.b_out as Connection882
+        connect Junction170 TL_6_7.a_out as Connection885
+        connect TL_6_7.c_in Bus7.C- as Connection890
+        [
+            breakpoints = 7220, 9548; 6916, 9492
+        ]
+        connect TL_6_7.b_in Bus7.B- as Connection891
+        [
+            breakpoints = 7240, 9516; 7004, 9496
+        ]
+        connect TL_6_7.a_in Bus7.A- as Connection892
+        [
+            breakpoints = 7248, 9496; 7100, 9480
+        ]
+        connect "Bus 6.A+" Junction171 as Connection893
+        connect Junction171 Junction170 as Connection894
+        connect TL_6_11.c_in Junction171 as Connection895
+        [
+            breakpoints = 7568, 10176
+        ]
+        connect Junction172 Junction169 as Connection897
+        connect TL_6_11.b_in Junction172 as Connection898
+        [
+            breakpoints = 7524, 9776; 7484, 10124
+        ]
+        connect Junction173 Junction168 as Connection900
+        connect TL_6_11.a_in Junction173 as Connection901
+        [
+            breakpoints = 7480, 9736; 7432, 10076
+        ]
+        connect "Bus 11.C+" Junction174 as Connection902
+        connect Junction174 "Constant Impedance Load25.C" as Connection903
+        [
+            breakpoints = 8996, 8944
+        ]
+        connect TL_6_11.a_out Junction174 as Connection904
+        [
+            breakpoints = 8860, 9720
+        ]
+        connect "Bus 11.B+" Junction175 as Connection905
+        connect Junction175 "Constant Impedance Load25.B" as Connection906
+        [
+            breakpoints = 9008, 8876
+        ]
+        connect TL_6_11.b_out Junction175 as Connection907
+        [
+            breakpoints = 9032, 9748
+        ]
+        connect "Bus 11.A+" Junction176 as Connection908
+        connect Junction176 "Constant Impedance Load25.A" as Connection909
+        [
+            breakpoints = 9000, 8804
+        ]
+        connect TL_6_11.c_out Junction176 as Connection910
+        [
+            breakpoints = 8564, 9780; 8692, 8728; 8996, 8728; 9008, 8764; 9004, 8764; 8996, 8784
+        ]
+        connect TL5-8.a_out Junction177 as Connection911
+        connect Junction177 "Bus 5.C-" as Connection912
+        [
+            breakpoints = 7536, 8208
+        ]
+        connect TL6-8.a_out Junction177 as Connection913
+        [
+            breakpoints = 7600, 8272
+        ]
+        connect TL5-8.b_out Junction178 as Connection914
+        [
+            breakpoints = 7628, 8364
+        ]
+        connect Junction178 "Bus 5.B-" as Connection915
+        connect TL6-8.b_out Junction178 as Connection916
+        [
+            breakpoints = 7696, 8440
+        ]
+        connect TL5-8.c_out Junction179 as Connection917
+        [
+            breakpoints = 7764, 8408
+        ]
+        connect Junction179 "Bus 5.A-" as Connection918
+        connect TL6-8.c_out Junction179 as Connection919
+        [
+            breakpoints = 7844, 8416; 7748, 8276
+        ]
+        connect Tr_23_36.sec_2 "Transmission Line14.b_out" as Connection958
+        connect Tr_23_36.sec_3 "Transmission Line14.a_out" as Connection959
+        connect Tr_23_36.sec_1 "Transmission Line14.c_out" as Connection960
+        connect "Bus 15.B+" CL_15.B as Connection985
+        [
+            breakpoints = 10492, 6952
+        ]
+        connect "Bus 15.A+" CL_15.A as Connection987
+        [
+            breakpoints = 10588, 6968
+        ]
+        connect "Bus 15.C+" CL_15.C as Connection986
+        [
+            breakpoints = 10396, 6936
+        ]
+        connect Tr_29_38.sec_1 "Bus 29.C-" as Connection988
+        [
+            breakpoints = 12512, 4924; 10312, 4288
+        ]
+        connect "Bus 29.B-" Tr_29_38.sec_2 as Connection989
+        [
+            breakpoints = 10408, 4348; 10408, 4344; 12544, 4892; 12896, 4908
+        ]
+        connect Tr_29_38.sec_3 "Bus 29.A-" as Connection990
+        [
+            breakpoints = 13112, 4864; 12652, 4860
+        ]
+        connect "Bus 29.A+" Junction183 as Connection991
+        [
+            breakpoints = 10504, 4180
+        ]
+        connect Junction183 CL_29.A as Connection992
+        connect TL_28_29.a_out Junction183 as Connection993
+        [
+            breakpoints = 10208, 3856; 10644, 3864; 10540, 4172
+        ]
+        connect CL_29.B Junction184 as Connection994
+        connect Junction184 "Bus 29.B+" as Connection995
+        [
+            breakpoints = 10408, 4180
+        ]
+        connect TL_28_29.b_out Junction184 as Connection996
+        [
+            breakpoints = 10268, 4344; 10284, 4116
+        ]
+        connect CL_29.C Junction185 as Connection997
+        connect Junction185 "Bus 29.C+" as Connection998
+        [
+            breakpoints = 10312, 4196
+        ]
+        connect TL_28_29.c_out Junction185 as Connection999
+        [
+            breakpoints = 10276, 4344; 10296, 4180
+        ]
+        connect Tr_32_11.sec_3 "Bus 6.A-" as Connection1206
+        connect Tr_32_11.sec_2 "Bus 6.B-" as Connection1207
+        connect Tr_32_11.sec_1 "Bus 6.C-" as Connection1208
+        connect "Bus Join1.out" "Diesel Genset1.Inputs" as Connection1209
+        [
+            breakpoints = 7064, 11792
+        ]
+        connect Constant0.out "Bus Join1.in" as Connection1210
+        connect Constant11.out "Bus Join1.in1" as Connection1211
+        [
+            breakpoints = 6964, 11724
+        ]
+        connect Constant12.out "Bus Join1.in2" as Connection1059
+        connect Constant13.out "Bus Join1.in3" as Connection1060
+        connect Constant14.out "Bus Join1.in4" as Connection1061
+        connect Constant15.out "Bus Join1.in5" as Connection1062
+        connect Constant16.out "Bus Join1.in6" as Connection1063
+        connect Constant17.out "Bus Join1.in7" as Connection1064
+        connect Constant18.out "Bus Join1.in8" as Connection1065
+        connect "Diesel Genset1.C" "Bus 31.C-" as Connection1212
+        connect "Diesel Genset1.B" "Bus 31.B-" as Connection1213
+        connect "Diesel Genset1.A" "Bus 31.A-" as Connection1214
+        connect "Bus Join2.out" "Diesel Genset2.Inputs" as Connection1215
+        [
+            breakpoints = 9768, 10800
+        ]
+        connect Constant19.out "Bus Join2.in" as Connection1216
+        connect Constant20.out "Bus Join2.in1" as Connection1217
+        [
+            breakpoints = 9668, 10732
+        ]
+        connect Constant21.out "Bus Join2.in2" as Connection1218
+        connect Constant22.out "Bus Join2.in3" as Connection1219
+        connect Constant23.out "Bus Join2.in4" as Connection1220
+        connect Constant24.out "Bus Join2.in5" as Connection1221
+        connect Constant25.out "Bus Join2.in6" as Connection1222
+        connect Constant26.out "Bus Join2.in7" as Connection1223
+        connect Constant27.out "Bus Join2.in8" as Connection1224
+        connect "Bus 32.C-" "Diesel Genset2.C" as Connection1225
+        connect "Bus 32.B-" "Diesel Genset2.B" as Connection1226
+        connect "Bus 32.A-" "Diesel Genset2.A" as Connection1227
+        connect "Bus Join3.out" "Diesel Genset3.Inputs" as Connection1228
+        [
+            breakpoints = 10452, 10904
+        ]
+        connect Constant28.out "Bus Join3.in" as Connection1229
+        connect Constant29.out "Bus Join3.in1" as Connection1230
+        [
+            breakpoints = 10352, 10836
+        ]
+        connect Constant30.out "Bus Join3.in2" as Connection1231
+        connect Constant31.out "Bus Join3.in3" as Connection1232
+        connect Constant32.out "Bus Join3.in4" as Connection1233
+        connect Constant33.out "Bus Join3.in5" as Connection1234
+        connect Constant34.out "Bus Join3.in6" as Connection1235
+        connect Constant35.out "Bus Join3.in7" as Connection1236
+        connect Constant36.out "Bus Join3.in8" as Connection1237
+        connect "Diesel Genset3.C" "Bus 34.C-" as Connection1238
+        connect "Diesel Genset3.B" "Bus 34.B-" as Connection1239
+        connect "Diesel Genset3.A" "Bus 34.A-" as Connection1240
+        connect "Bus Join4.out" "Diesel Genset4.Inputs" as Connection1241
+        [
+            breakpoints = 11200, 10820
+        ]
+        connect Constant37.out "Bus Join4.in" as Connection1242
+        connect Constant38.out "Bus Join4.in1" as Connection1243
+        [
+            breakpoints = 11100, 10752
+        ]
+        connect Constant39.out "Bus Join4.in2" as Connection1244
+        connect Constant40.out "Bus Join4.in3" as Connection1245
+        connect Constant41.out "Bus Join4.in4" as Connection1246
+        connect Constant42.out "Bus Join4.in5" as Connection1247
+        connect Constant43.out "Bus Join4.in6" as Connection1248
+        connect Constant44.out "Bus Join4.in7" as Connection1249
+        connect Constant45.out "Bus Join4.in8" as Connection1250
+        connect "Diesel Genset4.C" "Bus 33.C-" as Connection1251
+        connect "Diesel Genset4.B" "Bus 33.B-" as Connection1252
+        connect "Diesel Genset4.A" "Bus 33.A-" as Connection1253
+        connect "Bus Join5.out" "Diesel Genset5.Inputs" as Connection1254
+        [
+            breakpoints = 11932, 10888
+        ]
+        connect Constant46.out "Bus Join5.in" as Connection1255
+        connect Constant47.out "Bus Join5.in1" as Connection1256
+        [
+            breakpoints = 11832, 10820
+        ]
+        connect Constant48.out "Bus Join5.in2" as Connection1257
+        connect Constant49.out "Bus Join5.in3" as Connection1258
+        connect Constant50.out "Bus Join5.in4" as Connection1259
+        connect Constant51.out "Bus Join5.in5" as Connection1260
+        connect Constant52.out "Bus Join5.in6" as Connection1261
+        connect Constant53.out "Bus Join5.in7" as Connection1262
+        connect Constant54.out "Bus Join5.in8" as Connection1263
+        connect "Bus 36.C-" "Diesel Genset5.C" as Connection1264
+        connect "Bus 36.B-" "Diesel Genset5.B" as Connection1265
+        connect "Bus 36.A-" "Diesel Genset5.A" as Connection1266
+        connect "Bus Join6.out" "Diesel Genset6.Inputs" as Connection1267
+        [
+            breakpoints = 14264, 7948
+        ]
+        connect Constant55.out "Bus Join6.in" as Connection1268
+        connect Constant56.out "Bus Join6.in1" as Connection1269
+        [
+            breakpoints = 14196, 8048
+        ]
+        connect Constant57.out "Bus Join6.in2" as Connection1270
+        connect Constant58.out "Bus Join6.in3" as Connection1271
+        connect Constant59.out "Bus Join6.in4" as Connection1272
+        connect Constant60.out "Bus Join6.in5" as Connection1273
+        connect Constant61.out "Bus Join6.in6" as Connection1274
+        connect Constant62.out "Bus Join6.in7" as Connection1275
+        connect Constant63.out "Bus Join6.in8" as Connection1276
+        connect "Diesel Genset6.A" "Bus 35.A-" as Connection1277
+        connect "Diesel Genset6.B" "Bus 35.B-" as Connection1278
+        connect "Diesel Genset6.C" "Bus 35.C-" as Connection1279
+        connect "Bus Join7.out" "Diesel Genset7.Inputs" as Connection1280
+        [
+            breakpoints = 14364, 5648
+        ]
+        connect Constant64.out "Bus Join7.in" as Connection1281
+        connect Constant65.out "Bus Join7.in1" as Connection1282
+        [
+            breakpoints = 14264, 5580
+        ]
+        connect Constant66.out "Bus Join7.in2" as Connection1283
+        connect Constant67.out "Bus Join7.in3" as Connection1284
+        connect Constant68.out "Bus Join7.in4" as Connection1285
+        connect Constant69.out "Bus Join7.in5" as Connection1286
+        connect Constant70.out "Bus Join7.in6" as Connection1287
+        connect Constant71.out "Bus Join7.in7" as Connection1288
+        connect Constant72.out "Bus Join7.in8" as Connection1289
+        connect "BUS 38.C-" "Diesel Genset7.C" as Connection1290
+        connect "BUS 38.B-" "Diesel Genset7.B" as Connection1291
+        connect "BUS 38.A-" "Diesel Genset7.A" as Connection1292
+        connect "Bus Join8.out" "Diesel Genset8.Inputs" as Connection1293
+        [
+            breakpoints = 7568, 2732
+        ]
+        connect Constant73.out "Bus Join8.in" as Connection1294
+        connect Constant74.out "Bus Join8.in1" as Connection1295
+        [
+            breakpoints = 7668, 2800
+        ]
+        connect Constant75.out "Bus Join8.in2" as Connection1296
+        connect Constant76.out "Bus Join8.in3" as Connection1297
+        connect Constant77.out "Bus Join8.in4" as Connection1298
+        connect Constant78.out "Bus Join8.in5" as Connection1299
+        connect Constant79.out "Bus Join8.in6" as Connection1300
+        connect Constant80.out "Bus Join8.in7" as Connection1301
+        connect Constant81.out "Bus Join8.in8" as Connection1302
+        connect "Diesel Genset8.A" "Bus 37.A-" as Connection1303
+        connect "Diesel Genset8.B" "Bus 37.B-" as Connection1304
+        connect "Diesel Genset8.C" "Bus 37.C-" as Connection1305
+        connect "Bus Join9.out" "Diesel Genset9.Inputs" as Connection1306
+        [
+            breakpoints = 6200, 2732
+        ]
+        connect Constant82.out "Bus Join9.in" as Connection1307
+        connect Constant83.out "Bus Join9.in1" as Connection1308
+        [
+            breakpoints = 6300, 2800
+        ]
+        connect Constant84.out "Bus Join9.in2" as Connection1309
+        connect Constant85.out "Bus Join9.in3" as Connection1310
+        connect Constant86.out "Bus Join9.in4" as Connection1311
+        connect Constant87.out "Bus Join9.in5" as Connection1312
+        connect Constant88.out "Bus Join9.in6" as Connection1313
+        connect Constant89.out "Bus Join9.in7" as Connection1314
+        connect Constant90.out "Bus Join9.in8" as Connection1315
+        connect "Diesel Genset9.A" "Bus 30.A-" as Connection1316
+        connect "Diesel Genset9.B" "Bus 30.B-" as Connection1317
+        connect "Diesel Genset9.C" "Bus 30.C-" as Connection1318
+        connect CL_39.C "Bus 39.C-" as Connection1319
+        connect CL_39.B "Bus 39.B-" as Connection1320
+        connect CL_39.A "Bus 39.A-" as Connection1321
+        connect TL_2_3.b_in Junction193 as Connection1324
+        [
+            breakpoints = 4792, 6080; 4600, 5600
+        ]
+        connect Junction193 "Bus 2.B-" as Connection1325
+        [
+            breakpoints = 4568, 5512
+        ]
+        connect "Transmission Line28.b_in" Junction193 as Connection1326
+        [
+            breakpoints = 4140, 5572
+        ]
+        connect "Bus 2.A-" Junction194 as Connection1328
+        [
+            breakpoints = 4700, 5528
+        ]
+        connect Junction194 TL_2_3.a_in as Connection1329
+        [
+            breakpoints = 4896, 5520; 5024, 6028
+        ]
+        connect "Transmission Line28.a_in" Junction194 as Connection1330
+        [
+            breakpoints = 4280, 5628; 4736, 5648
+        ]
+        connect "Bus 2.C-" Junction195 as Connection1332
+        connect Junction195 TL_2_3.c_in as Connection1333
+        [
+            breakpoints = 4560, 6196
+        ]
+        connect "Transmission Line28.c_in" Junction195 as Connection1334
+        [
+            breakpoints = 4160, 5536; 4500, 5540
+        ]
+        connect "Bus 25.A+" Junction196 as Connection1337
+        connect TL_25_26.c_in Junction196 as Connection1339
+        [
+            breakpoints = 7504, 4364; 7504, 4848; 6776, 4824
+        ]
+        connect "Bus 25.B+" Junction197 as Connection1340
+        connect TL_25_26.b_in Junction197 as Connection1342
+        [
+            breakpoints = 7472, 4352; 7472, 4812
+        ]
+        connect CL_25.C Junction93 as Connection1358
+        [
+            breakpoints = 6560, 4764; 6540, 4796
+        ]
+        connect Junction172 TL6-8.b_in as Connection1366
+        [
+            breakpoints = 7280, 10092; 7408, 10048; 7428, 9700; 7612, 9668
+        ]
+        connect TL6-8.a_in Junction173 as Connection1368
+        [
+            breakpoints = 7396, 9648; 7208, 10072
+        ]
+        connect TL6-8.c_in Junction170 as Connection1367
+        [
+            breakpoints = 7648, 9696; 7452, 9716; 7352, 10060
+        ]
+        connect "Bus 32.A+" "Transmission Line4.a_out" as Connection1369
+        [
+            breakpoints = 10076, 10296; 10076, 10296; 10080, 10260
+        ]
+        connect "Bus 32.B+" "Transmission Line4.b_out" as Connection1371
+        [
+            breakpoints = 9980, 10296
+        ]
+        connect "Transmission Line4.c_out" "Bus 32.C+" as Connection1370
+        [
+            breakpoints = 9884, 10312; 9884, 10320
+        ]
+        connect "Transmission Line5.a_out" "Bus 34.A+" as Connection1372
+        [
+            breakpoints = 10808, 10284; 10808, 10304
+        ]
+        connect "Bus 34.C+" "Transmission Line5.c_out" as Connection1373
+        [
+            breakpoints = 10616, 10300
+        ]
+        connect "Bus 34.B+" "Transmission Line5.b_out" as Connection1374
+        [
+            breakpoints = 10712, 10284
+        ]
+        connect "Bus 33.A+" "Transmission Line6.a_out" as Connection1376
+        [
+            breakpoints = 11508, 10284
+        ]
+        connect "Bus 33.C+" "Transmission Line6.c_out" as Connection1375
+        [
+            breakpoints = 11316, 10300
+        ]
+        connect "Transmission Line6.b_out" "Bus 33.B+" as Connection1377
+        [
+            breakpoints = 11412, 10284
+        ]
+        connect "Bus 36.A+" "Transmission Line7.a_out" as Connection1380
+        [
+            breakpoints = 12260, 10292
+        ]
+        connect "Bus 36.B+" "Transmission Line7.b_out" as Connection1378
+        [
+            breakpoints = 12164, 10292
+        ]
+        connect "Transmission Line7.c_out" "Bus 36.C+" as Connection1379
+        [
+            breakpoints = 12068, 10308
+        ]
+        connect "Transmission Line 22-23.a_in" "Bus 22.A-" as Connection1381
+        [
+            breakpoints = 12616, 8164; 12600, 8132
+        ]
+        connect "Bus 22.B-" "Transmission Line 22-23.b_in" as Connection1382
+        [
+            breakpoints = 12508, 8104; 12524, 8104
+        ]
+        connect "Transmission Line 22-23.c_in" "Bus 22.C-" as Connection1383
+        [
+            breakpoints = 12404, 8152; 12408, 8072
+        ]
+        connect "Bus 35.A+" Tr6.prm_3 as Connection1384
+        connect "Bus 35.B+" Tr6.prm_2 as Connection1385
+        connect "Bus 35.C+" Tr6.prm_1 as Connection1386
+        connect "Bus 22.A+" Junction198 as Connection1387
+        [
+            breakpoints = 12600, 7968
+        ]
+        connect Junction198 "Transmission Line20.a_out" as Connection1388
+        [
+            breakpoints = 12536, 7952; 12536, 7936
+        ]
+        connect Tr6.sec_3 Junction198 as Connection1389
+        [
+            breakpoints = 12580, 7960
+        ]
+        connect "Bus 22.B+" Junction199 as Connection1390
+        [
+            breakpoints = 12504, 7980; 12496, 7972
+        ]
+        connect Junction199 "Transmission Line20.b_out" as Connection1391
+        connect Tr6.sec_2 Junction199 as Connection1392
+        connect "Transmission Line20.c_out" Junction200 as Connection1393
+        connect Junction200 "Bus 22.C+" as Connection1394
+        [
+            breakpoints = 12400, 7956; 12400, 7948; 12404, 7944; 12404, 7984
+        ]
+        connect Tr6.sec_1 Junction200 as Connection1395
+        [
+            breakpoints = 12440, 7856
+        ]
+        connect "BUS 38.C+" Tr_29_38.prm_1 as Connection1396
+        [
+        ]
+        connect "BUS 38.B+" Tr_29_38.prm_2 as Connection1397
+        [
+        ]
+        connect "BUS 38.A+" Tr_29_38.prm_3 as Connection1398
+        [
+        ]
+        connect "Bus 37.C+" Tr_25_37.prm_3 as Connection1400
+        [
+            breakpoints = 7480, 3284; 7464, 3316; 7460, 3324; 7459, 3329; 7460, 3328; 7512, 3328; 7584, 3792
+        ]
+        connect "Bus 37.B+" Tr_25_37.prm_2 as Connection1399
+        [
+            breakpoints = 7384, 3300; 7392, 3348; 7392, 3360; 7256, 3344; 7244, 3592; 7352, 3628
+        ]
+        connect "Bus 37.A+" Tr_25_37.prm_1 as Connection1401
+        [
+            breakpoints = 7288, 3300; 7288, 3328; 7208, 3328; 7204, 3716; 7452, 3740
+        ]
+        connect TL_25_26.a_in Junction201 as Connection1402
+        connect Junction201 Junction93 as Connection1403
+        [
+            breakpoints = 6536, 4796
+        ]
+        connect Tr_25_37.sec_3 Junction201 as Connection1404
+        connect Junction197 Junction202 as Connection1405
+        connect Junction202 CL_25.B as Connection1406
+        [
+            breakpoints = 6636, 4780; 6632, 4756
+        ]
+        connect Tr_25_37.sec_2 Junction202 as Connection1407
+        [
+            breakpoints = 6820, 4776
+        ]
+        connect CL_25.A Junction203 as Connection1408
+        connect Junction203 Junction196 as Connection1409
+        [
+            breakpoints = 6704, 4772; 6732, 4780
+        ]
+        connect Tr_25_37.sec_1 Junction203 as Connection1410
+        [
+            breakpoints = 7228, 4724
+        ]
+        connect Tr_2_30.prm_3 "Bus 30.A+" as Connection1411
+        connect Tr_2_30.prm_2 "Bus 30.B+" as Connection1412
+        connect Tr_2_30.prm_1 "Bus 30.C+" as Connection1413
+        connect "Bus 2.C+" Junction204 as Connection1417
+        [
+            breakpoints = 4508, 5424
+        ]
+        connect Junction204 TL_2_25.c_out as Connection1418
+        [
+            breakpoints = 4528, 5388; 4524, 5388; 4988, 5376
+        ]
+        connect Tr_2_30.sec_1 Junction204 as Connection1419
+        [
+            breakpoints = 4728, 5212; 4432, 5244; 4452, 5416
+        ]
+        connect "Bus 2.B+" Junction205 as Connection1420
+        connect Junction205 TL_2_25.b_out as Connection1421
+        [
+            breakpoints = 4604, 5408; 4600, 5392; 4960, 5392; 4964, 5460; 5036, 5464
+        ]
+        connect Tr_2_30.sec_2 Junction205 as Connection1422
+        [
+            breakpoints = 4624, 5420; 4596, 5416
+        ]
+        connect TL_2_25.a_out Junction206 as Connection1423
+        [
+            breakpoints = 5064, 5480; 4916, 5468; 4916, 5408
+        ]
+        connect Junction206 "Bus 2.A+" as Connection1424
+        [
+            breakpoints = 4700, 5412
+        ]
+        connect Tr_2_30.sec_3 Junction206 as Connection1425
+        [
+            breakpoints = 4544, 5428
+        ]
+        connect "Transmission Line13.b_out" Junction157 as Connection1426
+        [
+            breakpoints = 3004, 6688
+        ]
+        connect Junction156 "Transmission Line13.c_out" as Connection1428
+        [
+            breakpoints = 3092, 7096; 2908, 6704
+        ]
+        connect "Transmission Line13.a_out" Junction158 as Connection1427
+        [
+            breakpoints = 3100, 6688
+        ]
+        connect "Bus 1.C+" "Transmission Line28.c_out" as Connection1430
+        [
+            breakpoints = 3484, 5916; 3500, 5832
+        ]
+        connect "Bus 1.A+" "Transmission Line28.a_out" as Connection1431
+        [
+            breakpoints = 3676, 5920; 4116, 5912
+        ]
+        connect "Bus 1.B+" "Transmission Line28.b_out" as Connection1429
+        [
+            breakpoints = 3580, 5900; 4084, 5900
+        ]
+        connect Bus9.A+ TL9-39.a_out as Connection1433
+        [
+            breakpoints = 6268, 7700
+        ]
+        connect Bus9.B+ TL9-39.b_out as Connection1434
+        [
+            breakpoints = 6172, 7700
+        ]
+        connect TL9-39.c_out Bus9.C+ as Connection1432
+        [
+            breakpoints = 6076, 7716
+        ]
+        connect "Bus 5.B+" TL5-4.b_out as Connection1436
+        [
+            breakpoints = 7660, 8060
+        ]
+        connect "Bus 5.A+" TL5-4.a_out as Connection1437
+        [
+            breakpoints = 7756, 8060
+        ]
+        connect TL5-4.c_out "Bus 5.C+" as Connection1435
+        [
+            breakpoints = 7564, 8076
+        ]
+        connect TL_10_13.b_out "Bus 10.B+" as Connection1438
+        [
+            breakpoints = 10144, 9044; 9984, 9044; 9988, 9044
+        ]
+        connect "Bus 10.C+" TL_10_13.c_out as Connection1439
+        [
+            breakpoints = 9888, 9048; 9864, 9048; 9864, 9052; 9788, 8808
+        ]
+        connect TL_10_13.a_out "Bus 10.A+" as Connection1440
+        [
+            breakpoints = 10132, 9072; 10080, 9072
+        ]
+        connect "Bus 17.C+" TL_17_18.c_out as Connection1441
+        [
+            breakpoints = 10764, 6528; 10748, 6488
+        ]
+        connect TL_17_18.a_out "Bus 17.A+" as Connection1443
+        [
+            breakpoints = 10672, 6344; 10920, 6360; 10936, 6324
+        ]
+        connect TL_17_18.b_out "Bus 17.B+" as Connection1442
+        [
+            breakpoints = 10832, 6448; 10844, 6420
+        ]
+        connect Junction113 Junction207 as Connection1444
+        connect Junction207 "Bus 13.C-" as Connection1445
+        connect "Bus 13.C+" Junction207 as Connection1446
+        [
+            breakpoints = 10336, 7896; 10304, 7828; 10168, 7840
+        ]
+        connect Junction111 Junction208 as Connection1447
+        connect Junction208 "Bus 13.A-" as Connection1448
+        connect "Bus 13.A+" Junction208 as Connection1449
+        [
+            breakpoints = 10244, 8196; 10192, 8192
+        ]
+        connect Junction112 Junction209 as Connection1450
+        connect Junction209 "Bus 13.B-" as Connection1451
+        connect "Bus 13.B+" Junction209 as Connection1452
+        connect TL_14_15.b_in "Bus 14.B+" as Connection1454
+        [
+            breakpoints = 10420, 7488; 10164, 7472; 10144, 7408; 10036, 7396; 9992, 7396; 9992, 7396
+        ]
+        connect "Bus 14.A+" TL_14_15.c_in as Connection1455
+        [
+            breakpoints = 10092, 7416; 10136, 7420; 10144, 7500; 10424, 7528
+        ]
+        connect "Bus 14.C+" TL_14_15.a_in as Connection1453
+        [
+            breakpoints = 9900, 7388; 10164, 7388; 10292, 7436
+        ]
+        connect Tr10.sec_1 Junction210 as Connection1456
+        [
+            breakpoints = 10604, 8880
+        ]
+        connect Junction210 Junction42 as Connection1457
+        connect CL_40.C Junction210 as Connection1458
+        [
+            breakpoints = 10628, 8872
+        ]
+        connect Tr10.sec_2 Junction211 as Connection1459
+        [
+            breakpoints = 10692, 8896
+        ]
+        connect Junction211 Junction41 as Connection1460
+        connect CL_40.B Junction211 as Connection1461
+        connect Tr10.sec_3 Junction212 as Connection1462
+        connect Junction212 Junction40 as Connection1463
+        [
+            breakpoints = 10804, 8920; 11076, 8924
+        ]
+        connect CL_40.A Junction212 as Connection1464
+        [
+            breakpoints = 10728, 8924; 10772, 8924
+        ]
+        connect "Transmission Line 22-23.c_out" Junction213 as Connection1465
+        connect Junction213 Junction31 as Connection1466
+        [
+            breakpoints = 12024, 9116
+        ]
+        connect CL_41.C Junction213 as Connection1467
+        connect "Bus 23.B+" Junction214 as Connection1468
+        connect Junction214 Junction32 as Connection1469
+        connect CL_41.B Junction214 as Connection1470
+        [
+            breakpoints = 12136, 9160
+        ]
+        connect "Bus 23.A+" Junction215 as Connection1471
+        connect Junction215 Junction33 as Connection1472
+        connect CL_41.A Junction215 as Connection1473
+        connect "Bus 31.A+" Junction216 as Connection1474
+        connect Junction216 CL_31.A as Connection1475
+        [
+            breakpoints = 7372, 11164
+        ]
+        connect Tr_32_11.prm_3 Junction216 as Connection1476
+        connect CL_31.B Junction217 as Connection1477
+        [
+            breakpoints = 7276, 11164
+        ]
+        connect Junction217 "Bus 31.B+" as Connection1478
+        connect Tr_32_11.prm_2 Junction217 as Connection1479
+        connect "Bus 31.C+" Junction218 as Connection1480
+        [
+            breakpoints = 7180, 11180
+        ]
+        connect Junction218 CL_31.C as Connection1481
+        connect Tr_32_11.prm_1 Junction218 as Connection1482
+        connect "Bus 11.C-" Junction219 as Connection1483
+        connect Junction219 TL_10_11.c_in as Connection1484
+        [
+            breakpoints = 9108, 8924
+        ]
+        connect Tr12-11.prm_1 Junction219 as Connection1485
+        [
+            breakpoints = 9160, 8560; 9268, 8668; 9268, 8732; 9500, 8808; 9472, 8956
+        ]
+        connect "Bus 11.B-" Junction220 as Connection1486
+        connect Junction220 TL_10_11.b_in as Connection1487
+        [
+            breakpoints = 9148, 8868
+        ]
+        connect Tr12-11.prm_2 Junction220 as Connection1488
+        [
+            breakpoints = 9144, 8860
+        ]
+        connect TL_10_11.a_in Junction221 as Connection1489
+        [
+            breakpoints = 9164, 8852
+        ]
+        connect Junction221 "Bus 11.A-" as Connection1490
+        connect Tr12-11.prm_3 Junction221 as Connection1491
+        [
+            breakpoints = 9204, 8780; 9120, 8776
+        ]
+    }
+
+    default {
+        "core/Bus Join" {
+            inputs = "2"
+            force_tml = "True"
+            execution_rate = "inherit"
+        }
+
+        "core/Constant" {
+            value = "1"
+            signal_type = "real"
+            execution_rate = "100e-6"
+            _tunable = "False"
+        }
+
+        "core/Scope" {
+            signals_data = "{}"
+            selected_signals = "[]"
+            user_range_data = "{}"
+        }
+
+        "core/Constant Impedance Load" {
+            fn = "60"
+            conn_type = "Y"
+            enable_neutral = "False"
+            set_balanced = "True"
+            Vn_3ph = "480"
+            Sn_3ph = "1.0e6"
+            pf_mode_3ph = "Unit"
+            pf_3ph = "0.9"
+            VAn = "480/(3**0.5)"
+            VAB = "480"
+            SAn = "1.0e6/3"
+            SAB = "1.0e6/3"
+            pf_modeA = "Unit"
+            pfA = "0.9"
+            VBn = "480/(3**0.5)"
+            VBC = "480"
+            SBn = "1.0e6/3"
+            SBC = "1.0e6/3"
+            pf_modeB = "Unit"
+            pfB = "0.9"
+            VCn = "480/(3**0.5)"
+            VCA = "480"
+            SCn = "1.0e6/3"
+            SCA = "1.0e6/3"
+            pf_modeC = "Unit"
+            pfC = "0.9"
+        }
+
+        "core/Diesel Genset" {
+            Sb = "2.2e6"
+            Vn = "480.0"
+            f = "60.0"
+            load = "5"
+            Ts = "200e-6"
+            Rs = "9.4035e-4"
+            Lls = "1.389e-5"
+            Lmd = "6.5282e-4"
+            Lmq = "4.778e-4"
+            Rf_prime = "2.1574e-4"
+            Llfd_prime = "1.4195e-4"
+            Rkd = "0.0443938909091"
+            Rkq = "0.00399796363636"
+            Llkd = "0.00155586168397"
+            Llkq = "9.96738215238e-05"
+            Ns_Nfd = "0.02512"
+            Ns_Nkd = "1.0"
+            Ns_Nkq = "1.0"
+            pms = "2.0"
+            J = "42.9467"
+            F = "0.572003113298"
+            T1 = "1.0e-4"
+            T2 = "1e-6"
+            T3 = "0.5001"
+            K = "10.0"
+            T4 = "25.0e-3"
+            T5 = "9.0e-4"
+            T6 = "5.74e-3"
+            Pm0 = "0.0"
+            Tmax = "10"
+            Tmin = "-10"
+            Td = "24.0e-3"
+            Tr = "2.0e-6"
+            exc_Kp = "0.025"
+            exc_Ki = "0.007"
+            Ka = "1.0"
+            Ta = "2.0e-3"
+            Vrmax = "10.0"
+            Vrmin = "-10.0"
+            Te = "1.0e-8"
+            Ke = "1.0"
+            Kf = "0.01"
+            Tf = "2.0e-6"
+            Vt0 = "0.0"
+            Vf0 = "0.0"
+            Efmax = "[\'inf\']"
+            Efmin = "[\'-inf\']"
+            delta_f = "0.5"
+            delta_phi = "1.0"
+            phase_Kp = "0.01"
+            phase_Ki = "0.00012"
+            phase_upLim = "0.1"
+            phase_lowLim = "-0.1"
+            phaseOff = "0"
+            dw_K = "1.0"
+            V_Kp = "0.0071"
+            V_Ki = "0.0354"
+            V_upLim = "1"
+            V_lowLim = "-1"
+            delta_V = "1.0"
+            w_sp_Kp = "0.01"
+            w_sp_Ki = "0.01"
+            w_sp_upLim = "10"
+            w_sp_lowLim = "-10"
+            P_droop = "2.7"
+            P_rise = "10"
+            P_fall = "-10"
+            w_droop = "0.1"
+            w_rise = "10"
+            w_fall = "-10"
+            gov_Kp = "0.5"
+            delta_wn = "0.1"
+            inner_w_droop = "0.1"
+            inner_w_rise = "10"
+            inner_w_fall = "-10"
+            pf_Kp = "0.05"
+            pf_Ki = "0.075"
+            pf_upLim = "10"
+            pf_lowLim = "-10"
+            pf_rise = "10"
+            pf_fall = "-10"
+            exc_dwn = "75"
+            V_rise = "10"
+            V_fall = "-10"
+            V_inner_droop = "0.1"
+        }
+
+        "core/Three Phase Two Winding Transformer" {
+            input = "SC and OC tests"
+            num_of_windings = "2"
+            Sn = "160000.0"
+            f = "50.0"
+            V1 = "10000.0"
+            V2 = "400.0"
+            usc1 = "4.0"
+            Psc1 = "2350.0"
+            R1 = "4.58984375"
+            L1 = ".0370093710364"
+            R2 = ".00734375"
+            L2 = "5.92149936583e-05"
+            r1 = ".00734375"
+            l1 = ".0186029389059"
+            r2 = ".00734375"
+            l2 = ".0186029389059"
+            core_model = "Linear"
+            ioc1 = "0.7"
+            Poc1 = "460.0"
+            Rm = "217391.304348"
+            Lm = "311.709196788"
+            flux_vals_SI = "[0, 1910.3, 2419.7]"
+            current_vals_SI = "[0, 0.66653, 277.72]"
+            rm = "347.826086957"
+            lm = "156.68213163"
+            flux_vals_pu = "[0, 1.2, 1.52]"
+            current_vals_pu = "[0, 0.0024, 1]"
+            flux_vals_SCOC = "[0, 1.2, 1.52]"
+            current_vals_SCOC = "[0, 0.0024, 1]"
+            upper_flux_vals_pu = "[0.2, 1.2, 1.52]"
+            upper_flux_vals_SI = "[318.33, 1910.3, 2419.7]"
+            upper_flux_vals_SCOC = "[0.2, 1.2, 1.52]"
+            hysteresis_number = "1"
+            execution_rate = "100e-6"
+            import_from_SI2SCOC = "Import from SI"
+            import_from_pu2SCOC = "Import from PU"
+            import_from_SCOC2SI = "Import from SC OC"
+            import_from_pu2SI = "Import from PU"
+            import_from_SCOC2pu = "Import from SC OC"
+            import_from_SI2pu = "Import from SI"
+            preview_flux_current = "Preview SI"
+            winding_1_connection = "Y"
+            winding_2_connection = "Y"
+            clock_number = "0"
+            embedded_cpl_12 = "None"
+            coupling_type = "core"
+            ratio_type_12 = "Automatic"
+            ratio_12 = "0.1"
+            Rshunt = "inf"
+        }
+
+        "core/Three-phase Meter" {
+            n_cycles = "1"
+            enable_probes = "True"
+            enable_out = "True"
+            remove_snubber = "False"
+            R = "1e5"
+            enable_bandwidth = "False"
+            bandwidth = "10e3"
+            execution_rate = "100e-6"
+            Ts = "100e-6"
+            VAn = "True"
+            VBn = "True"
+            VCn = "True"
+            VAB = "False"
+            VBC = "False"
+            VCA = "False"
+            VN = "False"
+            IA = "True"
+            IB = "True"
+            IC = "True"
+            IN = "False"
+            freq = "False"
+            Vd = "False"
+            Vq = "False"
+            Vz = "False"
+            Vpeak = "False"
+            wt = "False"
+            sin_wt = "False"
+            VLn_rms = "False"
+            VLL_rms = "False"
+            VLn_avg_rms = "False"
+            VLL_avg_rms = "False"
+            VN_rms = "False"
+            I_rms = "False"
+            I_avg_rms = "False"
+            IN_rms = "False"
+            P_method = "alpha-beta"
+            P_meas = "False"
+            enable_extra_out = "False"
+            filter_order = "second order"
+            filter_cutoff_Hz = "30"
+            enable_inst_ports = "False"
+        }
+
+        "core/Transmission Line" {
+            model = "RL coupled"
+            num_of_phases = "3"
+            model_def = "Geometry"
+            unit_sys = "imperial"
+            unit_sys_edited_flag = "0"
+            Length_metric = "100.0"
+            Length_miles = "62.1371"
+            Frequency = "60.0"
+            Earth_resistivity = "100"
+            X_axis_1_metric = "-1.0668"
+            Y_axis_1_metric = "8.5344"
+            GMR_1_metric = "0.00743712"
+            RD_1_metric = "0.009156192"
+            Rs_1_metric = "0.19013958482462417"
+            X_axis_1_imperial = "-3.5"
+            Y_axis_1_imperial = "28.0"
+            GMR_1_imperial = "0.0244"
+            RD_1_imperial = "0.03004"
+            Rs_1_imperial = "0.306"
+            X_axis_2_metric = "-0.3048"
+            Y_axis_2_metric = "8.5344"
+            GMR_2_metric = "0.00743712"
+            RD_2_metric = "0.009156192"
+            Rs_2_metric = "0.19013958482462417"
+            X_axis_2_imperial = "-1.0"
+            Y_axis_2_imperial = "28.0"
+            GMR_2_imperial = "0.0244"
+            RD_2_imperial = "0.03004"
+            Rs_2_imperial = "0.306"
+            X_axis_3_metric = "1.0668"
+            Y_axis_3_metric = "8.5344"
+            GMR_3_metric = "0.00743712"
+            RD_3_metric = "0.009156192"
+            Rs_3_metric = "0.19013958482462417"
+            X_axis_3_imperial = "3.5"
+            Y_axis_3_imperial = "28.0"
+            GMR_3_imperial = "0.0244"
+            RD_3_imperial = "0.03004"
+            Rs_3_imperial = "0.306"
+            X_axis_4_metric = "0.1524"
+            Y_axis_4_metric = "7.3152"
+            GMR_4_metric = "0.00248"
+            RD_4_metric = "0.00714"
+            Rs_4_metric = "0.3678"
+            X_axis_4_imperial = "0.5"
+            Y_axis_4_imperial = "24.0"
+            GMR_4_imperial = "0.00814"
+            RD_4_imperial = "0.02345"
+            Rs_4_imperial = "0.592"
+            R_metric = "[[0.2481, 0.0579, 0.0579], [0.0579, 0.2481, 0.0579], [0.0579, 0.0579, 0.2481]]"
+            R_imperial = "[[0.4, 0.093, 0.093], [0.093, 0.4, 0.093], [0.093, 0.093, 0.4]]"
+            L_metric = "[[0.00233, 0.00140, 0.00140], [0.00140, 0.00233, 0.00140], [0.00140, 0.00140, 0.00233]]"
+            L_imperial = "[[0.00374, 0.0022, 0.0022], [0.0022, 0.00374, 0.0022], [0.0022, 0.0022, 0.00374]]"
+            C_metric = "[[8.546e-9, 0, 0], [0, 8.546e-9, 0], [0, 0, 8.546e-9]]"
+            C_imperial = "[[1.471e-8, 0, 0], [0, 1.530e-8, 0], [0, 0, 1.375e-8]]"
+            R_sequence_metric = "[[0.3864, 0, 0],[0, 0.01273, 0], [0, 0, 0.01273]]"
+            L_sequence_metric = "[[4.1264e-3, 0, 0],[0, 0.9337e-3, 0], [0, 0, 0.9337e-3]]"
+            C_sequence_metric = "[[7.751e-9, 0, 0],[0, 12.74e-9, 0], [0, 0, 12.74e-9]]"
+            R_sequence_imperial = "[[0.6218, 0, 0],[0, 0.0204, 0], [0, 0, 0.0204]]"
+            L_sequence_imperial = "[[0.00664, 0, 0],[0, 0.00150, 0], [0, 0, 0.00150]]"
+            C_sequence_imperial = "[[1.247e-8, 0, 0],[0, 2.0503e-8, 0], [0, 0, 2.0503e-8]]"
+            import_from_geometry = "Import from Geometry"
+            import_from_RLC = "Import from RLC"
+            type_of_trans = "trans_line"
+            embedded_coupling = "False"
+            ratio_type = "Manual"
+            ratio = "0.01"
+        }
+    }
+
+    CODE model_init
+        # Numpy module is imported as 'np'
+        # Scipy module is imported as 'sp'
+        # The Schematic API is imported as 'mdl'
+        # To get the model file path, use 'mdl.get_model_file_path()'
+        # To print information to the console, use info()
+        
+        c = mdl.get_item("G31")   # add parent=sub if it's nested
+        if c is None:
+            info("Component not found")
+        else:
+            for k, v in mdl.get_property_values(c).items():
+                info(f"{k}: {v}")
+                
+        import math
+        F, WB = 60.0, 2*math.pi*60
+        WM = 2*math.pi*1800/60
+        PU = dict(Ra=.003, Xl=.15, Xd=1.8, Xq=1.7, Xd1=.30, Xd2=.22, Xq2=.25,
+                  Td1=6.5, Td2=.04, Tq2=.07)
+        
+        # bus: (S_MVA, P_dispatch_MW, kV_LL, H)
+        GEN = {30: (350, 250, 16.5, 5), 31: (800, 571.3, 16.5, 5), 32: (750, 650, 16.5, 5),
+               33: (750, 632, 16.5, 5), 34: (650, 508, 16.5, 5), 35: (800, 650, 16.5, 5),
+               36: (650, 560, 16.5, 5), 37: (650, 540, 16.5, 5), 38: (1000, 830, 16.5, 5),
+               39: (1200, 1000, 345.0, 10)}
+        
+        def machine(bus, si=True):
+            S_mva, P_mw, kv, H = GEN[bus]
+            S, V = S_mva*1e6, kv*1e3
+            p = PU
+            Lmd, Lmq = p["Xd"]-p["Xl"], p["Xq"]-p["Xl"]
+            Llfd = 1/(1/(p["Xd1"]-p["Xl"]) - 1/Lmd)
+            Llkd = 1/(1/(p["Xd2"]-p["Xl"]) - 1/Lmd - 1/Llfd)
+            Llkq = 1/(1/(p["Xq2"]-p["Xl"]) - 1/Lmq)
+            Rfd = (Llfd+Lmd)/(WB*p["Td1"])
+            Rkd = (Llkd + 1/(1/Lmd+1/Llfd))/(WB*p["Td2"])
+            Rkq = (Llkq+Lmq)/(WB*p["Tq2"])
+            zb = V**2/S
+            zr, lr = (zb, zb/WB) if si else (1, 1)
+            return dict(Vll=V, S=S, Power=0.9*S, Freq=60, RPM=1800,
+                        J=2*H*S/WM**2,
+                        rs=p["Ra"]*zr, Lls=p["Xl"]*lr, Lmd=Lmd*lr, Lmq=Lmq*lr,
+                        Llfd=Llfd*lr, rfd=Rfd*zr, Llkd=Llkd*lr, rkd=Rkd*zr,
+                        Llkq=Llkq*lr, rkq=Rkq*zr,
+                        torque_Nm=P_mw*1e6/WM)
+    ENDCODE
+}
