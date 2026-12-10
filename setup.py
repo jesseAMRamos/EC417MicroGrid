@@ -9,7 +9,7 @@ GEN_RATING_MARGIN = 1.1  # 10% margin on generator rating
 mdl = SchematicAPI()
 
 root = Path(__file__).parent
-model_file = root / "39bus12-8(1238am).tse"  # check exact name
+model_file = root / "test.tse"  # check exact name
 params_file = root / "IEEE39_PDF_Source_Data.xlsx"
 
 PowerBase = 100e6
@@ -36,8 +36,8 @@ def diag(v):
 def config_TL(fromB, toB, R, X, length, B=0.0):
     tl = mdl.get_item(f"TL_{fromB}_{toB}")
     if tl is None:
-        #print(f"TL_{fromB}_{toB} not found, skipping")
-        return 1
+        print(f"TL_{fromB}_{toB} not found, skipping")
+        return 0
     #print(f"Configuring TL_{fromB}_{toB} with R={R}, X={X}, B={B}, length={length}")
     set_prop(prop(tl, "model"), "PI")
     set_prop(prop(tl, "num_of_phases"), "3")
@@ -168,7 +168,7 @@ for _, g in gens.iterrows():
     #print(f"Gen bus {busNum}: P={P_mw} MW, Q={Q_mvar} Mvar, pf={pf:.3f}, "
     #     f"Pn={P_mw:.1f} MW, Pref={Pref_pu:.3f} pu, V={Vpu} pu")
     try:
-        if gen_config(busNum, P_mw, Pref_pu, pf, Vpu=Vpu):
+        if gen_config(busNum, P_mw, Pref_pu, pf):
             n_gen += 1
             print(f"Generator configured for bus {busNum}: P={P_mw} MW, Q={Q_mvar} Mvar, pf={pf:.3f}, ")
         else:
