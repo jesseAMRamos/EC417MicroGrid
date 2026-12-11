@@ -175,7 +175,7 @@ plot_results("my test", {"P+I": log}, p, "results/mine.png")
 
 ## Things to know
 
-- `BUS_LOADS` in `simulation.py` were typed from memory (MATPOWER case39). **Check them against your Typhoon model.**
+- `BUS_LOADS` in `simulation.py` were typed from memory (MATPOWER case39). **Check them against Typhoon model.**
 - `P_ref` must be above the average load, otherwise the battery drains and never recovers.
 - A rate limit means `P_net` briefly goes above `P_ref` right after a load step. Choose `rate_limit` as a compromise between smooth and fast.
 - The infinite-bus assumption ignores voltage and frequency effects. It's reasonable when the battery is small compared to the grid strength at the bus.
